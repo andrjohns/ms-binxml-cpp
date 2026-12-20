@@ -1,10 +1,8 @@
 #include "internal.hpp"
 
 #include <array>
+#include <charconv>
 #include <cmath>
-#include <cstdio>
-#include <cstdlib>
-#include <cstring>
 
 namespace binxml {
 
@@ -23,84 +21,7 @@ static std::uint32_t div10(std::array<std::uint32_t, 4>& words, int& len) {
   return static_cast<std::uint32_t>(carry);
 }
 
-struct decimal_digits {
-  std::string digits;
-  int exponent;
-};
-
-static bool round_trips(const std::string& s, const double v, const bool single) {
-  if (single) {
-    return std::strtof(s.c_str(), nullptr) == static_cast<float>(v);
-  }
-  return std::strtod(s.c_str(), nullptr) == v;
-}
-
-static std::string scientific(const std::string& digits, const int exponent) {
-  std::string s = digits.substr(0, 1);
-  if (digits.size() > 1) {
-    s += "." + digits.substr(1);
-  }
-  return s + "e" + std::to_string(exponent);
-}
-
-static bool step_digits(std::string& digits, int& exponent, const int delta) {
-  std::string d = digits;
-  if (delta > 0) {
-    std::size_t i = d.size();
-    while (i > 0 && d[i - 1] == '9') {
-      d[i - 1] = '0';
-      --i;
-    }
-    if (i == 0) {
-      d.insert(d.begin(), '1');
-      d.pop_back();
-      ++exponent;
-    } else {
-      ++d[i - 1];
-    }
-  } else {
-    std::size_t i = d.size();
-    while (i > 0 && d[i - 1] == '0') {
-      d[i - 1] = '9';
-      --i;
-    }
-    if (i == 0 || (i == 1 && d[0] == '1')) {
-      return false;
-    }
-    --d[i - 1];
-  }
-  digits = d;
-  return true;
-}
-
-// Shortest round-trip digits, closest to v (what .NET Core's "R" format emits).
-static decimal_digits shortest(const double v, const bool single) {
-  const int max_digits = single ? 9 : 17;
-  char buf[64];
-  for (int p = 1; p <= max_digits; ++p) {
-    std::snprintf(buf, sizeof buf, "%.*e", p - 1, v);
-    const char* const e = std::strchr(buf, 'e');
-    std::string digits;
-    for (const char* c = buf; c < e; ++c) {
-      if (*c != '.') {
-        digits.push_back(*c);
-      }
-    }
-    const int exponent = std::atoi(e + 1);
-    if (detail::round_trips(buf, v, single)) {
-      return decimal_digits{digits, exponent};
-    }
-    for (const int delta : {-1, 1}) {
-      std::string d = digits;
-      int x = exponent;
-      if (detail::step_digits(d, x, delta) && detail::round_trips(detail::scientific(d, x), v, single)) {
-        return decimal_digits{d, x};
-      }
-    }
-  }
-  detail::fail("Could not format floating-point value");
-}
-
+// Shortest round-trip digits, as .NET Core's "R" format emits them.
 static std::string format_r(const double v, const bool single) {
   if (std::isinf(v)) {
     return v < 0 ? "-INF" : "INF";
@@ -111,30 +32,39 @@ static std::string format_r(const double v, const bool single) {
   if (v == 0) {
     return std::signbit(v) ? "-0" : "0";
   }
-  decimal_digits d = detail::shortest(std::fabs(v), single);
-  while (d.digits.size() > 1 && d.digits.back() == '0') {
-    d.digits.pop_back();
+  char buf[32];
+  const double a = std::fabs(v);
+  const std::to_chars_result r = single ? std::to_chars(buf, buf + sizeof buf, static_cast<float>(a), std::chars_format::scientific)
+                                        : std::to_chars(buf, buf + sizeof buf, a, std::chars_format::scientific);
+  std::string digits;
+  const char* c = buf;
+  for (; *c != 'e'; ++c) {
+    if (*c != '.') {
+      digits.push_back(*c);
+    }
   }
-  const int scale = d.exponent + 1;
-  const int len = static_cast<int>(d.digits.size());
+  int exponent = 0;
+  std::from_chars(c[1] == '+' ? c + 2 : c + 1, r.ptr, exponent);
+  const int scale = exponent + 1;
+  const int len = static_cast<int>(digits.size());
   std::string out = v < 0 ? "-" : "";
   if (scale > (single ? 9 : 17) || scale < -3) {
-    out += d.digits.substr(0, 1);
+    out += digits.substr(0, 1);
     if (len > 1) {
-      out += "." + d.digits.substr(1);
+      out += "." + digits.substr(1);
     }
-    const int x = d.exponent < 0 ? -d.exponent : d.exponent;
-    out += d.exponent < 0 ? "E-" : "E+";
+    const int x = exponent < 0 ? -exponent : exponent;
+    out += exponent < 0 ? "E-" : "E+";
     if (x < 10) {
       out.push_back('0');
     }
     out += std::to_string(x);
   } else if (scale <= 0) {
-    out += "0." + std::string(static_cast<std::size_t>(-scale), '0') + d.digits;
+    out += "0." + std::string(static_cast<std::size_t>(-scale), '0') + digits;
   } else if (scale >= len) {
-    out += d.digits + std::string(static_cast<std::size_t>(scale - len), '0');
+    out += digits + std::string(static_cast<std::size_t>(scale - len), '0');
   } else {
-    out += d.digits.substr(0, static_cast<std::size_t>(scale)) + "." + d.digits.substr(static_cast<std::size_t>(scale));
+    out += digits.substr(0, static_cast<std::size_t>(scale)) + "." + digits.substr(static_cast<std::size_t>(scale));
   }
   return out;
 }
