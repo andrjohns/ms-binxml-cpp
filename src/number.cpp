@@ -87,7 +87,7 @@ std::string detail::money_text(const std::int64_t v) {
 
 // BinXmlSqlDecimal(data, offset, trim).ToString()
 std::string detail::sql_decimal_text(const value& v) {
-  const bytes p = v.data;
+  const bytes p = v.data();
   std::size_t len = 0;
   switch (p[0]) {
     case 7:
@@ -117,7 +117,7 @@ std::string detail::sql_decimal_text(const value& v) {
   while (len > 1 && words[len - 1] == 0) {
     --len;
   }
-  if (v.token == tok::xsd_decimal) {
+  if (v.token() == tok::xsd_decimal) {
     if (len == 1 && words[0] == 0) {
       scale = 0;
     }

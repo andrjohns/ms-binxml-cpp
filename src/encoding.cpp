@@ -166,11 +166,11 @@ void detail::check_utf16(const bytes data) {
 
 // Encoding.GetEncoding without CodePagesEncodingProvider supports only these code pages; 0 is the default (UTF-8).
 std::string detail::decode_codepage(const value& v) {
-  if (v.data.size() < 4) {
+  if (v.data().size() < 4) {
     detail::fail("Truncated code page text value");
   }
-  const std::int32_t codepage = detail::le<std::int32_t>(v.data);
-  const bytes p = v.data.subspan(4);
+  const std::int32_t codepage = detail::le<std::int32_t>(v.data());
+  const bytes p = v.data().subspan(4);
   const std::size_t n = p.size();
   std::string out;
   if (codepage == 65001 || codepage == 0) {

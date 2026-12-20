@@ -119,6 +119,7 @@ std::string money_text(std::int64_t v);
 std::string sql_decimal_text(const value& v);
 std::string float_text(double v, bool single);
 std::string datetime_text(const value& v);
+const qname& qname_value(const reader& r, const value& v);
 
 }  // namespace binxml::detail
 

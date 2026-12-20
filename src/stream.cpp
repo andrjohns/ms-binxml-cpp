@@ -1,5 +1,7 @@
 #include "internal.hpp"
 
+#include <algorithm>
+
 namespace binxml {
 
 void reader::need(const std::size_t n) const {
@@ -48,6 +50,20 @@ std::string reader::read_name_text() {
   return s;
 }
 
+std::string_view reader::store_name(const std::string_view s) {
+  if (s.empty()) {
+    return {};
+  }
+  constexpr std::size_t block_size = 4096;
+  if (name_blocks_.empty() || name_blocks_.back().capacity() - name_blocks_.back().size() < s.size()) {
+    name_blocks_.emplace_back().reserve(std::max(s.size(), block_size));
+  }
+  std::vector<char>& block = name_blocks_.back();
+  const std::size_t at = block.size();
+  block.insert(block.end(), s.begin(), s.end());
+  return std::string_view(block.data(), block.size()).substr(at);
+}
+
 void reader::skip_text() {
   const std::size_t units = read_mb32();
   need(2 * units);
@@ -72,7 +88,7 @@ std::uint32_t reader::read_qname_ref() {
 }
 
 void reader::add_name() {
-  tables_.names.push_back(read_name_text());
+  tables_.names.push_back(store_name(read_name_text()));
 }
 
 void reader::add_qname() {
@@ -86,12 +102,12 @@ void reader::add_qname() {
   }
   const std::size_t serial = arena_.size();
   if (local == 0) {
-    const std::string& p = tables_.names[prefix];
+    const std::string_view p = tables_.names[prefix];
     const bool prefixed = p.starts_with("xmlns:") && p.size() > 6;
     if (p != "xmlns" && !prefixed) {
       detail::fail("Invalid namespace declaration in binary XML");
     }
-    arena_.push_back(qname{.ns = std::string(detail::xmlns_uri), .prefix = prefixed ? "xmlns" : "", .local = prefixed ? p.substr(6) : p, .serial = serial});
+    arena_.push_back(qname{.ns = detail::xmlns_uri, .prefix = prefixed ? "xmlns" : "", .local = prefixed ? p.substr(6) : p, .serial = serial});
   } else {
     arena_.push_back(qname{.ns = tables_.names[ns], .prefix = tables_.names[prefix], .local = tables_.names[local], .serial = serial});
   }
@@ -99,7 +115,7 @@ void reader::add_qname() {
 }
 
 reader::tables reader::empty_tables() const {
-  return tables{.names = std::vector<std::string>(1), .qnames = std::vector<const qname*>(1, nullptr)};
+  return tables{.names = std::vector<std::string_view>(1), .qnames = std::vector<const qname*>(1, nullptr)};
 }
 
 void reader::flush_names() {

@@ -171,7 +171,7 @@ static std::string zone_text(const int zone_minutes) {
 }
 
 static std::string katmai_offset_text(const value& v) {
-  const bytes p = v.data;
+  const bytes p = v.data();
   const std::size_t date_at = detail::katmai_date_offset(p);
   const std::int64_t utc = detail::wrap_add(detail::katmai_time_ticks(p), detail::katmai_date_ticks(p.subspan(date_at)));
   const int zone = detail::le<std::int16_t>(p.subspan(date_at + 3));
@@ -182,13 +182,13 @@ static std::string katmai_offset_text(const value& v) {
   const std::int64_t local = utc + zone * ticks_per_minute;
   detail::check_ticks(local);
   std::string out;
-  if (v.token != tok::xsd_katmai_timeoffset) {
+  if (v.token() != tok::xsd_katmai_timeoffset) {
     out += detail::date_text(local);
   }
-  if (v.token == tok::xsd_katmai_datetimeoffset) {
+  if (v.token() == tok::xsd_katmai_datetimeoffset) {
     out.push_back('T');
   }
-  if (v.token != tok::xsd_katmai_dateoffset) {
+  if (v.token() != tok::xsd_katmai_dateoffset) {
     out += detail::time_text(local);
   }
   return out + detail::zone_text(zone);
@@ -219,29 +219,29 @@ static std::string sql_datetime_text(const std::int64_t t, const bool fraction) 
 }  // namespace detail
 
 std::optional<std::int64_t> value_datetime_ticks(const value& v) {
-  switch (v.token) {
+  switch (v.token()) {
     case tok::sql_datetime:
-      return detail::sql_datetime_ticks(detail::le<std::int32_t>(v.data), detail::le<std::uint32_t>(v.data.subspan(4)));
+      return detail::sql_datetime_ticks(detail::le<std::int32_t>(v.data()), detail::le<std::uint32_t>(v.data().subspan(4)));
     case tok::sql_smalldatetime:
-      return detail::sql_datetime_ticks(detail::le<std::int16_t>(v.data), detail::le<std::uint16_t>(v.data.subspan(2)) * 18000U);
+      return detail::sql_datetime_ticks(detail::le<std::int16_t>(v.data()), detail::le<std::uint16_t>(v.data().subspan(2)) * 18000U);
     case tok::xsd_datetime: {
-      const detail::xsd_parts p = detail::xsd_datetime_parts(v.data);
+      const detail::xsd_parts p = detail::xsd_datetime_parts(v.data());
       return detail::datetime_ticks(p.year, p.month, p.day, p.hour, p.minute, p.second, p.ms);
     }
     case tok::xsd_date:
-      return detail::xsd_date_ticks(detail::xsd_date_parts(v.data));
+      return detail::xsd_date_ticks(detail::xsd_date_parts(v.data()));
     case tok::xsd_time: {
-      const detail::xsd_parts p = detail::xsd_time_parts(v.data);
+      const detail::xsd_parts p = detail::xsd_time_parts(v.data());
       return detail::datetime_ticks(1, 1, 1, p.hour, p.minute, p.second, p.ms);
     }
     case tok::xsd_katmai_date: {
-      const std::int64_t ticks = detail::katmai_date_ticks(v.data);
+      const std::int64_t ticks = detail::katmai_date_ticks(v.data());
       detail::check_ticks(ticks);
       return ticks;
     }
     case tok::xsd_katmai_datetime:
     case tok::xsd_katmai_time: {
-      const std::int64_t ticks = detail::wrap_add(detail::katmai_time_ticks(v.data), detail::katmai_date_ticks(v.data.subspan(detail::katmai_date_offset(v.data))));
+      const std::int64_t ticks = detail::wrap_add(detail::katmai_time_ticks(v.data()), detail::katmai_date_ticks(v.data().subspan(detail::katmai_date_offset(v.data()))));
       detail::check_ticks(ticks);
       return ticks;
     }
@@ -251,7 +251,7 @@ std::optional<std::int64_t> value_datetime_ticks(const value& v) {
 }
 
 std::string detail::datetime_text(const value& v) {
-  switch (v.token) {
+  switch (v.token()) {
     case tok::xsd_katmai_dateoffset:
     case tok::xsd_katmai_datetimeoffset:
     case tok::xsd_katmai_timeoffset:
@@ -261,16 +261,16 @@ std::string detail::datetime_text(const value& v) {
     case tok::sql_smalldatetime:
       return detail::sql_datetime_text(*binxml::value_datetime_ticks(v), false);
     case tok::xsd_datetime: {
-      const xsd_parts p = detail::xsd_datetime_parts(v.data);
+      const xsd_parts p = detail::xsd_datetime_parts(v.data());
       return detail::xsd_date_text(p) + "T" + detail::xsd_time_text(p) + "Z";
     }
     case tok::xsd_date: {
-      const xsd_parts p = detail::xsd_date_parts(v.data);
+      const xsd_parts p = detail::xsd_date_parts(v.data());
       // .NET writes the zone with its sign reversed.
       return detail::xsd_date_text(p) + detail::zone_text(-p.zone_minutes);
     }
     case tok::xsd_time:
-      return detail::xsd_time_text(detail::xsd_time_parts(v.data)) + "Z";
+      return detail::xsd_time_text(detail::xsd_time_parts(v.data())) + "Z";
     case tok::xsd_katmai_date:
       return detail::date_text(*binxml::value_datetime_ticks(v));
     case tok::xsd_katmai_datetime: {
@@ -280,7 +280,7 @@ std::string detail::datetime_text(const value& v) {
     case tok::xsd_katmai_time:
       return detail::time_text(*binxml::value_datetime_ticks(v));
     default:
-      detail::fail("Token 0x{:02X} has no text value", v.token);
+      detail::fail("Token 0x{:02X} has no text value", v.token());
   }
 }
 

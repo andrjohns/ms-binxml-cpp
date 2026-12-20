@@ -11,6 +11,7 @@
 #include <stdexcept>
 #include <string>
 #include <string_view>
+#include <variant>
 #include <vector>
 
 namespace binxml {
@@ -86,18 +87,27 @@ constexpr std::uint8_t encoding = 0xFD;
 constexpr std::uint8_t xml_decl = 0xFE;
 }  // namespace tok
 
+// Views into the reader, valid for its lifetime.
 struct qname {
-  std::string ns;
-  std::string prefix;
-  std::string local;
+  std::string_view ns;
+  std::string_view prefix;
+  std::string_view local;
   // Unique per definition for the reader's lifetime; ids in the token stream are not (NmFlush, Nest).
   std::size_t serial;
 };
 
-// Token payload; for decimals it starts at the length byte, as in .NET.
-struct value {
-  std::uint8_t token;
-  std::span<const std::uint8_t> data;
+// Token payload, checked by the reader that made it; for decimals it starts at the length byte, as in .NET.
+class value {
+public:
+  value() = default;
+  std::uint8_t token() const { return token_; }
+  std::span<const std::uint8_t> data() const { return data_; }
+
+private:
+  friend class reader;
+  value(const std::uint8_t token, const std::span<const std::uint8_t> data) : token_(token), data_(data) {}
+  std::uint8_t token_ = 0;
+  std::span<const std::uint8_t> data_;
 };
 
 struct attribute {
@@ -105,7 +115,7 @@ struct attribute {
   bool has_value;
   value val;
   // Set for the xmlns attributes XmlSqlBinaryReader synthesises for undeclared prefixes.
-  const std::string* implied;
+  std::optional<std::string_view> implied;
 };
 
 enum class event { start_element, end_element, text, cdata, other, end_document };
@@ -113,6 +123,11 @@ enum class event { start_element, end_element, text, cdata, other, end_document 
 class reader {
 public:
   explicit reader(std::span<const std::uint8_t> data);
+  // A copy's names and attributes would point into the original.
+  reader(const reader&) = delete;
+  reader& operator=(const reader&) = delete;
+  reader(reader&&) = default;
+  reader& operator=(reader&&) = default;
 
   event next();
   const qname& element() const;
@@ -122,19 +137,20 @@ public:
   // Current qname table entry (as xsd:QName values resolve), or null if the id is unset or out of range.
   const qname* name(std::uint32_t id) const;
   std::size_t offset() const;
-  // XmlReader.LookupNamespace: null when the prefix is unbound. Scopes close on the call after end_element.
+  // XmlReader.LookupNamespace: empty when the prefix is unbound. Scopes close on the call after end_element.
   // Like element(), attributes() and text(), the result is valid until the next call to next().
-  const std::string* lookup_namespace(std::string_view prefix) const;
+  std::optional<std::string_view> lookup_namespace(std::string_view prefix) const;
 
 private:
   struct tables {
-    std::vector<std::string> names;
+    std::vector<std::string_view> names;
     std::vector<const qname*> qnames;
   };
 
   struct ns_decl {
-    std::string prefix;
-    std::string uri;
+    std::string_view prefix;
+    // A name, or the formatted value of an xmlns attribute.
+    std::variant<std::string_view, std::string> uri;
     std::size_t depth;
     bool implied;
   };
@@ -142,7 +158,9 @@ private:
   std::span<const std::uint8_t> data_;
   std::size_t pos_;
   int version_;
-  // Resolved names stay valid after the tables that defined them are flushed.
+  // Names and resolved qnames stay valid after the tables that defined them are flushed.
+  // Name blocks are never filled past their reserved capacity, so stored names never move.
+  std::deque<std::vector<char>> name_blocks_;
   std::deque<qname> arena_;
   tables tables_;
   std::vector<tables> nested_;
@@ -166,13 +184,14 @@ private:
   std::uint8_t read_byte();
   std::uint32_t read_mb32();
   std::string read_name_text();
+  std::string_view store_name(std::string_view s);
   void skip_text();
   std::uint32_t read_name_ref();
   std::uint32_t read_qname_ref();
   void add_name();
   void add_qname();
   const qname* xmlns_name(std::string_view prefix);
-  void push_namespace(std::string_view prefix, std::string_view uri, bool implied);
+  void push_namespace(std::string_view prefix, std::variant<std::string_view, std::string> uri, bool implied);
   void push_element_namespace();
   void pop_namespaces();
   void flush_names();
