@@ -91,7 +91,7 @@ void reader::add_qname() {
     if (p != "xmlns" && !prefixed) {
       detail::fail("Invalid namespace declaration in binary XML");
     }
-    arena_.push_back(qname{.ns = detail::xmlns_uri, .prefix = prefixed ? "xmlns" : "", .local = prefixed ? p.substr(6) : p, .serial = serial});
+    arena_.push_back(qname{.ns = std::string(detail::xmlns_uri), .prefix = prefixed ? "xmlns" : "", .local = prefixed ? p.substr(6) : p, .serial = serial});
   } else {
     arena_.push_back(qname{.ns = tables_.names[ns], .prefix = tables_.names[prefix], .local = tables_.names[local], .serial = serial});
   }
@@ -103,7 +103,8 @@ reader::tables reader::empty_tables() const {
 }
 
 void reader::flush_names() {
-  tables_ = empty_tables();
+  tables_.names.resize(1);
+  tables_.qnames.resize(1);
 }
 
 std::optional<std::uint8_t> reader::next_token() {

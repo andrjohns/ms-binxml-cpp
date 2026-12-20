@@ -27,7 +27,7 @@ static bool is_char_data(const std::uint32_t c) {
          (c >= 0x10000 && c <= 0x10FFFF);
 }
 
-static void check_char_data(const std::string& utf8) {
+static void check_char_data(const std::string_view utf8) {
   std::size_t i = 0;
   while (i < utf8.size()) {
     const unsigned char b = static_cast<unsigned char>(utf8[i]);

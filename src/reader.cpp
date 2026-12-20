@@ -6,7 +6,7 @@ namespace binxml {
 
 namespace detail {
 
-const std::string xml_uri = "http://www.w3.org/XML/1998/namespace";
+constexpr std::string_view xml_uri = "http://www.w3.org/XML/1998/namespace";
 
 [[noreturn]] static void fail_token(const std::uint8_t token, const std::size_t offset) {
   detail::fail("Unexpected binary XML token 0x{:02X} at offset {}", token, offset);
@@ -34,8 +34,8 @@ reader::reader(const std::span<const std::uint8_t> data)
     empty_(false),
     text_{},
     namespaces_{ns_decl{.prefix = "", .uri = "", .depth = 0, .implied = true},
-                ns_decl{.prefix = "xml", .uri = detail::xml_uri, .depth = 0, .implied = true},
-                ns_decl{.prefix = "xmlns", .uri = detail::xmlns_uri, .depth = 0, .implied = true}},
+                ns_decl{.prefix = "xml", .uri = std::string(detail::xml_uri), .depth = 0, .implied = true},
+                ns_decl{.prefix = "xmlns", .uri = std::string(detail::xmlns_uri), .depth = 0, .implied = true}},
     ns_generation_(1) {
   read_header();
 }
@@ -64,7 +64,7 @@ std::size_t reader::offset() const {
   return pos_;
 }
 
-const std::string* reader::lookup_namespace(const std::string& prefix) const {
+const std::string* reader::lookup_namespace(const std::string_view prefix) const {
   for (std::size_t i = namespaces_.size(); i > 0; --i) {
     if (namespaces_[i - 1].prefix == prefix) {
       return &namespaces_[i - 1].uri;
@@ -73,22 +73,22 @@ const std::string* reader::lookup_namespace(const std::string& prefix) const {
   return nullptr;
 }
 
-const qname* reader::xmlns_name(const std::string& prefix) {
+const qname* reader::xmlns_name(const std::string_view prefix) {
   for (const qname* const q : xmlns_names_) {
     if (q->prefix.empty() ? prefix.empty() : q->local == prefix) {
       return q;
     }
   }
-  arena_.push_back(qname{.ns = detail::xmlns_uri,
+  arena_.push_back(qname{.ns = std::string(detail::xmlns_uri),
                          .prefix = prefix.empty() ? "" : "xmlns",
-                         .local = prefix.empty() ? "xmlns" : prefix,
+                         .local = prefix.empty() ? "xmlns" : std::string(prefix),
                          .serial = arena_.size()});
   xmlns_names_.push_back(&arena_.back());
   return &arena_.back();
 }
 
 // PushNamespace: a rebinding must not contradict the element or attributes read so far.
-void reader::push_namespace(const std::string& prefix, const std::string& uri, const bool implied) {
+void reader::push_namespace(const std::string_view prefix, const std::string_view uri, const bool implied) {
   if (prefix == "xml") {
     return;
   }
@@ -115,7 +115,7 @@ void reader::push_namespace(const std::string& prefix, const std::string& uri, c
     }
     break;
   }
-  namespaces_.push_back(ns_decl{.prefix = prefix, .uri = uri, .depth = depth_, .implied = implied});
+  namespaces_.push_back(ns_decl{.prefix = std::string(prefix), .uri = std::string(uri), .depth = depth_, .implied = implied});
   ++ns_generation_;
 }
 
@@ -252,7 +252,7 @@ void reader::read_element() {
 void reader::scan_attributes() {
   bool last_was_value = false;
   bool pending_decl = false;
-  std::string decl_prefix;
+  std::string_view decl_prefix;
   for (;;) {
     const std::size_t at = pos_;
     const std::optional<std::uint8_t> t = next_token();
@@ -264,13 +264,13 @@ void reader::scan_attributes() {
     }
     if (*t == tok::attr) {
       if (pending_decl) {
-        push_namespace(decl_prefix, std::string(), false);
+        push_namespace(decl_prefix, {}, false);
         pending_decl = false;
       }
       const qname* const n = tables_.qnames[read_qname_ref()];
       if (n->prefix != "xml") {
         if (n->ns == detail::xmlns_uri) {
-          decl_prefix = n->local == "xmlns" ? std::string() : n->local;
+          decl_prefix = n->local == "xmlns" ? std::string_view() : n->local;
           pending_decl = true;
         } else if (!n->prefix.empty()) {
           if (n->ns.empty()) {

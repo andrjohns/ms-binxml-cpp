@@ -9,13 +9,14 @@
 #include <format>
 #include <span>
 #include <string>
+#include <string_view>
 #include <utility>
 
 namespace binxml::detail {
 
 using bytes = std::span<const std::uint8_t>;
 
-inline const std::string xmlns_uri = "http://www.w3.org/2000/xmlns/";
+inline constexpr std::string_view xmlns_uri = "http://www.w3.org/2000/xmlns/";
 inline constexpr std::array<std::size_t, 8> katmai_time_length = {3, 3, 3, 4, 4, 5, 5, 5};
 
 // How a value token's payload is delimited and turned into text; none marks non-value tokens.

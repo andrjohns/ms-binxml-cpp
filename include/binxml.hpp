@@ -10,6 +10,7 @@
 #include <span>
 #include <stdexcept>
 #include <string>
+#include <string_view>
 #include <vector>
 
 namespace binxml {
@@ -123,7 +124,7 @@ public:
   std::size_t offset() const;
   // XmlReader.LookupNamespace: null when the prefix is unbound. Scopes close on the call after end_element.
   // Like element(), attributes() and text(), the result is valid until the next call to next().
-  const std::string* lookup_namespace(const std::string& prefix) const;
+  const std::string* lookup_namespace(std::string_view prefix) const;
 
 private:
   struct tables {
@@ -170,8 +171,8 @@ private:
   std::uint32_t read_qname_ref();
   void add_name();
   void add_qname();
-  const qname* xmlns_name(const std::string& prefix);
-  void push_namespace(const std::string& prefix, const std::string& uri, bool implied);
+  const qname* xmlns_name(std::string_view prefix);
+  void push_namespace(std::string_view prefix, std::string_view uri, bool implied);
   void push_element_namespace();
   void pop_namespaces();
   void flush_names();
