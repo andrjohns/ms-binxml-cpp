@@ -1,7 +1,7 @@
-#ifndef MS_BINXML_INTERNAL_H
-#define MS_BINXML_INTERNAL_H
+#ifndef MS_BINXML_INTERNAL_HPP
+#define MS_BINXML_INTERNAL_HPP
 
-#include "binxml.h"
+#include "binxml.hpp"
 
 #include <array>
 #include <cstddef>

@@ -1,5 +1,5 @@
-#ifndef MS_BINXML_H
-#define MS_BINXML_H
+#ifndef MS_BINXML_HPP
+#define MS_BINXML_HPP
 
 // Port of System.Xml.XmlSqlBinaryReader and SqlUtils.cs (dotnet/runtime, MIT), with SqlXml.CreateReader settings.
 
