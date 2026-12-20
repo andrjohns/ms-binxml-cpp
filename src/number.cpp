@@ -34,12 +34,12 @@ std::string detail::float_text(const double v, const bool single) {
   if (v == 0) {
     return std::signbit(v) ? "-0" : "0";
   }
-  char buf[32];
+  std::array<char, 32> buf;
   const double a = std::fabs(v);
-  const std::to_chars_result r = single ? std::to_chars(buf, buf + sizeof buf, static_cast<float>(a), std::chars_format::scientific)
-                                        : std::to_chars(buf, buf + sizeof buf, a, std::chars_format::scientific);
+  const std::to_chars_result r = single ? std::to_chars(buf.data(), buf.data() + buf.size(), static_cast<float>(a), std::chars_format::scientific)
+                                        : std::to_chars(buf.data(), buf.data() + buf.size(), a, std::chars_format::scientific);
   std::string digits;
-  const char* c = buf;
+  const char* c = buf.data();
   for (; *c != 'e'; ++c) {
     if (*c != '.') {
       digits.push_back(*c);

@@ -1,5 +1,6 @@
 #include "internal.hpp"
 
+#include <array>
 #include <bit>
 #include <utility>
 
@@ -9,7 +10,7 @@ namespace detail {
 
 static std::string base64(const bytes p) {
   const std::size_t n = p.size();
-  static constexpr char alphabet[] = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+  static constexpr std::array<char, 65> alphabet = std::to_array("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/");
   std::string out;
   out.reserve((n + 2) / 3 * 4);
   std::size_t i = 0;
@@ -37,7 +38,7 @@ static std::string base64(const bytes p) {
 }
 
 static std::string hex_upper(const bytes p) {
-  static constexpr char digits[] = "0123456789ABCDEF";
+  static constexpr std::array<char, 17> digits = std::to_array("0123456789ABCDEF");
   std::string out;
   out.reserve(2 * p.size());
   for (std::size_t i = 0; i < p.size(); ++i) {
