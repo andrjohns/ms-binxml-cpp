@@ -14,7 +14,7 @@ namespace binxml {
 
 class error : public std::runtime_error {
 public:
-    explicit error(const std::string& message);
+  explicit error(const std::string& message);
 };
 
 namespace tok {
@@ -84,106 +84,106 @@ constexpr std::uint8_t xml_decl = 0xFE;
 }  // namespace tok
 
 struct qname {
-    std::string ns;
-    std::string prefix;
-    std::string local;
-    // Unique per definition for the reader's lifetime; ids in the token stream are not (NmFlush, Nest).
-    std::uint32_t serial;
+  std::string ns;
+  std::string prefix;
+  std::string local;
+  // Unique per definition for the reader's lifetime; ids in the token stream are not (NmFlush, Nest).
+  std::uint32_t serial;
 };
 
 // Token payload; for decimals it starts at the length byte, as in .NET.
 struct value {
-    std::uint8_t token;
-    const std::uint8_t* data;
-    std::size_t size;
+  std::uint8_t token;
+  const std::uint8_t* data;
+  std::size_t size;
 };
 
 struct attribute {
-    const qname* name;
-    bool has_value;
-    value val;
-    // Set for the xmlns attributes XmlSqlBinaryReader synthesises for undeclared prefixes.
-    const std::string* implied;
+  const qname* name;
+  bool has_value;
+  value val;
+  // Set for the xmlns attributes XmlSqlBinaryReader synthesises for undeclared prefixes.
+  const std::string* implied;
 };
 
 enum class event { start_element, end_element, text, cdata, other, end_document };
 
 class reader {
 public:
-    reader(const std::uint8_t* data, std::size_t size);
+  reader(const std::uint8_t* data, std::size_t size);
 
-    event next();
-    const qname& element() const;
-    bool element_is_empty() const;
-    const std::vector<attribute>& attributes() const;
-    const value& text() const;
-    // Current qname table entry (as xsd:QName values resolve), or null if the id is unset or out of range.
-    const qname* name(std::uint32_t id) const;
-    std::size_t offset() const;
-    // XmlReader.LookupNamespace: null when the prefix is unbound. Scopes close on the call after end_element.
-    // Like element(), attributes() and text(), the result is valid until the next call to next().
-    const std::string* lookup_namespace(const std::string& prefix) const;
+  event next();
+  const qname& element() const;
+  bool element_is_empty() const;
+  const std::vector<attribute>& attributes() const;
+  const value& text() const;
+  // Current qname table entry (as xsd:QName values resolve), or null if the id is unset or out of range.
+  const qname* name(std::uint32_t id) const;
+  std::size_t offset() const;
+  // XmlReader.LookupNamespace: null when the prefix is unbound. Scopes close on the call after end_element.
+  // Like element(), attributes() and text(), the result is valid until the next call to next().
+  const std::string* lookup_namespace(const std::string& prefix) const;
 
 private:
-    struct tables {
-        std::vector<std::string> names;
-        std::vector<const qname*> qnames;
-    };
+  struct tables {
+    std::vector<std::string> names;
+    std::vector<const qname*> qnames;
+  };
 
-    struct ns_decl {
-        std::string prefix;
-        std::string uri;
-        std::size_t depth;
-        bool implied;
-    };
+  struct ns_decl {
+    std::string prefix;
+    std::string uri;
+    std::size_t depth;
+    bool implied;
+  };
 
-    const std::uint8_t* data_;
-    std::size_t size_;
-    std::size_t pos_;
-    int version_;
-    // Resolved names stay valid after the tables that defined them are flushed.
-    std::deque<qname> arena_;
-    tables tables_;
-    std::vector<tables> nested_;
-    std::size_t depth_;
-    bool pending_end_;
-    bool pop_pending_;
-    // As FinishCDATA: the chunks after the first are checked on the following call.
-    bool cdata_pending_;
-    const qname* element_;
-    bool empty_;
-    std::vector<attribute> attributes_;
-    value text_;
-    // Only read_element pushes, before it points implied attributes at the uris.
-    std::vector<ns_decl> namespaces_;
-    std::vector<const qname*> xmlns_names_;
-    // Per qname serial: the namespaces_ generation at which its element binding was last found unchanged.
-    std::vector<std::uint64_t> ns_checked_;
-    std::uint64_t ns_generation_;
+  const std::uint8_t* data_;
+  std::size_t size_;
+  std::size_t pos_;
+  int version_;
+  // Resolved names stay valid after the tables that defined them are flushed.
+  std::deque<qname> arena_;
+  tables tables_;
+  std::vector<tables> nested_;
+  std::size_t depth_;
+  bool pending_end_;
+  bool pop_pending_;
+  // As FinishCDATA: the chunks after the first are checked on the following call.
+  bool cdata_pending_;
+  const qname* element_;
+  bool empty_;
+  std::vector<attribute> attributes_;
+  value text_;
+  // Only read_element pushes, before it points implied attributes at the uris.
+  std::vector<ns_decl> namespaces_;
+  std::vector<const qname*> xmlns_names_;
+  // Per qname serial: the namespaces_ generation at which its element binding was last found unchanged.
+  std::vector<std::uint64_t> ns_checked_;
+  std::uint64_t ns_generation_;
 
-    void need(std::size_t n) const;
-    std::uint8_t read_byte();
-    std::uint32_t read_mb32();
-    std::string read_name_text();
-    void skip_text();
-    std::uint32_t read_name_ref();
-    std::uint32_t read_qname_ref();
-    void add_name();
-    void add_qname();
-    const qname* xmlns_name(const std::string& prefix);
-    void push_namespace(const std::string& prefix, const std::string& uri, bool implied);
-    void push_element_namespace();
-    void pop_namespaces();
-    void flush_names();
-    tables empty_tables() const;
-    int next_token();
-    int peek_token();
-    void read_header();
-    void read_element();
-    void scan_attributes();
-    value scan_value(std::uint8_t token);
-    void check_no_value_list();
-    void finish_cdata();
+  void need(std::size_t n) const;
+  std::uint8_t read_byte();
+  std::uint32_t read_mb32();
+  std::string read_name_text();
+  void skip_text();
+  std::uint32_t read_name_ref();
+  std::uint32_t read_qname_ref();
+  void add_name();
+  void add_qname();
+  const qname* xmlns_name(const std::string& prefix);
+  void push_namespace(const std::string& prefix, const std::string& uri, bool implied);
+  void push_element_namespace();
+  void pop_namespaces();
+  void flush_names();
+  tables empty_tables() const;
+  int next_token();
+  int peek_token();
+  void read_header();
+  void read_element();
+  void scan_attributes();
+  value scan_value(std::uint8_t token);
+  void check_no_value_list();
+  void finish_cdata();
 };
 
 bool is_value_token(int token);
@@ -212,9 +212,9 @@ std::string format_float(float v);
 
 // Proleptic Gregorian dates as .NET DateTime ticks (100 ns since 0001-01-01).
 struct civil {
-    int year;
-    int month;
-    int day;
+  int year;
+  int month;
+  int day;
 };
 
 bool valid_date(int y, int m, int d);
