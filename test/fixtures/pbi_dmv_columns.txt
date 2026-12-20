@@ -1,0 +1,293 @@
+S	0	soap	Envelope	http://schemas.xmlsoap.org/soap/envelope/	0
+A	xmlns	soap	http://www.w3.org/2000/xmlns/	http://schemas.xmlsoap.org/soap/envelope/
+N	soap	http://schemas.xmlsoap.org/soap/envelope/
+S	1	soap	Body	http://schemas.xmlsoap.org/soap/envelope/	0
+N	soap	http://schemas.xmlsoap.org/soap/envelope/
+S	2		ExecuteResponse	urn:schemas-microsoft-com:xml-analysis	0
+A		xmlns	http://www.w3.org/2000/xmlns/	urn:schemas-microsoft-com:xml-analysis
+N		urn:schemas-microsoft-com:xml-analysis
+S	3		return	urn:schemas-microsoft-com:xml-analysis	0
+N		urn:schemas-microsoft-com:xml-analysis
+S	4		root	urn:schemas-microsoft-com:xml-analysis:rowset	0
+A		xmlns	http://www.w3.org/2000/xmlns/	urn:schemas-microsoft-com:xml-analysis:rowset
+A	xmlns	xsi	http://www.w3.org/2000/xmlns/	http://www.w3.org/2001/XMLSchema-instance
+A	xmlns	xsd	http://www.w3.org/2000/xmlns/	http://www.w3.org/2001/XMLSchema
+A	xmlns	msxmla	http://www.w3.org/2000/xmlns/	http://schemas.microsoft.com/analysisservices/2003/xmla
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+N	msxmla	http://schemas.microsoft.com/analysisservices/2003/xmla
+N	xsd	http://www.w3.org/2001/XMLSchema
+N	xsi	http://www.w3.org/2001/XMLSchema-instance
+S	5	xsd	schema	http://www.w3.org/2001/XMLSchema	0
+A		targetNamespace		urn:schemas-microsoft-com:xml-analysis:rowset
+A	xmlns	sql	http://www.w3.org/2000/xmlns/	urn:schemas-microsoft-com:xml-sql
+A		elementFormDefault		qualified
+N	sql	urn:schemas-microsoft-com:xml-sql
+N	xsd	http://www.w3.org/2001/XMLSchema
+S	6	xsd	element	http://www.w3.org/2001/XMLSchema	0
+A		name		root
+N	xsd	http://www.w3.org/2001/XMLSchema
+S	7	xsd	complexType	http://www.w3.org/2001/XMLSchema	0
+N	xsd	http://www.w3.org/2001/XMLSchema
+S	8	xsd	sequence	http://www.w3.org/2001/XMLSchema	0
+A		minOccurs		0
+A		maxOccurs		unbounded
+N	xsd	http://www.w3.org/2001/XMLSchema
+S	9	xsd	element	http://www.w3.org/2001/XMLSchema	1
+A		name		row
+A		type		row
+N	xsd	http://www.w3.org/2001/XMLSchema
+E	8
+E	7
+E	6
+S	6	xsd	simpleType	http://www.w3.org/2001/XMLSchema	0
+A		name		uuid
+N	xsd	http://www.w3.org/2001/XMLSchema
+S	7	xsd	restriction	http://www.w3.org/2001/XMLSchema	0
+A		base		xsd:string
+N	xsd	http://www.w3.org/2001/XMLSchema
+S	8	xsd	pattern	http://www.w3.org/2001/XMLSchema	1
+A		value		[0-9a-zA-Z]{8}-[0-9a-zA-Z]{4}-[0-9a-zA-Z]{4}-[0-9a-zA-Z]{4}-[0-9a-zA-Z]{12}
+N	xsd	http://www.w3.org/2001/XMLSchema
+E	7
+E	6
+S	6	xsd	complexType	http://www.w3.org/2001/XMLSchema	0
+A		name		xmlDocument
+N	xsd	http://www.w3.org/2001/XMLSchema
+S	7	xsd	sequence	http://www.w3.org/2001/XMLSchema	0
+N	xsd	http://www.w3.org/2001/XMLSchema
+S	8	xsd	any	http://www.w3.org/2001/XMLSchema	1
+N	xsd	http://www.w3.org/2001/XMLSchema
+E	7
+E	6
+S	6	xsd	complexType	http://www.w3.org/2001/XMLSchema	0
+A		name		row
+N	xsd	http://www.w3.org/2001/XMLSchema
+S	7	xsd	sequence	http://www.w3.org/2001/XMLSchema	0
+N	xsd	http://www.w3.org/2001/XMLSchema
+S	8	xsd	element	http://www.w3.org/2001/XMLSchema	1
+A	sql	field	urn:schemas-microsoft-com:xml-sql	TableID
+A		name		C0
+A		type		xsd:unsignedLong
+A		minOccurs		0
+N	sql	urn:schemas-microsoft-com:xml-sql
+N	xsd	http://www.w3.org/2001/XMLSchema
+S	8	xsd	element	http://www.w3.org/2001/XMLSchema	1
+A	sql	field	urn:schemas-microsoft-com:xml-sql	ExplicitName
+A		name		C1
+A		type		xsd:string
+A		minOccurs		0
+N	sql	urn:schemas-microsoft-com:xml-sql
+N	xsd	http://www.w3.org/2001/XMLSchema
+S	8	xsd	element	http://www.w3.org/2001/XMLSchema	1
+A	sql	field	urn:schemas-microsoft-com:xml-sql	ExplicitDataType
+A		name		C2
+A		type		xsd:long
+A		minOccurs		0
+N	sql	urn:schemas-microsoft-com:xml-sql
+N	xsd	http://www.w3.org/2001/XMLSchema
+S	8	xsd	element	http://www.w3.org/2001/XMLSchema	1
+A	sql	field	urn:schemas-microsoft-com:xml-sql	IsHidden
+A		name		C3
+A		type		xsd:boolean
+A		minOccurs		0
+N	sql	urn:schemas-microsoft-com:xml-sql
+N	xsd	http://www.w3.org/2001/XMLSchema
+S	8	xsd	element	http://www.w3.org/2001/XMLSchema	1
+A	sql	field	urn:schemas-microsoft-com:xml-sql	ModifiedTime
+A		name		C4
+A		type		xsd:dateTime
+A		minOccurs		0
+N	sql	urn:schemas-microsoft-com:xml-sql
+N	xsd	http://www.w3.org/2001/XMLSchema
+E	7
+E	6
+E	5
+S	5		row	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+S	6		C0	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	12
+E	6
+S	6		C1	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	RowNumber-2662979B-1795-4F74-8F37-6A1BA8059B61
+E	6
+S	6		C2	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	6
+E	6
+S	6		C3	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	true
+E	6
+S	6		C4	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	2020/12/16T21:46:12.8070	637437519728070000
+E	6
+E	5
+S	5		row	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+S	6		C0	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	12
+E	6
+S	6		C1	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	CustomerKey
+E	6
+S	6		C2	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	6
+E	6
+S	6		C3	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	true
+E	6
+S	6		C4	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	2022/09/22T22:59:56.7100	637994843967100000
+E	6
+E	5
+S	5		row	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+S	6		C0	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	12
+E	6
+S	6		C1	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	Customer ID
+E	6
+S	6		C2	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	2
+E	6
+S	6		C3	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	false
+E	6
+S	6		C4	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	2026/08/20T05:13:21.8030	639227996018030000
+E	6
+E	5
+S	5		row	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+S	6		C0	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	12
+E	6
+S	6		C1	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	Customer
+E	6
+S	6		C2	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	2
+E	6
+S	6		C3	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	false
+E	6
+S	6		C4	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	2026/08/20T05:13:21.8800	639227996018800000
+E	6
+E	5
+S	5		row	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+S	6		C0	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	12
+E	6
+S	6		C1	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	City
+E	6
+S	6		C2	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	2
+E	6
+S	6		C3	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	false
+E	6
+S	6		C4	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	2026/08/20T05:13:21.9030	639227996019030000
+E	6
+E	5
+S	5		row	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+S	6		C0	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	12
+E	6
+S	6		C1	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	State-Province
+E	6
+S	6		C2	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	2
+E	6
+S	6		C3	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	false
+E	6
+S	6		C4	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	2026/08/20T05:13:21.9200	639227996019200000
+E	6
+E	5
+S	5		row	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+S	6		C0	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	12
+E	6
+S	6		C1	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	Country-Region
+E	6
+S	6		C2	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	2
+E	6
+S	6		C3	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	false
+E	6
+S	6		C4	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	2026/08/20T05:13:21.9400	639227996019400000
+E	6
+E	5
+S	5		row	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+S	6		C0	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	12
+E	6
+S	6		C1	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	Postal Code
+E	6
+S	6		C2	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	2
+E	6
+S	6		C3	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	false
+E	6
+S	6		C4	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	2026/08/20T05:13:21.9600	639227996019600000
+E	6
+E	5
+E	4
+E	3
+E	2
+E	1
+E	0

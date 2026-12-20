@@ -1,0 +1,6 @@
+S	0		root		1
+A	xmlns	a	http://www.w3.org/2000/xmlns/	urn:b
+A	a	x	urn:a	1
+A	xmlns	a	http://www.w3.org/2000/xmlns/	urn:a
+N		
+N	a	urn:a

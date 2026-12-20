@@ -1,0 +1,39 @@
+S	0		r		0
+N		
+S	1		v		0
+N		
+T	2	dflt é
+E	1
+S	1		v		0
+N		
+T	2	�
+E	1
+S	1		v		0
+N		
+T	2	BE é
+E	1
+S	1		v		0
+N		
+T	2	�A
+E	1
+S	1		v		0
+N		
+T	2	A�
+E	1
+S	1		v		0
+N		
+T	2	LE32 😀
+E	1
+S	1		v		0
+N		
+T	2	���
+E	1
+S	1		v		0
+N		
+T	2	BE32 😀
+E	1
+S	1		v		0
+N		
+T	2	ᄀ��
+E	1
+E	0

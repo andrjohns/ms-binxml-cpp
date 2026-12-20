@@ -1,0 +1,359 @@
+S	0	soap	Envelope	http://schemas.xmlsoap.org/soap/envelope/	0
+A	xmlns	soap	http://www.w3.org/2000/xmlns/	http://schemas.xmlsoap.org/soap/envelope/
+N	soap	http://schemas.xmlsoap.org/soap/envelope/
+S	1	soap	Body	http://schemas.xmlsoap.org/soap/envelope/	0
+N	soap	http://schemas.xmlsoap.org/soap/envelope/
+S	2		ExecuteResponse	urn:schemas-microsoft-com:xml-analysis	0
+A		xmlns	http://www.w3.org/2000/xmlns/	urn:schemas-microsoft-com:xml-analysis
+N		urn:schemas-microsoft-com:xml-analysis
+S	3		return	urn:schemas-microsoft-com:xml-analysis	0
+N		urn:schemas-microsoft-com:xml-analysis
+S	4		root	urn:schemas-microsoft-com:xml-analysis:rowset	0
+A		xmlns	http://www.w3.org/2000/xmlns/	urn:schemas-microsoft-com:xml-analysis:rowset
+A	xmlns	xsi	http://www.w3.org/2000/xmlns/	http://www.w3.org/2001/XMLSchema-instance
+A	xmlns	xsd	http://www.w3.org/2000/xmlns/	http://www.w3.org/2001/XMLSchema
+A	xmlns	msxmla	http://www.w3.org/2000/xmlns/	http://schemas.microsoft.com/analysisservices/2003/xmla
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+N	msxmla	http://schemas.microsoft.com/analysisservices/2003/xmla
+N	xsd	http://www.w3.org/2001/XMLSchema
+N	xsi	http://www.w3.org/2001/XMLSchema-instance
+S	5	xsd	schema	http://www.w3.org/2001/XMLSchema	0
+A		targetNamespace		urn:schemas-microsoft-com:xml-analysis:rowset
+A	xmlns	sql	http://www.w3.org/2000/xmlns/	urn:schemas-microsoft-com:xml-sql
+A		elementFormDefault		qualified
+N	sql	urn:schemas-microsoft-com:xml-sql
+N	xsd	http://www.w3.org/2001/XMLSchema
+S	6	xsd	element	http://www.w3.org/2001/XMLSchema	0
+A		name		root
+N	xsd	http://www.w3.org/2001/XMLSchema
+S	7	xsd	complexType	http://www.w3.org/2001/XMLSchema	0
+N	xsd	http://www.w3.org/2001/XMLSchema
+S	8	xsd	sequence	http://www.w3.org/2001/XMLSchema	0
+A		minOccurs		0
+A		maxOccurs		unbounded
+N	xsd	http://www.w3.org/2001/XMLSchema
+S	9	xsd	element	http://www.w3.org/2001/XMLSchema	1
+A		name		row
+A		type		row
+N	xsd	http://www.w3.org/2001/XMLSchema
+E	8
+E	7
+E	6
+S	6	xsd	simpleType	http://www.w3.org/2001/XMLSchema	0
+A		name		uuid
+N	xsd	http://www.w3.org/2001/XMLSchema
+S	7	xsd	restriction	http://www.w3.org/2001/XMLSchema	0
+A		base		xsd:string
+N	xsd	http://www.w3.org/2001/XMLSchema
+S	8	xsd	pattern	http://www.w3.org/2001/XMLSchema	1
+A		value		[0-9a-zA-Z]{8}-[0-9a-zA-Z]{4}-[0-9a-zA-Z]{4}-[0-9a-zA-Z]{4}-[0-9a-zA-Z]{12}
+N	xsd	http://www.w3.org/2001/XMLSchema
+E	7
+E	6
+S	6	xsd	complexType	http://www.w3.org/2001/XMLSchema	0
+A		name		xmlDocument
+N	xsd	http://www.w3.org/2001/XMLSchema
+S	7	xsd	sequence	http://www.w3.org/2001/XMLSchema	0
+N	xsd	http://www.w3.org/2001/XMLSchema
+S	8	xsd	any	http://www.w3.org/2001/XMLSchema	1
+N	xsd	http://www.w3.org/2001/XMLSchema
+E	7
+E	6
+S	6	xsd	complexType	http://www.w3.org/2001/XMLSchema	0
+A		name		row
+N	xsd	http://www.w3.org/2001/XMLSchema
+S	7	xsd	sequence	http://www.w3.org/2001/XMLSchema	0
+N	xsd	http://www.w3.org/2001/XMLSchema
+S	8	xsd	element	http://www.w3.org/2001/XMLSchema	1
+A	sql	field	urn:schemas-microsoft-com:xml-sql	Product[ProductKey]
+A		name		C00
+A		type		xsd:long
+A		minOccurs		0
+N	sql	urn:schemas-microsoft-com:xml-sql
+N	xsd	http://www.w3.org/2001/XMLSchema
+S	8	xsd	element	http://www.w3.org/2001/XMLSchema	1
+A	sql	field	urn:schemas-microsoft-com:xml-sql	Product[SKU]
+A		name		C01
+A		type		xsd:string
+A		minOccurs		0
+N	sql	urn:schemas-microsoft-com:xml-sql
+N	xsd	http://www.w3.org/2001/XMLSchema
+S	8	xsd	element	http://www.w3.org/2001/XMLSchema	1
+A	sql	field	urn:schemas-microsoft-com:xml-sql	Product[Product]
+A		name		C02
+A		type		xsd:string
+A		minOccurs		0
+N	sql	urn:schemas-microsoft-com:xml-sql
+N	xsd	http://www.w3.org/2001/XMLSchema
+S	8	xsd	element	http://www.w3.org/2001/XMLSchema	1
+A	sql	field	urn:schemas-microsoft-com:xml-sql	Product[Standard Cost]
+A		name		C03
+A		type		xsd:double
+A		minOccurs		0
+N	sql	urn:schemas-microsoft-com:xml-sql
+N	xsd	http://www.w3.org/2001/XMLSchema
+S	8	xsd	element	http://www.w3.org/2001/XMLSchema	1
+A	sql	field	urn:schemas-microsoft-com:xml-sql	Product[Color]
+A		name		C04
+A		type		xsd:string
+A		minOccurs		0
+N	sql	urn:schemas-microsoft-com:xml-sql
+N	xsd	http://www.w3.org/2001/XMLSchema
+S	8	xsd	element	http://www.w3.org/2001/XMLSchema	1
+A	sql	field	urn:schemas-microsoft-com:xml-sql	Product[List Price]
+A		name		C05
+A		type		xsd:double
+A		minOccurs		0
+N	sql	urn:schemas-microsoft-com:xml-sql
+N	xsd	http://www.w3.org/2001/XMLSchema
+S	8	xsd	element	http://www.w3.org/2001/XMLSchema	1
+A	sql	field	urn:schemas-microsoft-com:xml-sql	Product[Model]
+A		name		C06
+A		type		xsd:string
+A		minOccurs		0
+N	sql	urn:schemas-microsoft-com:xml-sql
+N	xsd	http://www.w3.org/2001/XMLSchema
+S	8	xsd	element	http://www.w3.org/2001/XMLSchema	1
+A	sql	field	urn:schemas-microsoft-com:xml-sql	Product[Subcategory]
+A		name		C07
+A		type		xsd:string
+A		minOccurs		0
+N	sql	urn:schemas-microsoft-com:xml-sql
+N	xsd	http://www.w3.org/2001/XMLSchema
+S	8	xsd	element	http://www.w3.org/2001/XMLSchema	1
+A	sql	field	urn:schemas-microsoft-com:xml-sql	Product[Category]
+A		name		C08
+A		type		xsd:string
+A		minOccurs		0
+N	sql	urn:schemas-microsoft-com:xml-sql
+N	xsd	http://www.w3.org/2001/XMLSchema
+S	8	xsd	element	http://www.w3.org/2001/XMLSchema	1
+A	sql	field	urn:schemas-microsoft-com:xml-sql	Product[Sorting]
+A		name		C09
+A		type		xsd:long
+A		minOccurs		0
+N	sql	urn:schemas-microsoft-com:xml-sql
+N	xsd	http://www.w3.org/2001/XMLSchema
+E	7
+E	6
+E	5
+S	5		row	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+S	6		C00	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	210
+E	6
+S	6		C01	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	FR-R92B-58
+E	6
+S	6		C02	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	HL Road Frame - Black, 58
+E	6
+S	6		C03	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	868.6342
+E	6
+S	6		C04	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	Black
+E	6
+S	6		C05	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	1431.5
+E	6
+S	6		C06	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	HL Road Frame
+E	6
+S	6		C07	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	Road Frames
+E	6
+S	6		C08	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	Components
+E	6
+S	6		C09	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	2
+E	6
+E	5
+S	5		row	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+S	6		C00	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	211
+E	6
+S	6		C01	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	FR-R92R-58
+E	6
+S	6		C02	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	HL Road Frame - Red, 58
+E	6
+S	6		C03	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	868.6342
+E	6
+S	6		C04	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	Red
+E	6
+S	6		C05	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	1431.5
+E	6
+S	6		C06	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	HL Road Frame
+E	6
+S	6		C07	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	Road Frames
+E	6
+S	6		C08	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	Components
+E	6
+S	6		C09	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	2
+E	6
+E	5
+S	5		row	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+S	6		C00	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	212
+E	6
+S	6		C01	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	HL-U509-R
+E	6
+S	6		C02	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	Sport-100 Helmet, Red
+E	6
+S	6		C03	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	12.0278
+E	6
+S	6		C04	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	Red
+E	6
+S	6		C05	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	33.6442
+E	6
+S	6		C06	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	Sport-100
+E	6
+S	6		C07	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	Helmets
+E	6
+S	6		C08	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	Accessories
+E	6
+S	6		C09	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	4
+E	6
+E	5
+S	5		row	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+S	6		C00	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	213
+E	6
+S	6		C01	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	HL-U509-R
+E	6
+S	6		C02	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	Sport-100 Helmet, Red
+E	6
+S	6		C03	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	13.8782
+E	6
+S	6		C04	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	Red
+E	6
+S	6		C05	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	33.6442
+E	6
+S	6		C06	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	Sport-100
+E	6
+S	6		C07	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	Helmets
+E	6
+S	6		C08	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	Accessories
+E	6
+S	6		C09	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	4
+E	6
+E	5
+S	5		row	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+S	6		C00	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	214
+E	6
+S	6		C01	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	HL-U509-R
+E	6
+S	6		C02	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	Sport-100 Helmet, Red
+E	6
+S	6		C03	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	13.0863
+E	6
+S	6		C04	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	Red
+E	6
+S	6		C05	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	34.99
+E	6
+S	6		C06	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	Sport-100
+E	6
+S	6		C07	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	Helmets
+E	6
+S	6		C08	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	Accessories
+E	6
+S	6		C09	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	4
+E	6
+E	5
+E	4
+E	3
+E	2
+E	1
+E	0

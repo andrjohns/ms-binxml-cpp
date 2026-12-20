@@ -1,0 +1,13 @@
+S	0		r		0
+A	xmlns	a	http://www.w3.org/2000/xmlns/	urn:a
+N		
+N	a	urn:a
+S	1		q		0
+N		
+T	2	a:v
+E	1
+S	1		pad		0
+N		
+T	2	enough bytes to cover the stale token length
+E	1
+E	0

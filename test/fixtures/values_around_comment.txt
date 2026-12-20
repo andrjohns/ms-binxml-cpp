@@ -1,0 +1,6 @@
+S	0		root		0
+N		
+T	1	a
+O	1
+T	1	b
+E	0

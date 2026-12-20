@@ -1,0 +1,2883 @@
+S	0	soap	Envelope	http://schemas.xmlsoap.org/soap/envelope/	0
+A	xmlns	soap	http://www.w3.org/2000/xmlns/	http://schemas.xmlsoap.org/soap/envelope/
+N	soap	http://schemas.xmlsoap.org/soap/envelope/
+S	1	soap	Body	http://schemas.xmlsoap.org/soap/envelope/	0
+N	soap	http://schemas.xmlsoap.org/soap/envelope/
+S	2		ExecuteResponse	urn:schemas-microsoft-com:xml-analysis	0
+A		xmlns	http://www.w3.org/2000/xmlns/	urn:schemas-microsoft-com:xml-analysis
+N		urn:schemas-microsoft-com:xml-analysis
+S	3		return	urn:schemas-microsoft-com:xml-analysis	0
+N		urn:schemas-microsoft-com:xml-analysis
+S	4		root	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+A		xmlns	http://www.w3.org/2000/xmlns/	urn:schemas-microsoft-com:xml-analysis:mddataset
+A	xmlns	xsi	http://www.w3.org/2000/xmlns/	http://www.w3.org/2001/XMLSchema-instance
+A	xmlns	xsd	http://www.w3.org/2000/xmlns/	http://www.w3.org/2001/XMLSchema
+A	xmlns	msxmla	http://www.w3.org/2000/xmlns/	http://schemas.microsoft.com/analysisservices/2003/xmla
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+N	msxmla	http://schemas.microsoft.com/analysisservices/2003/xmla
+N	xsd	http://www.w3.org/2001/XMLSchema
+N	xsi	http://www.w3.org/2001/XMLSchema-instance
+S	5	xs	schema	http://www.w3.org/2001/XMLSchema	0
+A		targetNamespace		urn:schemas-microsoft-com:xml-analysis:mddataset
+A		elementFormDefault		qualified
+A		xmlns	http://www.w3.org/2000/xmlns/	urn:schemas-microsoft-com:xml-analysis:mddataset
+A	xmlns	xs	http://www.w3.org/2000/xmlns/	http://www.w3.org/2001/XMLSchema
+A	xmlns	msxmla	http://www.w3.org/2000/xmlns/	http://schemas.microsoft.com/analysisservices/2003/xmla
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+N	msxmla	http://schemas.microsoft.com/analysisservices/2003/xmla
+N	xs	http://www.w3.org/2001/XMLSchema
+O	6
+S	6	xs	import	http://www.w3.org/2001/XMLSchema	1
+A		namespace		http://schemas.microsoft.com/analysisservices/2003/xmla
+N	xs	http://www.w3.org/2001/XMLSchema
+S	6	xs	complexType	http://www.w3.org/2001/XMLSchema	0
+A		name		MemberType
+N	xs	http://www.w3.org/2001/XMLSchema
+S	7	xs	sequence	http://www.w3.org/2001/XMLSchema	0
+N	xs	http://www.w3.org/2001/XMLSchema
+S	8	xs	any	http://www.w3.org/2001/XMLSchema	1
+A		namespace		##targetNamespace
+A		minOccurs		0
+A		maxOccurs		unbounded
+A		processContents		skip
+N	xs	http://www.w3.org/2001/XMLSchema
+E	7
+S	7	xs	attribute	http://www.w3.org/2001/XMLSchema	1
+A		name		Hierarchy
+A		type		xs:string
+N	xs	http://www.w3.org/2001/XMLSchema
+E	6
+S	6	xs	complexType	http://www.w3.org/2001/XMLSchema	0
+A		name		PropType
+N	xs	http://www.w3.org/2001/XMLSchema
+S	7	xs	sequence	http://www.w3.org/2001/XMLSchema	0
+N	xs	http://www.w3.org/2001/XMLSchema
+S	8	xs	element	http://www.w3.org/2001/XMLSchema	1
+A		name		Default
+A		minOccurs		0
+N	xs	http://www.w3.org/2001/XMLSchema
+E	7
+S	7	xs	attribute	http://www.w3.org/2001/XMLSchema	1
+A		name		name
+A		type		xs:string
+A		use		required
+N	xs	http://www.w3.org/2001/XMLSchema
+S	7	xs	attribute	http://www.w3.org/2001/XMLSchema	1
+A		name		type
+A		type		xs:QName
+N	xs	http://www.w3.org/2001/XMLSchema
+E	6
+S	6	xs	complexType	http://www.w3.org/2001/XMLSchema	0
+A		name		TupleType
+N	xs	http://www.w3.org/2001/XMLSchema
+S	7	xs	sequence	http://www.w3.org/2001/XMLSchema	0
+N	xs	http://www.w3.org/2001/XMLSchema
+S	8	xs	element	http://www.w3.org/2001/XMLSchema	1
+A		name		Member
+A		type		MemberType
+A		minOccurs		0
+A		maxOccurs		unbounded
+N	xs	http://www.w3.org/2001/XMLSchema
+E	7
+E	6
+S	6	xs	complexType	http://www.w3.org/2001/XMLSchema	0
+A		name		MembersType
+N	xs	http://www.w3.org/2001/XMLSchema
+S	7	xs	sequence	http://www.w3.org/2001/XMLSchema	0
+N	xs	http://www.w3.org/2001/XMLSchema
+S	8	xs	element	http://www.w3.org/2001/XMLSchema	1
+A		name		Member
+A		type		MemberType
+A		minOccurs		0
+A		maxOccurs		unbounded
+N	xs	http://www.w3.org/2001/XMLSchema
+E	7
+S	7	xs	attribute	http://www.w3.org/2001/XMLSchema	1
+A		name		Hierarchy
+A		type		xs:string
+A		use		required
+N	xs	http://www.w3.org/2001/XMLSchema
+E	6
+S	6	xs	complexType	http://www.w3.org/2001/XMLSchema	0
+A		name		TuplesType
+N	xs	http://www.w3.org/2001/XMLSchema
+S	7	xs	sequence	http://www.w3.org/2001/XMLSchema	0
+N	xs	http://www.w3.org/2001/XMLSchema
+S	8	xs	element	http://www.w3.org/2001/XMLSchema	1
+A		name		Tuple
+A		type		TupleType
+A		minOccurs		0
+A		maxOccurs		unbounded
+N	xs	http://www.w3.org/2001/XMLSchema
+E	7
+E	6
+S	6	xs	group	http://www.w3.org/2001/XMLSchema	0
+A		name		SetType
+N	xs	http://www.w3.org/2001/XMLSchema
+S	7	xs	choice	http://www.w3.org/2001/XMLSchema	0
+N	xs	http://www.w3.org/2001/XMLSchema
+S	8	xs	element	http://www.w3.org/2001/XMLSchema	1
+A		name		Members
+A		type		MembersType
+N	xs	http://www.w3.org/2001/XMLSchema
+S	8	xs	element	http://www.w3.org/2001/XMLSchema	1
+A		name		Tuples
+A		type		TuplesType
+N	xs	http://www.w3.org/2001/XMLSchema
+S	8	xs	element	http://www.w3.org/2001/XMLSchema	1
+A		name		CrossProduct
+A		type		SetListType
+N	xs	http://www.w3.org/2001/XMLSchema
+S	8	xs	element	http://www.w3.org/2001/XMLSchema	1
+A		ref		msxmla:NormTupleSet
+N	xs	http://www.w3.org/2001/XMLSchema
+S	8	xs	element	http://www.w3.org/2001/XMLSchema	0
+A		name		Union
+N	xs	http://www.w3.org/2001/XMLSchema
+S	9	xs	complexType	http://www.w3.org/2001/XMLSchema	0
+N	xs	http://www.w3.org/2001/XMLSchema
+S	10	xs	group	http://www.w3.org/2001/XMLSchema	1
+A		ref		SetType
+A		minOccurs		0
+A		maxOccurs		unbounded
+N	xs	http://www.w3.org/2001/XMLSchema
+E	9
+E	8
+E	7
+E	6
+S	6	xs	complexType	http://www.w3.org/2001/XMLSchema	0
+A		name		SetListType
+N	xs	http://www.w3.org/2001/XMLSchema
+S	7	xs	group	http://www.w3.org/2001/XMLSchema	1
+A		ref		SetType
+A		minOccurs		0
+A		maxOccurs		unbounded
+N	xs	http://www.w3.org/2001/XMLSchema
+S	7	xs	attribute	http://www.w3.org/2001/XMLSchema	1
+A		name		Size
+A		type		xs:unsignedInt
+N	xs	http://www.w3.org/2001/XMLSchema
+E	6
+S	6	xs	complexType	http://www.w3.org/2001/XMLSchema	0
+A		name		OlapInfo
+N	xs	http://www.w3.org/2001/XMLSchema
+S	7	xs	sequence	http://www.w3.org/2001/XMLSchema	0
+N	xs	http://www.w3.org/2001/XMLSchema
+S	8	xs	element	http://www.w3.org/2001/XMLSchema	0
+A		name		CubeInfo
+N	xs	http://www.w3.org/2001/XMLSchema
+S	9	xs	complexType	http://www.w3.org/2001/XMLSchema	0
+N	xs	http://www.w3.org/2001/XMLSchema
+S	10	xs	sequence	http://www.w3.org/2001/XMLSchema	0
+N	xs	http://www.w3.org/2001/XMLSchema
+S	11	xs	element	http://www.w3.org/2001/XMLSchema	0
+A		name		Cube
+A		maxOccurs		unbounded
+N	xs	http://www.w3.org/2001/XMLSchema
+S	12	xs	complexType	http://www.w3.org/2001/XMLSchema	0
+N	xs	http://www.w3.org/2001/XMLSchema
+S	13	xs	sequence	http://www.w3.org/2001/XMLSchema	0
+N	xs	http://www.w3.org/2001/XMLSchema
+S	14	xs	element	http://www.w3.org/2001/XMLSchema	1
+A		name		CubeName
+A		type		xs:string
+N	xs	http://www.w3.org/2001/XMLSchema
+S	14	xs	element	http://www.w3.org/2001/XMLSchema	1
+A		name		LastDataUpdate
+A		minOccurs		0
+A		type		xs:dateTime
+N	xs	http://www.w3.org/2001/XMLSchema
+S	14	xs	element	http://www.w3.org/2001/XMLSchema	1
+A		name		LastSchemaUpdate
+A		minOccurs		0
+A		type		xs:dateTime
+N	xs	http://www.w3.org/2001/XMLSchema
+E	13
+E	12
+E	11
+E	10
+E	9
+E	8
+S	8	xs	element	http://www.w3.org/2001/XMLSchema	0
+A		name		AxesInfo
+N	xs	http://www.w3.org/2001/XMLSchema
+S	9	xs	complexType	http://www.w3.org/2001/XMLSchema	0
+N	xs	http://www.w3.org/2001/XMLSchema
+S	10	xs	sequence	http://www.w3.org/2001/XMLSchema	0
+N	xs	http://www.w3.org/2001/XMLSchema
+S	11	xs	element	http://www.w3.org/2001/XMLSchema	0
+A		name		AxisInfo
+A		maxOccurs		unbounded
+N	xs	http://www.w3.org/2001/XMLSchema
+S	12	xs	complexType	http://www.w3.org/2001/XMLSchema	0
+N	xs	http://www.w3.org/2001/XMLSchema
+S	13	xs	sequence	http://www.w3.org/2001/XMLSchema	0
+N	xs	http://www.w3.org/2001/XMLSchema
+S	14	xs	element	http://www.w3.org/2001/XMLSchema	0
+A		name		HierarchyInfo
+A		minOccurs		0
+A		maxOccurs		unbounded
+N	xs	http://www.w3.org/2001/XMLSchema
+S	15	xs	complexType	http://www.w3.org/2001/XMLSchema	0
+N	xs	http://www.w3.org/2001/XMLSchema
+S	16	xs	sequence	http://www.w3.org/2001/XMLSchema	0
+N	xs	http://www.w3.org/2001/XMLSchema
+S	17	xs	any	http://www.w3.org/2001/XMLSchema	1
+A		namespace		##targetNamespace
+A		minOccurs		0
+A		maxOccurs		unbounded
+A		processContents		skip
+N	xs	http://www.w3.org/2001/XMLSchema
+E	16
+S	16	xs	attribute	http://www.w3.org/2001/XMLSchema	1
+A		name		name
+A		type		xs:string
+A		use		required
+N	xs	http://www.w3.org/2001/XMLSchema
+E	15
+E	14
+E	13
+S	13	xs	attribute	http://www.w3.org/2001/XMLSchema	1
+A		name		name
+A		type		xs:string
+N	xs	http://www.w3.org/2001/XMLSchema
+E	12
+E	11
+E	10
+E	9
+E	8
+S	8	xs	element	http://www.w3.org/2001/XMLSchema	0
+A		name		CellInfo
+N	xs	http://www.w3.org/2001/XMLSchema
+S	9	xs	complexType	http://www.w3.org/2001/XMLSchema	0
+N	xs	http://www.w3.org/2001/XMLSchema
+S	10	xs	choice	http://www.w3.org/2001/XMLSchema	0
+A		minOccurs		0
+A		maxOccurs		unbounded
+N	xs	http://www.w3.org/2001/XMLSchema
+S	11	xs	any	http://www.w3.org/2001/XMLSchema	1
+A		namespace		##targetNamespace
+A		minOccurs		0
+A		maxOccurs		unbounded
+A		processContents		skip
+N	xs	http://www.w3.org/2001/XMLSchema
+E	10
+E	9
+E	8
+E	7
+E	6
+S	6	xs	complexType	http://www.w3.org/2001/XMLSchema	0
+A		name		Axes
+N	xs	http://www.w3.org/2001/XMLSchema
+S	7	xs	sequence	http://www.w3.org/2001/XMLSchema	0
+N	xs	http://www.w3.org/2001/XMLSchema
+S	8	xs	element	http://www.w3.org/2001/XMLSchema	0
+A		name		Axis
+A		maxOccurs		unbounded
+N	xs	http://www.w3.org/2001/XMLSchema
+S	9	xs	complexType	http://www.w3.org/2001/XMLSchema	0
+N	xs	http://www.w3.org/2001/XMLSchema
+S	10	xs	group	http://www.w3.org/2001/XMLSchema	1
+A		ref		SetType
+A		minOccurs		0
+A		maxOccurs		unbounded
+N	xs	http://www.w3.org/2001/XMLSchema
+S	10	xs	attribute	http://www.w3.org/2001/XMLSchema	1
+A		name		name
+A		type		xs:string
+N	xs	http://www.w3.org/2001/XMLSchema
+E	9
+E	8
+E	7
+E	6
+S	6	xs	complexType	http://www.w3.org/2001/XMLSchema	0
+A		name		CellData
+N	xs	http://www.w3.org/2001/XMLSchema
+S	7	xs	sequence	http://www.w3.org/2001/XMLSchema	0
+N	xs	http://www.w3.org/2001/XMLSchema
+S	8	xs	element	http://www.w3.org/2001/XMLSchema	0
+A		name		Cell
+A		minOccurs		0
+A		maxOccurs		unbounded
+N	xs	http://www.w3.org/2001/XMLSchema
+S	9	xs	complexType	http://www.w3.org/2001/XMLSchema	0
+N	xs	http://www.w3.org/2001/XMLSchema
+S	10	xs	sequence	http://www.w3.org/2001/XMLSchema	0
+N	xs	http://www.w3.org/2001/XMLSchema
+S	11	xs	any	http://www.w3.org/2001/XMLSchema	1
+A		namespace		##targetNamespace
+A		minOccurs		0
+A		maxOccurs		unbounded
+A		processContents		skip
+N	xs	http://www.w3.org/2001/XMLSchema
+E	10
+S	10	xs	attribute	http://www.w3.org/2001/XMLSchema	1
+A		name		CellOrdinal
+A		type		xs:unsignedInt
+A		use		required
+N	xs	http://www.w3.org/2001/XMLSchema
+E	9
+E	8
+E	7
+E	6
+S	6	xs	element	http://www.w3.org/2001/XMLSchema	0
+A		name		root
+N	xs	http://www.w3.org/2001/XMLSchema
+S	7	xs	complexType	http://www.w3.org/2001/XMLSchema	0
+N	xs	http://www.w3.org/2001/XMLSchema
+S	8	xs	sequence	http://www.w3.org/2001/XMLSchema	0
+N	xs	http://www.w3.org/2001/XMLSchema
+S	9	xs	any	http://www.w3.org/2001/XMLSchema	1
+A		namespace		http://www.w3.org/2001/XMLSchema
+A		processContents		strict
+A		minOccurs		0
+N	xs	http://www.w3.org/2001/XMLSchema
+S	9	xs	element	http://www.w3.org/2001/XMLSchema	1
+A		name		OlapInfo
+A		type		OlapInfo
+A		minOccurs		0
+N	xs	http://www.w3.org/2001/XMLSchema
+S	9	xs	element	http://www.w3.org/2001/XMLSchema	1
+A		name		Axes
+A		type		Axes
+A		minOccurs		0
+N	xs	http://www.w3.org/2001/XMLSchema
+S	9	xs	element	http://www.w3.org/2001/XMLSchema	1
+A		name		CellData
+A		type		CellData
+A		minOccurs		0
+N	xs	http://www.w3.org/2001/XMLSchema
+E	8
+E	7
+E	6
+E	5
+S	5		OlapInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	6		CubeInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	7		Cube	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	8		CubeName	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	9	Model
+E	8
+S	8		LastDataUpdate	http://schemas.microsoft.com/analysisservices/2003/engine	0
+A		xmlns	http://www.w3.org/2000/xmlns/	http://schemas.microsoft.com/analysisservices/2003/engine
+N		http://schemas.microsoft.com/analysisservices/2003/engine
+T	9	2026/08/20T05:22:49.1270	639228001691270000
+E	8
+S	8		LastSchemaUpdate	http://schemas.microsoft.com/analysisservices/2003/engine	0
+A		xmlns	http://www.w3.org/2000/xmlns/	http://schemas.microsoft.com/analysisservices/2003/engine
+N		http://schemas.microsoft.com/analysisservices/2003/engine
+T	9	2026/08/20T05:22:49.1270	639228001691270000
+E	8
+E	7
+E	6
+S	6		AxesInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	7		AxisInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+A		name		Axis0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	8		HierarchyInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+A		name		[Measures]
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		UName	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Measures].[MEMBER_UNIQUE_NAME]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		Caption	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Measures].[MEMBER_CAPTION]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		LName	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Measures].[LEVEL_UNIQUE_NAME]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		LNum	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Measures].[LEVEL_NUMBER]
+A		type		xsd:int
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		DisplayInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Measures].[DISPLAY_INFO]
+A		type		xsd:unsignedInt
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+E	8
+E	7
+S	7		AxisInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+A		name		Axis1
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	8		HierarchyInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+A		name		[Product].[Category]
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		UName	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Product].[Category].[MEMBER_UNIQUE_NAME]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		Caption	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Product].[Category].[MEMBER_CAPTION]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		LName	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Product].[Category].[LEVEL_UNIQUE_NAME]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		LNum	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Product].[Category].[LEVEL_NUMBER]
+A		type		xsd:int
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		DisplayInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Product].[Category].[DISPLAY_INFO]
+A		type		xsd:unsignedInt
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+E	8
+E	7
+S	7		AxisInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+A		name		SlicerAxis
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	8		HierarchyInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+A		name		[Customer].[Geography]
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		UName	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Customer].[Geography].[MEMBER_UNIQUE_NAME]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		Caption	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Customer].[Geography].[MEMBER_CAPTION]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		LName	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Customer].[Geography].[LEVEL_UNIQUE_NAME]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		LNum	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Customer].[Geography].[LEVEL_NUMBER]
+A		type		xsd:int
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		DisplayInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Customer].[Geography].[DISPLAY_INFO]
+A		type		xsd:unsignedInt
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+E	8
+S	8		HierarchyInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+A		name		[Customer].[Customer ID]
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		UName	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Customer].[Customer ID].[MEMBER_UNIQUE_NAME]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		Caption	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Customer].[Customer ID].[MEMBER_CAPTION]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		LName	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Customer].[Customer ID].[LEVEL_UNIQUE_NAME]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		LNum	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Customer].[Customer ID].[LEVEL_NUMBER]
+A		type		xsd:int
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		DisplayInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Customer].[Customer ID].[DISPLAY_INFO]
+A		type		xsd:unsignedInt
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+E	8
+S	8		HierarchyInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+A		name		[Customer].[Customer]
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		UName	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Customer].[Customer].[MEMBER_UNIQUE_NAME]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		Caption	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Customer].[Customer].[MEMBER_CAPTION]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		LName	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Customer].[Customer].[LEVEL_UNIQUE_NAME]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		LNum	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Customer].[Customer].[LEVEL_NUMBER]
+A		type		xsd:int
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		DisplayInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Customer].[Customer].[DISPLAY_INFO]
+A		type		xsd:unsignedInt
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+E	8
+S	8		HierarchyInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+A		name		[Customer].[City]
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		UName	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Customer].[City].[MEMBER_UNIQUE_NAME]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		Caption	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Customer].[City].[MEMBER_CAPTION]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		LName	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Customer].[City].[LEVEL_UNIQUE_NAME]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		LNum	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Customer].[City].[LEVEL_NUMBER]
+A		type		xsd:int
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		DisplayInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Customer].[City].[DISPLAY_INFO]
+A		type		xsd:unsignedInt
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+E	8
+S	8		HierarchyInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+A		name		[Customer].[State-Province]
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		UName	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Customer].[State-Province].[MEMBER_UNIQUE_NAME]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		Caption	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Customer].[State-Province].[MEMBER_CAPTION]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		LName	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Customer].[State-Province].[LEVEL_UNIQUE_NAME]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		LNum	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Customer].[State-Province].[LEVEL_NUMBER]
+A		type		xsd:int
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		DisplayInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Customer].[State-Province].[DISPLAY_INFO]
+A		type		xsd:unsignedInt
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+E	8
+S	8		HierarchyInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+A		name		[Customer].[Country-Region]
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		UName	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Customer].[Country-Region].[MEMBER_UNIQUE_NAME]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		Caption	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Customer].[Country-Region].[MEMBER_CAPTION]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		LName	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Customer].[Country-Region].[LEVEL_UNIQUE_NAME]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		LNum	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Customer].[Country-Region].[LEVEL_NUMBER]
+A		type		xsd:int
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		DisplayInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Customer].[Country-Region].[DISPLAY_INFO]
+A		type		xsd:unsignedInt
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+E	8
+S	8		HierarchyInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+A		name		[Customer].[Postal Code]
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		UName	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Customer].[Postal Code].[MEMBER_UNIQUE_NAME]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		Caption	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Customer].[Postal Code].[MEMBER_CAPTION]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		LName	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Customer].[Postal Code].[LEVEL_UNIQUE_NAME]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		LNum	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Customer].[Postal Code].[LEVEL_NUMBER]
+A		type		xsd:int
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		DisplayInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Customer].[Postal Code].[DISPLAY_INFO]
+A		type		xsd:unsignedInt
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+E	8
+S	8		HierarchyInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+A		name		[Date].[Fiscal]
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		UName	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Date].[Fiscal].[MEMBER_UNIQUE_NAME]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		Caption	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Date].[Fiscal].[MEMBER_CAPTION]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		LName	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Date].[Fiscal].[LEVEL_UNIQUE_NAME]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		LNum	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Date].[Fiscal].[LEVEL_NUMBER]
+A		type		xsd:int
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		DisplayInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Date].[Fiscal].[DISPLAY_INFO]
+A		type		xsd:unsignedInt
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+E	8
+S	8		HierarchyInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+A		name		[Date].[Date]
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		UName	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Date].[Date].[MEMBER_UNIQUE_NAME]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		Caption	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Date].[Date].[MEMBER_CAPTION]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		LName	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Date].[Date].[LEVEL_UNIQUE_NAME]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		LNum	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Date].[Date].[LEVEL_NUMBER]
+A		type		xsd:int
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		DisplayInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Date].[Date].[DISPLAY_INFO]
+A		type		xsd:unsignedInt
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+E	8
+S	8		HierarchyInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+A		name		[Date].[Fiscal Year]
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		UName	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Date].[Fiscal Year].[MEMBER_UNIQUE_NAME]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		Caption	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Date].[Fiscal Year].[MEMBER_CAPTION]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		LName	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Date].[Fiscal Year].[LEVEL_UNIQUE_NAME]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		LNum	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Date].[Fiscal Year].[LEVEL_NUMBER]
+A		type		xsd:int
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		DisplayInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Date].[Fiscal Year].[DISPLAY_INFO]
+A		type		xsd:unsignedInt
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+E	8
+S	8		HierarchyInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+A		name		[Date].[Fiscal Quarter]
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		UName	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Date].[Fiscal Quarter].[MEMBER_UNIQUE_NAME]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		Caption	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Date].[Fiscal Quarter].[MEMBER_CAPTION]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		LName	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Date].[Fiscal Quarter].[LEVEL_UNIQUE_NAME]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		LNum	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Date].[Fiscal Quarter].[LEVEL_NUMBER]
+A		type		xsd:int
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		DisplayInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Date].[Fiscal Quarter].[DISPLAY_INFO]
+A		type		xsd:unsignedInt
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+E	8
+S	8		HierarchyInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+A		name		[Date].[Month]
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		UName	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Date].[Month].[MEMBER_UNIQUE_NAME]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		Caption	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Date].[Month].[MEMBER_CAPTION]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		LName	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Date].[Month].[LEVEL_UNIQUE_NAME]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		LNum	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Date].[Month].[LEVEL_NUMBER]
+A		type		xsd:int
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		DisplayInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Date].[Month].[DISPLAY_INFO]
+A		type		xsd:unsignedInt
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+E	8
+S	8		HierarchyInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+A		name		[Date].[Full Date]
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		UName	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Date].[Full Date].[MEMBER_UNIQUE_NAME]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		Caption	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Date].[Full Date].[MEMBER_CAPTION]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		LName	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Date].[Full Date].[LEVEL_UNIQUE_NAME]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		LNum	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Date].[Full Date].[LEVEL_NUMBER]
+A		type		xsd:int
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		DisplayInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Date].[Full Date].[DISPLAY_INFO]
+A		type		xsd:unsignedInt
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+E	8
+S	8		HierarchyInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+A		name		[Date].[Mth]
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		UName	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Date].[Mth].[MEMBER_UNIQUE_NAME]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		Caption	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Date].[Mth].[MEMBER_CAPTION]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		LName	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Date].[Mth].[LEVEL_UNIQUE_NAME]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		LNum	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Date].[Mth].[LEVEL_NUMBER]
+A		type		xsd:int
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		DisplayInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Date].[Mth].[DISPLAY_INFO]
+A		type		xsd:unsignedInt
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+E	8
+S	8		HierarchyInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+A		name		[Date].[Mth of year]
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		UName	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Date].[Mth of year].[MEMBER_UNIQUE_NAME]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		Caption	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Date].[Mth of year].[MEMBER_CAPTION]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		LName	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Date].[Mth of year].[LEVEL_UNIQUE_NAME]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		LNum	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Date].[Mth of year].[LEVEL_NUMBER]
+A		type		xsd:int
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		DisplayInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Date].[Mth of year].[DISPLAY_INFO]
+A		type		xsd:unsignedInt
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+E	8
+S	8		HierarchyInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+A		name		[Date].[Year]
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		UName	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Date].[Year].[MEMBER_UNIQUE_NAME]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		Caption	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Date].[Year].[MEMBER_CAPTION]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		LName	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Date].[Year].[LEVEL_UNIQUE_NAME]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		LNum	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Date].[Year].[LEVEL_NUMBER]
+A		type		xsd:int
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		DisplayInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Date].[Year].[DISPLAY_INFO]
+A		type		xsd:unsignedInt
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+E	8
+S	8		HierarchyInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+A		name		[Product].[Products]
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		UName	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Product].[Products].[MEMBER_UNIQUE_NAME]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		Caption	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Product].[Products].[MEMBER_CAPTION]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		LName	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Product].[Products].[LEVEL_UNIQUE_NAME]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		LNum	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Product].[Products].[LEVEL_NUMBER]
+A		type		xsd:int
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		DisplayInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Product].[Products].[DISPLAY_INFO]
+A		type		xsd:unsignedInt
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+E	8
+S	8		HierarchyInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+A		name		[Product].[SKU]
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		UName	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Product].[SKU].[MEMBER_UNIQUE_NAME]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		Caption	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Product].[SKU].[MEMBER_CAPTION]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		LName	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Product].[SKU].[LEVEL_UNIQUE_NAME]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		LNum	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Product].[SKU].[LEVEL_NUMBER]
+A		type		xsd:int
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		DisplayInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Product].[SKU].[DISPLAY_INFO]
+A		type		xsd:unsignedInt
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+E	8
+S	8		HierarchyInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+A		name		[Product].[Product]
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		UName	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Product].[Product].[MEMBER_UNIQUE_NAME]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		Caption	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Product].[Product].[MEMBER_CAPTION]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		LName	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Product].[Product].[LEVEL_UNIQUE_NAME]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		LNum	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Product].[Product].[LEVEL_NUMBER]
+A		type		xsd:int
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		DisplayInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Product].[Product].[DISPLAY_INFO]
+A		type		xsd:unsignedInt
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+E	8
+S	8		HierarchyInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+A		name		[Product].[Standard Cost]
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		UName	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Product].[Standard Cost].[MEMBER_UNIQUE_NAME]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		Caption	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Product].[Standard Cost].[MEMBER_CAPTION]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		LName	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Product].[Standard Cost].[LEVEL_UNIQUE_NAME]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		LNum	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Product].[Standard Cost].[LEVEL_NUMBER]
+A		type		xsd:int
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		DisplayInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Product].[Standard Cost].[DISPLAY_INFO]
+A		type		xsd:unsignedInt
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+E	8
+S	8		HierarchyInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+A		name		[Product].[Color]
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		UName	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Product].[Color].[MEMBER_UNIQUE_NAME]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		Caption	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Product].[Color].[MEMBER_CAPTION]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		LName	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Product].[Color].[LEVEL_UNIQUE_NAME]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		LNum	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Product].[Color].[LEVEL_NUMBER]
+A		type		xsd:int
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		DisplayInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Product].[Color].[DISPLAY_INFO]
+A		type		xsd:unsignedInt
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+E	8
+S	8		HierarchyInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+A		name		[Product].[List Price]
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		UName	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Product].[List Price].[MEMBER_UNIQUE_NAME]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		Caption	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Product].[List Price].[MEMBER_CAPTION]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		LName	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Product].[List Price].[LEVEL_UNIQUE_NAME]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		LNum	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Product].[List Price].[LEVEL_NUMBER]
+A		type		xsd:int
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		DisplayInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Product].[List Price].[DISPLAY_INFO]
+A		type		xsd:unsignedInt
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+E	8
+S	8		HierarchyInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+A		name		[Product].[Model]
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		UName	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Product].[Model].[MEMBER_UNIQUE_NAME]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		Caption	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Product].[Model].[MEMBER_CAPTION]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		LName	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Product].[Model].[LEVEL_UNIQUE_NAME]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		LNum	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Product].[Model].[LEVEL_NUMBER]
+A		type		xsd:int
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		DisplayInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Product].[Model].[DISPLAY_INFO]
+A		type		xsd:unsignedInt
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+E	8
+S	8		HierarchyInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+A		name		[Product].[Subcategory]
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		UName	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Product].[Subcategory].[MEMBER_UNIQUE_NAME]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		Caption	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Product].[Subcategory].[MEMBER_CAPTION]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		LName	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Product].[Subcategory].[LEVEL_UNIQUE_NAME]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		LNum	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Product].[Subcategory].[LEVEL_NUMBER]
+A		type		xsd:int
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		DisplayInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Product].[Subcategory].[DISPLAY_INFO]
+A		type		xsd:unsignedInt
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+E	8
+S	8		HierarchyInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+A		name		[Reseller].[Geography]
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		UName	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Reseller].[Geography].[MEMBER_UNIQUE_NAME]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		Caption	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Reseller].[Geography].[MEMBER_CAPTION]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		LName	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Reseller].[Geography].[LEVEL_UNIQUE_NAME]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		LNum	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Reseller].[Geography].[LEVEL_NUMBER]
+A		type		xsd:int
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		DisplayInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Reseller].[Geography].[DISPLAY_INFO]
+A		type		xsd:unsignedInt
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+E	8
+S	8		HierarchyInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+A		name		[Reseller].[Reseller ID]
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		UName	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Reseller].[Reseller ID].[MEMBER_UNIQUE_NAME]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		Caption	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Reseller].[Reseller ID].[MEMBER_CAPTION]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		LName	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Reseller].[Reseller ID].[LEVEL_UNIQUE_NAME]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		LNum	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Reseller].[Reseller ID].[LEVEL_NUMBER]
+A		type		xsd:int
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		DisplayInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Reseller].[Reseller ID].[DISPLAY_INFO]
+A		type		xsd:unsignedInt
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+E	8
+S	8		HierarchyInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+A		name		[Reseller].[Business Type]
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		UName	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Reseller].[Business Type].[MEMBER_UNIQUE_NAME]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		Caption	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Reseller].[Business Type].[MEMBER_CAPTION]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		LName	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Reseller].[Business Type].[LEVEL_UNIQUE_NAME]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		LNum	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Reseller].[Business Type].[LEVEL_NUMBER]
+A		type		xsd:int
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		DisplayInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Reseller].[Business Type].[DISPLAY_INFO]
+A		type		xsd:unsignedInt
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+E	8
+S	8		HierarchyInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+A		name		[Reseller].[Reseller]
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		UName	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Reseller].[Reseller].[MEMBER_UNIQUE_NAME]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		Caption	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Reseller].[Reseller].[MEMBER_CAPTION]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		LName	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Reseller].[Reseller].[LEVEL_UNIQUE_NAME]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		LNum	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Reseller].[Reseller].[LEVEL_NUMBER]
+A		type		xsd:int
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		DisplayInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Reseller].[Reseller].[DISPLAY_INFO]
+A		type		xsd:unsignedInt
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+E	8
+S	8		HierarchyInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+A		name		[Reseller].[City]
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		UName	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Reseller].[City].[MEMBER_UNIQUE_NAME]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		Caption	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Reseller].[City].[MEMBER_CAPTION]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		LName	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Reseller].[City].[LEVEL_UNIQUE_NAME]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		LNum	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Reseller].[City].[LEVEL_NUMBER]
+A		type		xsd:int
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		DisplayInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Reseller].[City].[DISPLAY_INFO]
+A		type		xsd:unsignedInt
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+E	8
+S	8		HierarchyInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+A		name		[Reseller].[State-Province]
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		UName	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Reseller].[State-Province].[MEMBER_UNIQUE_NAME]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		Caption	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Reseller].[State-Province].[MEMBER_CAPTION]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		LName	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Reseller].[State-Province].[LEVEL_UNIQUE_NAME]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		LNum	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Reseller].[State-Province].[LEVEL_NUMBER]
+A		type		xsd:int
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		DisplayInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Reseller].[State-Province].[DISPLAY_INFO]
+A		type		xsd:unsignedInt
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+E	8
+S	8		HierarchyInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+A		name		[Reseller].[Country-Region]
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		UName	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Reseller].[Country-Region].[MEMBER_UNIQUE_NAME]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		Caption	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Reseller].[Country-Region].[MEMBER_CAPTION]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		LName	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Reseller].[Country-Region].[LEVEL_UNIQUE_NAME]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		LNum	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Reseller].[Country-Region].[LEVEL_NUMBER]
+A		type		xsd:int
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		DisplayInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Reseller].[Country-Region].[DISPLAY_INFO]
+A		type		xsd:unsignedInt
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+E	8
+S	8		HierarchyInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+A		name		[Reseller].[Postal Code]
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		UName	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Reseller].[Postal Code].[MEMBER_UNIQUE_NAME]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		Caption	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Reseller].[Postal Code].[MEMBER_CAPTION]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		LName	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Reseller].[Postal Code].[LEVEL_UNIQUE_NAME]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		LNum	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Reseller].[Postal Code].[LEVEL_NUMBER]
+A		type		xsd:int
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		DisplayInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Reseller].[Postal Code].[DISPLAY_INFO]
+A		type		xsd:unsignedInt
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+E	8
+S	8		HierarchyInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+A		name		[Sales Order].[Sales Orders]
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		UName	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Sales Order].[Sales Orders].[MEMBER_UNIQUE_NAME]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		Caption	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Sales Order].[Sales Orders].[MEMBER_CAPTION]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		LName	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Sales Order].[Sales Orders].[LEVEL_UNIQUE_NAME]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		LNum	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Sales Order].[Sales Orders].[LEVEL_NUMBER]
+A		type		xsd:int
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		DisplayInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Sales Order].[Sales Orders].[DISPLAY_INFO]
+A		type		xsd:unsignedInt
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+E	8
+S	8		HierarchyInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+A		name		[Sales Order].[Channel]
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		UName	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Sales Order].[Channel].[MEMBER_UNIQUE_NAME]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		Caption	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Sales Order].[Channel].[MEMBER_CAPTION]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		LName	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Sales Order].[Channel].[LEVEL_UNIQUE_NAME]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		LNum	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Sales Order].[Channel].[LEVEL_NUMBER]
+A		type		xsd:int
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		DisplayInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Sales Order].[Channel].[DISPLAY_INFO]
+A		type		xsd:unsignedInt
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+E	8
+S	8		HierarchyInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+A		name		[Sales Order].[Sales Order]
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		UName	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Sales Order].[Sales Order].[MEMBER_UNIQUE_NAME]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		Caption	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Sales Order].[Sales Order].[MEMBER_CAPTION]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		LName	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Sales Order].[Sales Order].[LEVEL_UNIQUE_NAME]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		LNum	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Sales Order].[Sales Order].[LEVEL_NUMBER]
+A		type		xsd:int
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		DisplayInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Sales Order].[Sales Order].[DISPLAY_INFO]
+A		type		xsd:unsignedInt
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+E	8
+S	8		HierarchyInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+A		name		[Sales Order].[Sales Order Line]
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		UName	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Sales Order].[Sales Order Line].[MEMBER_UNIQUE_NAME]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		Caption	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Sales Order].[Sales Order Line].[MEMBER_CAPTION]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		LName	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Sales Order].[Sales Order Line].[LEVEL_UNIQUE_NAME]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		LNum	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Sales Order].[Sales Order Line].[LEVEL_NUMBER]
+A		type		xsd:int
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		DisplayInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Sales Order].[Sales Order Line].[DISPLAY_INFO]
+A		type		xsd:unsignedInt
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+E	8
+S	8		HierarchyInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+A		name		[Sales Territory].[Sales Territories]
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		UName	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Sales Territory].[Sales Territories].[MEMBER_UNIQUE_NAME]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		Caption	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Sales Territory].[Sales Territories].[MEMBER_CAPTION]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		LName	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Sales Territory].[Sales Territories].[LEVEL_UNIQUE_NAME]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		LNum	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Sales Territory].[Sales Territories].[LEVEL_NUMBER]
+A		type		xsd:int
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		DisplayInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Sales Territory].[Sales Territories].[DISPLAY_INFO]
+A		type		xsd:unsignedInt
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+E	8
+S	8		HierarchyInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+A		name		[Sales Territory].[Region]
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		UName	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Sales Territory].[Region].[MEMBER_UNIQUE_NAME]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		Caption	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Sales Territory].[Region].[MEMBER_CAPTION]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		LName	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Sales Territory].[Region].[LEVEL_UNIQUE_NAME]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		LNum	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Sales Territory].[Region].[LEVEL_NUMBER]
+A		type		xsd:int
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		DisplayInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Sales Territory].[Region].[DISPLAY_INFO]
+A		type		xsd:unsignedInt
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+E	8
+S	8		HierarchyInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+A		name		[Sales Territory].[Country]
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		UName	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Sales Territory].[Country].[MEMBER_UNIQUE_NAME]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		Caption	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Sales Territory].[Country].[MEMBER_CAPTION]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		LName	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Sales Territory].[Country].[LEVEL_UNIQUE_NAME]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		LNum	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Sales Territory].[Country].[LEVEL_NUMBER]
+A		type		xsd:int
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		DisplayInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Sales Territory].[Country].[DISPLAY_INFO]
+A		type		xsd:unsignedInt
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+E	8
+S	8		HierarchyInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+A		name		[Sales Territory].[Group]
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		UName	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Sales Territory].[Group].[MEMBER_UNIQUE_NAME]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		Caption	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Sales Territory].[Group].[MEMBER_CAPTION]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		LName	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Sales Territory].[Group].[LEVEL_UNIQUE_NAME]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		LNum	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Sales Territory].[Group].[LEVEL_NUMBER]
+A		type		xsd:int
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		DisplayInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Sales Territory].[Group].[DISPLAY_INFO]
+A		type		xsd:unsignedInt
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+E	8
+S	8		HierarchyInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+A		name		[Category].[Category]
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		UName	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Category].[Category].[MEMBER_UNIQUE_NAME]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		Caption	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Category].[Category].[MEMBER_CAPTION]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		LName	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Category].[Category].[LEVEL_UNIQUE_NAME]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		LNum	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Category].[Category].[LEVEL_NUMBER]
+A		type		xsd:int
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		DisplayInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Category].[Category].[DISPLAY_INFO]
+A		type		xsd:unsignedInt
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+E	8
+S	8		HierarchyInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+A		name		[Time Intelligence].[Time Intelligence]
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		UName	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Time Intelligence].[Time Intelligence].[MEMBER_UNIQUE_NAME]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		Caption	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Time Intelligence].[Time Intelligence].[MEMBER_CAPTION]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		LName	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Time Intelligence].[Time Intelligence].[LEVEL_UNIQUE_NAME]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		LNum	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Time Intelligence].[Time Intelligence].[LEVEL_NUMBER]
+A		type		xsd:int
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		DisplayInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Time Intelligence].[Time Intelligence].[DISPLAY_INFO]
+A		type		xsd:unsignedInt
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+E	8
+S	8		HierarchyInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+A		name		[Date Role].[Date Role]
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		UName	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Date Role].[Date Role].[MEMBER_UNIQUE_NAME]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		Caption	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Date Role].[Date Role].[MEMBER_CAPTION]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		LName	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Date Role].[Date Role].[LEVEL_UNIQUE_NAME]
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		LNum	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Date Role].[Date Role].[LEVEL_NUMBER]
+A		type		xsd:int
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		DisplayInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		[Date Role].[Date Role].[DISPLAY_INFO]
+A		type		xsd:unsignedInt
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+E	8
+E	7
+E	6
+S	6		CellInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	7		Value	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		VALUE
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	7		FmtValue	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		FORMATTED_VALUE
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	7		FormatString	urn:schemas-microsoft-com:xml-analysis:mddataset	1
+A		name		FORMAT_STRING
+A		type		xsd:string
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+E	6
+E	5
+S	5		Axes	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	6		Axis	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+A		name		Axis0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	7		Tuples	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	8		Tuple	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		Member	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	10		UName	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	[Measures].[Sales]
+E	10
+S	10		Caption	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	Sales
+E	10
+S	10		LName	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	[Measures].[MeasuresLevel]
+E	10
+S	10		LNum	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	0
+E	10
+S	10		DisplayInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	0
+E	10
+E	9
+E	8
+S	8		Tuple	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		Member	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	10		UName	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	[Measures].[Orders]
+E	10
+S	10		Caption	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	Orders
+E	10
+S	10		LName	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	[Measures].[MeasuresLevel]
+E	10
+S	10		LNum	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	0
+E	10
+S	10		DisplayInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	131072
+E	10
+E	9
+E	8
+S	8		Tuple	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		Member	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	10		UName	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	[Measures].[Profit %]
+E	10
+S	10		Caption	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	Profit %
+E	10
+S	10		LName	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	[Measures].[MeasuresLevel]
+E	10
+S	10		LNum	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	0
+E	10
+S	10		DisplayInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	131072
+E	10
+E	9
+E	8
+E	7
+E	6
+S	6		Axis	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+A		name		Axis1
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	7		Tuples	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	8		Tuple	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		Member	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	10		UName	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	[Product].[Category].&[Bikes]
+E	10
+S	10		Caption	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	Bikes
+E	10
+S	10		LName	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	[Product].[Category].[Category]
+E	10
+S	10		LNum	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	1
+E	10
+S	10		DisplayInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	0
+E	10
+E	9
+E	8
+S	8		Tuple	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		Member	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	10		UName	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	[Product].[Category].&[Components]
+E	10
+S	10		Caption	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	Components
+E	10
+S	10		LName	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	[Product].[Category].[Category]
+E	10
+S	10		LNum	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	1
+E	10
+S	10		DisplayInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	131072
+E	10
+E	9
+E	8
+S	8		Tuple	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		Member	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	10		UName	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	[Product].[Category].&[Clothing]
+E	10
+S	10		Caption	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	Clothing
+E	10
+S	10		LName	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	[Product].[Category].[Category]
+E	10
+S	10		LNum	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	1
+E	10
+S	10		DisplayInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	131072
+E	10
+E	9
+E	8
+S	8		Tuple	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		Member	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	10		UName	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	[Product].[Category].&[Accessories]
+E	10
+S	10		Caption	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	Accessories
+E	10
+S	10		LName	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	[Product].[Category].[Category]
+E	10
+S	10		LNum	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	1
+E	10
+S	10		DisplayInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	131072
+E	10
+E	9
+E	8
+E	7
+E	6
+S	6		Axis	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+A		name		SlicerAxis
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	7		Tuples	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	8		Tuple	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	9		Member	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	10		UName	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	[Customer].[Geography].[All]
+E	10
+S	10		Caption	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	All
+E	10
+S	10		LName	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	[Customer].[Geography].[(All)]
+E	10
+S	10		LNum	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	0
+E	10
+S	10		DisplayInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	7
+E	10
+E	9
+S	9		Member	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	10		UName	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	[Customer].[Customer ID].[All]
+E	10
+S	10		Caption	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	All
+E	10
+S	10		LName	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	[Customer].[Customer ID].[(All)]
+E	10
+S	10		LNum	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	0
+E	10
+S	10		DisplayInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	18485
+E	10
+E	9
+S	9		Member	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	10		UName	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	[Customer].[Customer].[All]
+E	10
+S	10		Caption	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	All
+E	10
+S	10		LName	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	[Customer].[Customer].[(All)]
+E	10
+S	10		LNum	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	0
+E	10
+S	10		DisplayInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	18401
+E	10
+E	9
+S	9		Member	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	10		UName	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	[Customer].[City].[All]
+E	10
+S	10		Caption	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	All
+E	10
+S	10		LName	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	[Customer].[City].[(All)]
+E	10
+S	10		LNum	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	0
+E	10
+S	10		DisplayInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	270
+E	10
+E	9
+S	9		Member	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	10		UName	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	[Customer].[State-Province].[All]
+E	10
+S	10		Caption	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	All
+E	10
+S	10		LName	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	[Customer].[State-Province].[(All)]
+E	10
+S	10		LNum	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	0
+E	10
+S	10		DisplayInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	54
+E	10
+E	9
+S	9		Member	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	10		UName	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	[Customer].[Country-Region].[All]
+E	10
+S	10		Caption	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	All
+E	10
+S	10		LName	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	[Customer].[Country-Region].[(All)]
+E	10
+S	10		LNum	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	0
+E	10
+S	10		DisplayInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	7
+E	10
+E	9
+S	9		Member	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	10		UName	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	[Customer].[Postal Code].[All]
+E	10
+S	10		Caption	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	All
+E	10
+S	10		LName	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	[Customer].[Postal Code].[(All)]
+E	10
+S	10		LNum	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	0
+E	10
+S	10		DisplayInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	324
+E	10
+E	9
+S	9		Member	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	10		UName	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	[Date].[Fiscal].[All]
+E	10
+S	10		Caption	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	All
+E	10
+S	10		LName	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	[Date].[Fiscal].[(All)]
+E	10
+S	10		LNum	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	0
+E	10
+S	10		DisplayInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	5
+E	10
+E	9
+S	9		Member	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	10		UName	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	[Date].[Date].[All]
+E	10
+S	10		Caption	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	All
+E	10
+S	10		LName	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	[Date].[Date].[(All)]
+E	10
+S	10		LNum	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	0
+E	10
+S	10		DisplayInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	1462
+E	10
+E	9
+S	9		Member	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	10		UName	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	[Date].[Fiscal Year].[All]
+E	10
+S	10		Caption	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	All
+E	10
+S	10		LName	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	[Date].[Fiscal Year].[(All)]
+E	10
+S	10		LNum	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	0
+E	10
+S	10		DisplayInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	5
+E	10
+E	9
+S	9		Member	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	10		UName	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	[Date].[Fiscal Quarter].[All]
+E	10
+S	10		Caption	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	All
+E	10
+S	10		LName	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	[Date].[Fiscal Quarter].[(All)]
+E	10
+S	10		LNum	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	0
+E	10
+S	10		DisplayInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	17
+E	10
+E	9
+S	9		Member	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	10		UName	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	[Date].[Month].[All]
+E	10
+S	10		Caption	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	All
+E	10
+S	10		LName	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	[Date].[Month].[(All)]
+E	10
+S	10		LNum	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	0
+E	10
+S	10		DisplayInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	49
+E	10
+E	9
+S	9		Member	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	10		UName	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	[Date].[Full Date].[All]
+E	10
+S	10		Caption	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	All
+E	10
+S	10		LName	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	[Date].[Full Date].[(All)]
+E	10
+S	10		LNum	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	0
+E	10
+S	10		DisplayInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	1462
+E	10
+E	9
+S	9		Member	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	10		UName	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	[Date].[Mth].[All]
+E	10
+S	10		Caption	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	All
+E	10
+S	10		LName	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	[Date].[Mth].[(All)]
+E	10
+S	10		LNum	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	0
+E	10
+S	10		DisplayInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	13
+E	10
+E	9
+S	9		Member	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	10		UName	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	[Date].[Mth of year].[All]
+E	10
+S	10		Caption	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	All
+E	10
+S	10		LName	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	[Date].[Mth of year].[(All)]
+E	10
+S	10		LNum	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	0
+E	10
+S	10		DisplayInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	13
+E	10
+E	9
+S	9		Member	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	10		UName	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	[Date].[Year].[All]
+E	10
+S	10		Caption	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	All
+E	10
+S	10		LName	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	[Date].[Year].[(All)]
+E	10
+S	10		LNum	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	0
+E	10
+S	10		DisplayInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	6
+E	10
+E	9
+S	9		Member	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	10		UName	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	[Product].[Products].[All]
+E	10
+S	10		Caption	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	All
+E	10
+S	10		LName	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	[Product].[Products].[(All)]
+E	10
+S	10		LNum	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	0
+E	10
+S	10		DisplayInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	4
+E	10
+E	9
+S	9		Member	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	10		UName	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	[Product].[SKU].[All]
+E	10
+S	10		Caption	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	All
+E	10
+S	10		LName	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	[Product].[SKU].[(All)]
+E	10
+S	10		LNum	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	0
+E	10
+S	10		DisplayInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	295
+E	10
+E	9
+S	9		Member	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	10		UName	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	[Product].[Product].[All]
+E	10
+S	10		Caption	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	All
+E	10
+S	10		LName	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	[Product].[Product].[(All)]
+E	10
+S	10		LNum	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	0
+E	10
+S	10		DisplayInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	295
+E	10
+E	9
+S	9		Member	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	10		UName	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	[Product].[Standard Cost].[All]
+E	10
+S	10		Caption	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	All
+E	10
+S	10		LName	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	[Product].[Standard Cost].[(All)]
+E	10
+S	10		LNum	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	0
+E	10
+S	10		DisplayInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	134
+E	10
+E	9
+S	9		Member	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	10		UName	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	[Product].[Color].[All]
+E	10
+S	10		Caption	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	All
+E	10
+S	10		LName	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	[Product].[Color].[(All)]
+E	10
+S	10		LNum	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	0
+E	10
+S	10		DisplayInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	10
+E	10
+E	9
+S	9		Member	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	10		UName	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	[Product].[List Price].[All]
+E	10
+S	10		Caption	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	All
+E	10
+S	10		LName	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	[Product].[List Price].[(All)]
+E	10
+S	10		LNum	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	0
+E	10
+S	10		DisplayInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	120
+E	10
+E	9
+S	9		Member	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	10		UName	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	[Product].[Model].[All]
+E	10
+S	10		Caption	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	All
+E	10
+S	10		LName	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	[Product].[Model].[(All)]
+E	10
+S	10		LNum	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	0
+E	10
+S	10		DisplayInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	119
+E	10
+E	9
+S	9		Member	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	10		UName	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	[Product].[Subcategory].[All]
+E	10
+S	10		Caption	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	All
+E	10
+S	10		LName	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	[Product].[Subcategory].[(All)]
+E	10
+S	10		LNum	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	0
+E	10
+S	10		DisplayInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	37
+E	10
+E	9
+S	9		Member	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	10		UName	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	[Reseller].[Geography].[All]
+E	10
+S	10		Caption	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	All
+E	10
+S	10		LName	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	[Reseller].[Geography].[(All)]
+E	10
+S	10		LNum	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	0
+E	10
+S	10		DisplayInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	7
+E	10
+E	9
+S	9		Member	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	10		UName	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	[Reseller].[Reseller ID].[All]
+E	10
+S	10		Caption	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	All
+E	10
+S	10		LName	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	[Reseller].[Reseller ID].[(All)]
+E	10
+S	10		LNum	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	0
+E	10
+S	10		DisplayInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	702
+E	10
+E	9
+S	9		Member	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	10		UName	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	[Reseller].[Business Type].[All]
+E	10
+S	10		Caption	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	All
+E	10
+S	10		LName	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	[Reseller].[Business Type].[(All)]
+E	10
+S	10		LNum	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	0
+E	10
+S	10		DisplayInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	4
+E	10
+E	9
+S	9		Member	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	10		UName	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	[Reseller].[Reseller].[All]
+E	10
+S	10		Caption	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	All
+E	10
+S	10		LName	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	[Reseller].[Reseller].[(All)]
+E	10
+S	10		LNum	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	0
+E	10
+S	10		DisplayInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	700
+E	10
+E	9
+S	9		Member	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	10		UName	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	[Reseller].[City].[All]
+E	10
+S	10		Caption	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	All
+E	10
+S	10		LName	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	[Reseller].[City].[(All)]
+E	10
+S	10		LNum	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	0
+E	10
+S	10		DisplayInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	452
+E	10
+E	9
+S	9		Member	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	10		UName	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	[Reseller].[State-Province].[All]
+E	10
+S	10		Caption	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	All
+E	10
+S	10		LName	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	[Reseller].[State-Province].[(All)]
+E	10
+S	10		LNum	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	0
+E	10
+S	10		DisplayInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	66
+E	10
+E	9
+S	9		Member	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	10		UName	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	[Reseller].[Country-Region].[All]
+E	10
+S	10		Caption	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	All
+E	10
+S	10		LName	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	[Reseller].[Country-Region].[(All)]
+E	10
+S	10		LNum	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	0
+E	10
+S	10		DisplayInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	7
+E	10
+E	9
+S	9		Member	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	10		UName	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	[Reseller].[Postal Code].[All]
+E	10
+S	10		Caption	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	All
+E	10
+S	10		LName	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	[Reseller].[Postal Code].[(All)]
+E	10
+S	10		LNum	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	0
+E	10
+S	10		DisplayInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	502
+E	10
+E	9
+S	9		Member	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	10		UName	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	[Sales Order].[Sales Orders].[All]
+E	10
+S	10		Caption	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	All
+E	10
+S	10		LName	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	[Sales Order].[Sales Orders].[(All)]
+E	10
+S	10		LNum	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	0
+E	10
+S	10		DisplayInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	31455
+E	10
+E	9
+S	9		Member	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	10		UName	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	[Sales Order].[Channel].[All]
+E	10
+S	10		Caption	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	All
+E	10
+S	10		LName	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	[Sales Order].[Channel].[(All)]
+E	10
+S	10		LNum	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	0
+E	10
+S	10		DisplayInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	2
+E	10
+E	9
+S	9		Member	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	10		UName	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	[Sales Order].[Sales Order].[All]
+E	10
+S	10		Caption	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	All
+E	10
+S	10		LName	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	[Sales Order].[Sales Order].[(All)]
+E	10
+S	10		LNum	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	0
+E	10
+S	10		DisplayInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	31455
+E	10
+E	9
+S	9		Member	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	10		UName	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	[Sales Order].[Sales Order Line].[All]
+E	10
+S	10		Caption	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	All
+E	10
+S	10		LName	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	[Sales Order].[Sales Order Line].[(All)]
+E	10
+S	10		LNum	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	0
+E	10
+S	10		DisplayInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	65535
+E	10
+E	9
+S	9		Member	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	10		UName	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	[Sales Territory].[Sales Territories].[All]
+E	10
+S	10		Caption	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	All
+E	10
+S	10		LName	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	[Sales Territory].[Sales Territories].[(All)]
+E	10
+S	10		LNum	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	0
+E	10
+S	10		DisplayInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	4
+E	10
+E	9
+S	9		Member	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	10		UName	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	[Sales Territory].[Region].[All]
+E	10
+S	10		Caption	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	All
+E	10
+S	10		LName	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	[Sales Territory].[Region].[(All)]
+E	10
+S	10		LNum	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	0
+E	10
+S	10		DisplayInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	11
+E	10
+E	9
+S	9		Member	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	10		UName	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	[Sales Territory].[Country].[All]
+E	10
+S	10		Caption	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	All
+E	10
+S	10		LName	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	[Sales Territory].[Country].[(All)]
+E	10
+S	10		LNum	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	0
+E	10
+S	10		DisplayInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	7
+E	10
+E	9
+S	9		Member	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	10		UName	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	[Sales Territory].[Group].[All]
+E	10
+S	10		Caption	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	All
+E	10
+S	10		LName	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	[Sales Territory].[Group].[(All)]
+E	10
+S	10		LNum	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	0
+E	10
+S	10		DisplayInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	4
+E	10
+E	9
+S	9		Member	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	10		UName	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	[Category].[Category].[All]
+E	10
+S	10		Caption	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	All
+E	10
+S	10		LName	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	[Category].[Category].[(All)]
+E	10
+S	10		LNum	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	0
+E	10
+S	10		DisplayInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	4
+E	10
+E	9
+S	9		Member	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	10		UName	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	[Time Intelligence].[Time Intelligence].[All]
+E	10
+S	10		Caption	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	All
+E	10
+S	10		LName	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	[Time Intelligence].[Time Intelligence].[(All)]
+E	10
+S	10		LNum	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	0
+E	10
+S	10		DisplayInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	10
+E	10
+E	9
+S	9		Member	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	10		UName	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	[Date Role].[Date Role].[All]
+E	10
+S	10		Caption	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	All
+E	10
+S	10		LName	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	[Date Role].[Date Role].[(All)]
+E	10
+S	10		LNum	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	0
+E	10
+S	10		DisplayInfo	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	11	3
+E	10
+E	9
+E	8
+E	7
+E	6
+E	5
+S	5		CellData	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	6		Cell	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+A		CellOrdinal		0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	7		Value	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	8	94620526.20769227
+E	7
+S	7		FmtValue	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	8	$94,620,526
+E	7
+S	7		FormatString	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	8	"$"#,0;("$"#,0);"$"#,0
+E	7
+E	6
+S	6		Cell	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+A		CellOrdinal		1
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	7		Value	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	8	18358
+E	7
+S	7		FmtValue	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	8	18,358
+E	7
+S	7		FormatString	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	8	#,0
+E	7
+E	6
+S	6		Cell	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+A		CellOrdinal		2
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	7		Value	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	8	0.11112912842303686
+E	7
+S	7		FmtValue	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	8	11%
+E	7
+S	7		FormatString	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	8	0%;-0%;0%
+E	7
+E	6
+S	6		Cell	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+A		CellOrdinal		3
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	7		Value	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	8	11799076.658400081
+E	7
+S	7		FmtValue	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	8	$11,799,077
+E	7
+S	7		FormatString	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	8	"$"#,0;("$"#,0);"$"#,0
+E	7
+E	6
+S	6		Cell	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+A		CellOrdinal		4
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	7		Value	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	8	2646
+E	7
+S	7		FmtValue	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	8	2,646
+E	7
+S	7		FormatString	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	8	#,0
+E	7
+E	6
+S	6		Cell	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+A		CellOrdinal		5
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	7		Value	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	8	0.08754638262855131
+E	7
+S	7		FmtValue	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	8	9%
+E	7
+S	7		FormatString	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	8	0%;-0%;0%
+E	7
+E	6
+S	6		Cell	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+A		CellOrdinal		6
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	7		Value	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	8	2117613.4490999747
+E	7
+S	7		FmtValue	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	8	$2,117,613
+E	7
+S	7		FormatString	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	8	"$"#,0;("$"#,0);"$"#,0
+E	7
+E	6
+S	6		Cell	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+A		CellOrdinal		7
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	7		Value	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	8	9871
+E	7
+S	7		FmtValue	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	8	9,871
+E	7
+S	7		FormatString	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	8	#,0
+E	7
+E	6
+S	6		Cell	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+A		CellOrdinal		8
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	7		Value	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	8	0.17417531913425296
+E	7
+S	7		FmtValue	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	8	17%
+E	7
+S	7		FormatString	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	8	0%;-0%;0%
+E	7
+E	6
+S	6		Cell	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+A		CellOrdinal		9
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	7		Value	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	8	1272057.887799993
+E	7
+S	7		FmtValue	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	8	$1,272,058
+E	7
+S	7		FormatString	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	8	"$"#,0;("$"#,0);"$"#,0
+E	7
+E	6
+S	6		Cell	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+A		CellOrdinal		10
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	7		Value	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	8	19523
+E	7
+S	7		FmtValue	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	8	19,523
+E	7
+S	7		FormatString	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	8	#,0
+E	7
+E	6
+S	6		Cell	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+A		CellOrdinal		11
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+S	7		Value	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	8	0.49877223975812224
+E	7
+S	7		FmtValue	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	8	50%
+E	7
+S	7		FormatString	urn:schemas-microsoft-com:xml-analysis:mddataset	0
+N		urn:schemas-microsoft-com:xml-analysis:mddataset
+T	8	0%;-0%;0%
+E	7
+E	6
+E	5
+E	4
+E	3
+E	2
+E	1
+E	0

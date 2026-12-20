@@ -1,0 +1,433 @@
+S	0	soap	Envelope	http://schemas.xmlsoap.org/soap/envelope/	0
+A	xmlns	soap	http://www.w3.org/2000/xmlns/	http://schemas.xmlsoap.org/soap/envelope/
+N	soap	http://schemas.xmlsoap.org/soap/envelope/
+S	1	soap	Body	http://schemas.xmlsoap.org/soap/envelope/	0
+N	soap	http://schemas.xmlsoap.org/soap/envelope/
+S	2		ExecuteResponse	urn:schemas-microsoft-com:xml-analysis	0
+A		xmlns	http://www.w3.org/2000/xmlns/	urn:schemas-microsoft-com:xml-analysis
+N		urn:schemas-microsoft-com:xml-analysis
+S	3		return	urn:schemas-microsoft-com:xml-analysis	0
+N		urn:schemas-microsoft-com:xml-analysis
+S	4		root	urn:schemas-microsoft-com:xml-analysis:rowset	0
+A		xmlns	http://www.w3.org/2000/xmlns/	urn:schemas-microsoft-com:xml-analysis:rowset
+A	xmlns	xsi	http://www.w3.org/2000/xmlns/	http://www.w3.org/2001/XMLSchema-instance
+A	xmlns	xsd	http://www.w3.org/2000/xmlns/	http://www.w3.org/2001/XMLSchema
+A	xmlns	msxmla	http://www.w3.org/2000/xmlns/	http://schemas.microsoft.com/analysisservices/2003/xmla
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+N	msxmla	http://schemas.microsoft.com/analysisservices/2003/xmla
+N	xsd	http://www.w3.org/2001/XMLSchema
+N	xsi	http://www.w3.org/2001/XMLSchema-instance
+S	5	xsd	schema	http://www.w3.org/2001/XMLSchema	0
+A		targetNamespace		urn:schemas-microsoft-com:xml-analysis:rowset
+A	xmlns	sql	http://www.w3.org/2000/xmlns/	urn:schemas-microsoft-com:xml-sql
+A		elementFormDefault		qualified
+N	sql	urn:schemas-microsoft-com:xml-sql
+N	xsd	http://www.w3.org/2001/XMLSchema
+S	6	xsd	element	http://www.w3.org/2001/XMLSchema	0
+A		name		root
+N	xsd	http://www.w3.org/2001/XMLSchema
+S	7	xsd	complexType	http://www.w3.org/2001/XMLSchema	0
+N	xsd	http://www.w3.org/2001/XMLSchema
+S	8	xsd	sequence	http://www.w3.org/2001/XMLSchema	0
+A		minOccurs		0
+A		maxOccurs		unbounded
+N	xsd	http://www.w3.org/2001/XMLSchema
+S	9	xsd	element	http://www.w3.org/2001/XMLSchema	1
+A		name		row
+A		type		row
+N	xsd	http://www.w3.org/2001/XMLSchema
+E	8
+E	7
+E	6
+S	6	xsd	simpleType	http://www.w3.org/2001/XMLSchema	0
+A		name		uuid
+N	xsd	http://www.w3.org/2001/XMLSchema
+S	7	xsd	restriction	http://www.w3.org/2001/XMLSchema	0
+A		base		xsd:string
+N	xsd	http://www.w3.org/2001/XMLSchema
+S	8	xsd	pattern	http://www.w3.org/2001/XMLSchema	1
+A		value		[0-9a-zA-Z]{8}-[0-9a-zA-Z]{4}-[0-9a-zA-Z]{4}-[0-9a-zA-Z]{4}-[0-9a-zA-Z]{12}
+N	xsd	http://www.w3.org/2001/XMLSchema
+E	7
+E	6
+S	6	xsd	complexType	http://www.w3.org/2001/XMLSchema	0
+A		name		xmlDocument
+N	xsd	http://www.w3.org/2001/XMLSchema
+S	7	xsd	sequence	http://www.w3.org/2001/XMLSchema	0
+N	xsd	http://www.w3.org/2001/XMLSchema
+S	8	xsd	any	http://www.w3.org/2001/XMLSchema	1
+N	xsd	http://www.w3.org/2001/XMLSchema
+E	7
+E	6
+S	6	xsd	complexType	http://www.w3.org/2001/XMLSchema	0
+A		name		row
+N	xsd	http://www.w3.org/2001/XMLSchema
+S	7	xsd	sequence	http://www.w3.org/2001/XMLSchema	0
+N	xsd	http://www.w3.org/2001/XMLSchema
+S	8	xsd	element	http://www.w3.org/2001/XMLSchema	1
+A	sql	field	urn:schemas-microsoft-com:xml-sql	Customer[CustomerKey]
+A		name		C0
+A		type		xsd:long
+A		minOccurs		0
+N	sql	urn:schemas-microsoft-com:xml-sql
+N	xsd	http://www.w3.org/2001/XMLSchema
+S	8	xsd	element	http://www.w3.org/2001/XMLSchema	1
+A	sql	field	urn:schemas-microsoft-com:xml-sql	Customer[Customer ID]
+A		name		C1
+A		type		xsd:string
+A		minOccurs		0
+N	sql	urn:schemas-microsoft-com:xml-sql
+N	xsd	http://www.w3.org/2001/XMLSchema
+S	8	xsd	element	http://www.w3.org/2001/XMLSchema	1
+A	sql	field	urn:schemas-microsoft-com:xml-sql	Customer[Customer]
+A		name		C2
+A		type		xsd:string
+A		minOccurs		0
+N	sql	urn:schemas-microsoft-com:xml-sql
+N	xsd	http://www.w3.org/2001/XMLSchema
+S	8	xsd	element	http://www.w3.org/2001/XMLSchema	1
+A	sql	field	urn:schemas-microsoft-com:xml-sql	Customer[City]
+A		name		C3
+A		type		xsd:string
+A		minOccurs		0
+N	sql	urn:schemas-microsoft-com:xml-sql
+N	xsd	http://www.w3.org/2001/XMLSchema
+S	8	xsd	element	http://www.w3.org/2001/XMLSchema	1
+A	sql	field	urn:schemas-microsoft-com:xml-sql	Customer[State-Province]
+A		name		C4
+A		type		xsd:string
+A		minOccurs		0
+N	sql	urn:schemas-microsoft-com:xml-sql
+N	xsd	http://www.w3.org/2001/XMLSchema
+S	8	xsd	element	http://www.w3.org/2001/XMLSchema	1
+A	sql	field	urn:schemas-microsoft-com:xml-sql	Customer[Country-Region]
+A		name		C5
+A		type		xsd:string
+A		minOccurs		0
+N	sql	urn:schemas-microsoft-com:xml-sql
+N	xsd	http://www.w3.org/2001/XMLSchema
+S	8	xsd	element	http://www.w3.org/2001/XMLSchema	1
+A	sql	field	urn:schemas-microsoft-com:xml-sql	Customer[Postal Code]
+A		name		C6
+A		type		xsd:string
+A		minOccurs		0
+N	sql	urn:schemas-microsoft-com:xml-sql
+N	xsd	http://www.w3.org/2001/XMLSchema
+E	7
+E	6
+E	5
+S	5		row	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+S	6		C0	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	-1
+E	6
+S	6		C1	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	[Not Applicable]
+E	6
+S	6		C2	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	[Not Applicable]
+E	6
+S	6		C3	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	[Not Applicable]
+E	6
+S	6		C4	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	[Not Applicable]
+E	6
+S	6		C5	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	[Not Applicable]
+E	6
+S	6		C6	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	[Not Applicable]
+E	6
+E	5
+S	5		row	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+S	6		C0	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	11000
+E	6
+S	6		C1	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	AW00011000
+E	6
+S	6		C2	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	Jon Yang
+E	6
+S	6		C3	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	Rockhampton
+E	6
+S	6		C4	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	Queensland
+E	6
+S	6		C5	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	Australia
+E	6
+S	6		C6	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	4700
+E	6
+E	5
+S	5		row	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+S	6		C0	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	11001
+E	6
+S	6		C1	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	AW00011001
+E	6
+S	6		C2	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	Eugene Huang
+E	6
+S	6		C3	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	Seaford
+E	6
+S	6		C4	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	Victoria
+E	6
+S	6		C5	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	Australia
+E	6
+S	6		C6	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	3198
+E	6
+E	5
+S	5		row	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+S	6		C0	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	11002
+E	6
+S	6		C1	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	AW00011002
+E	6
+S	6		C2	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	Ruben Torres
+E	6
+S	6		C3	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	Hobart
+E	6
+S	6		C4	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	Tasmania
+E	6
+S	6		C5	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	Australia
+E	6
+S	6		C6	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	7001
+E	6
+E	5
+S	5		row	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+S	6		C0	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	11003
+E	6
+S	6		C1	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	AW00011003
+E	6
+S	6		C2	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	Christy Zhu
+E	6
+S	6		C3	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	North Ryde
+E	6
+S	6		C4	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	New South Wales
+E	6
+S	6		C5	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	Australia
+E	6
+S	6		C6	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	2113
+E	6
+E	5
+S	5		row	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+S	6		C0	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	11004
+E	6
+S	6		C1	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	AW00011004
+E	6
+S	6		C2	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	Elizabeth Johnson
+E	6
+S	6		C3	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	Wollongong
+E	6
+S	6		C4	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	New South Wales
+E	6
+S	6		C5	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	Australia
+E	6
+S	6		C6	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	2500
+E	6
+E	5
+S	5		row	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+S	6		C0	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	11005
+E	6
+S	6		C1	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	AW00011005
+E	6
+S	6		C2	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	Julio Ruiz
+E	6
+S	6		C3	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	East Brisbane
+E	6
+S	6		C4	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	Queensland
+E	6
+S	6		C5	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	Australia
+E	6
+S	6		C6	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	4169
+E	6
+E	5
+S	5		row	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+S	6		C0	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	11006
+E	6
+S	6		C1	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	AW00011006
+E	6
+S	6		C2	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	Janet Alvarez
+E	6
+S	6		C3	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	Matraville
+E	6
+S	6		C4	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	New South Wales
+E	6
+S	6		C5	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	Australia
+E	6
+S	6		C6	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	2036
+E	6
+E	5
+S	5		row	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+S	6		C0	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	11007
+E	6
+S	6		C1	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	AW00011007
+E	6
+S	6		C2	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	Marco Mehta
+E	6
+S	6		C3	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	Warrnambool
+E	6
+S	6		C4	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	Victoria
+E	6
+S	6		C5	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	Australia
+E	6
+S	6		C6	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	3280
+E	6
+E	5
+S	5		row	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+S	6		C0	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	11008
+E	6
+S	6		C1	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	AW00011008
+E	6
+S	6		C2	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	Rob Verhoff
+E	6
+S	6		C3	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	Bendigo
+E	6
+S	6		C4	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	Victoria
+E	6
+S	6		C5	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	Australia
+E	6
+S	6		C6	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	3550
+E	6
+E	5
+E	4
+E	3
+E	2
+E	1
+E	0

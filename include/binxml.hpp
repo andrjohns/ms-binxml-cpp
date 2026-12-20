@@ -217,6 +217,9 @@ bool value_is_binary(const value& v);
 // XmlNodeType.Whitespace: Unicode string tokens holding only space, tab, CR or LF (or nothing).
 bool value_is_whitespace(const value& v);
 
+// Removes XMLA transport compression: frames of an 8-byte header and an XPRESS block, as ADOMD.NET reads them.
+std::vector<std::uint8_t> decompress_xpress(std::span<const std::uint8_t> data);
+
 }  // namespace binxml
 
 #endif

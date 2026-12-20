@@ -1,0 +1,385 @@
+S	0	soap	Envelope	http://schemas.xmlsoap.org/soap/envelope/	0
+A	xmlns	soap	http://www.w3.org/2000/xmlns/	http://schemas.xmlsoap.org/soap/envelope/
+N	soap	http://schemas.xmlsoap.org/soap/envelope/
+S	1	soap	Body	http://schemas.xmlsoap.org/soap/envelope/	0
+N	soap	http://schemas.xmlsoap.org/soap/envelope/
+S	2		ExecuteResponse	urn:schemas-microsoft-com:xml-analysis	0
+A		xmlns	http://www.w3.org/2000/xmlns/	urn:schemas-microsoft-com:xml-analysis
+N		urn:schemas-microsoft-com:xml-analysis
+S	3		return	urn:schemas-microsoft-com:xml-analysis	0
+N		urn:schemas-microsoft-com:xml-analysis
+S	4		root	urn:schemas-microsoft-com:xml-analysis:rowset	0
+A		xmlns	http://www.w3.org/2000/xmlns/	urn:schemas-microsoft-com:xml-analysis:rowset
+A	xmlns	xsi	http://www.w3.org/2000/xmlns/	http://www.w3.org/2001/XMLSchema-instance
+A	xmlns	xsd	http://www.w3.org/2000/xmlns/	http://www.w3.org/2001/XMLSchema
+A	xmlns	msxmla	http://www.w3.org/2000/xmlns/	http://schemas.microsoft.com/analysisservices/2003/xmla
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+N	msxmla	http://schemas.microsoft.com/analysisservices/2003/xmla
+N	xsd	http://www.w3.org/2001/XMLSchema
+N	xsi	http://www.w3.org/2001/XMLSchema-instance
+S	5	xsd	schema	http://www.w3.org/2001/XMLSchema	0
+A		targetNamespace		urn:schemas-microsoft-com:xml-analysis:rowset
+A	xmlns	sql	http://www.w3.org/2000/xmlns/	urn:schemas-microsoft-com:xml-sql
+A		elementFormDefault		qualified
+N	sql	urn:schemas-microsoft-com:xml-sql
+N	xsd	http://www.w3.org/2001/XMLSchema
+S	6	xsd	element	http://www.w3.org/2001/XMLSchema	0
+A		name		root
+N	xsd	http://www.w3.org/2001/XMLSchema
+S	7	xsd	complexType	http://www.w3.org/2001/XMLSchema	0
+N	xsd	http://www.w3.org/2001/XMLSchema
+S	8	xsd	sequence	http://www.w3.org/2001/XMLSchema	0
+A		minOccurs		0
+A		maxOccurs		unbounded
+N	xsd	http://www.w3.org/2001/XMLSchema
+S	9	xsd	element	http://www.w3.org/2001/XMLSchema	1
+A		name		row
+A		type		row
+N	xsd	http://www.w3.org/2001/XMLSchema
+E	8
+E	7
+E	6
+S	6	xsd	simpleType	http://www.w3.org/2001/XMLSchema	0
+A		name		uuid
+N	xsd	http://www.w3.org/2001/XMLSchema
+S	7	xsd	restriction	http://www.w3.org/2001/XMLSchema	0
+A		base		xsd:string
+N	xsd	http://www.w3.org/2001/XMLSchema
+S	8	xsd	pattern	http://www.w3.org/2001/XMLSchema	1
+A		value		[0-9a-zA-Z]{8}-[0-9a-zA-Z]{4}-[0-9a-zA-Z]{4}-[0-9a-zA-Z]{4}-[0-9a-zA-Z]{12}
+N	xsd	http://www.w3.org/2001/XMLSchema
+E	7
+E	6
+S	6	xsd	complexType	http://www.w3.org/2001/XMLSchema	0
+A		name		xmlDocument
+N	xsd	http://www.w3.org/2001/XMLSchema
+S	7	xsd	sequence	http://www.w3.org/2001/XMLSchema	0
+N	xsd	http://www.w3.org/2001/XMLSchema
+S	8	xsd	any	http://www.w3.org/2001/XMLSchema	1
+N	xsd	http://www.w3.org/2001/XMLSchema
+E	7
+E	6
+S	6	xsd	complexType	http://www.w3.org/2001/XMLSchema	0
+A		name		row
+N	xsd	http://www.w3.org/2001/XMLSchema
+S	7	xsd	sequence	http://www.w3.org/2001/XMLSchema	0
+N	xsd	http://www.w3.org/2001/XMLSchema
+S	8	xsd	element	http://www.w3.org/2001/XMLSchema	1
+A	sql	field	urn:schemas-microsoft-com:xml-sql	Date[Fiscal Year]
+A		name		C0
+A		type		xsd:string
+A		minOccurs		0
+N	sql	urn:schemas-microsoft-com:xml-sql
+N	xsd	http://www.w3.org/2001/XMLSchema
+S	8	xsd	element	http://www.w3.org/2001/XMLSchema	1
+A	sql	field	urn:schemas-microsoft-com:xml-sql	Product[Category]
+A		name		C1
+A		type		xsd:string
+A		minOccurs		0
+N	sql	urn:schemas-microsoft-com:xml-sql
+N	xsd	http://www.w3.org/2001/XMLSchema
+S	8	xsd	element	http://www.w3.org/2001/XMLSchema	1
+A	sql	field	urn:schemas-microsoft-com:xml-sql	[Sales]
+A		name		C2
+A		type		xsd:double
+A		minOccurs		0
+N	sql	urn:schemas-microsoft-com:xml-sql
+N	xsd	http://www.w3.org/2001/XMLSchema
+S	8	xsd	element	http://www.w3.org/2001/XMLSchema	1
+A	sql	field	urn:schemas-microsoft-com:xml-sql	[Qty]
+A		name		C3
+A		type		xsd:long
+A		minOccurs		0
+N	sql	urn:schemas-microsoft-com:xml-sql
+N	xsd	http://www.w3.org/2001/XMLSchema
+S	8	xsd	element	http://www.w3.org/2001/XMLSchema	1
+A	sql	field	urn:schemas-microsoft-com:xml-sql	[Lines]
+A		name		C4
+A		type		xsd:long
+A		minOccurs		0
+N	sql	urn:schemas-microsoft-com:xml-sql
+N	xsd	http://www.w3.org/2001/XMLSchema
+E	7
+E	6
+E	5
+S	5		row	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+S	6		C0	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	FY2018
+E	6
+S	6		C1	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	Accessories
+E	6
+S	6		C2	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	36814.846399999704
+E	6
+S	6		C3	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	1825
+E	6
+S	6		C4	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	616
+E	6
+E	5
+S	5		row	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+S	6		C0	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	FY2018
+E	6
+S	6		C1	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	Bikes
+E	6
+S	6		C2	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	22590983.46999949
+E	6
+S	6		C3	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	15535
+E	6
+S	6		C4	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	7557
+E	6
+E	5
+S	5		row	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+S	6		C0	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	FY2018
+E	6
+S	6		C1	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	Clothing
+E	6
+S	6		C2	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	66327.53459999936
+E	6
+S	6		C3	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	4084
+E	6
+S	6		C4	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	1188
+E	6
+E	5
+S	5		row	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+S	6		C0	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	FY2018
+E	6
+S	6		C1	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	Components
+E	6
+S	6		C2	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	1166765.3152999997
+E	6
+S	6		C3	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	2905
+E	6
+S	6		C4	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	1557
+E	6
+E	5
+S	5		row	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+S	6		C0	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	FY2019
+E	6
+S	6		C1	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	Accessories
+E	6
+S	6		C2	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	138901.55140000067
+E	6
+S	6		C3	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	7801
+E	6
+S	6		C4	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	2273
+E	6
+E	5
+S	5		row	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+S	6		C0	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	FY2019
+E	6
+S	6		C1	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	Bikes
+E	6
+S	6		C2	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	28544881.615800016
+E	6
+S	6		C3	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	31322
+E	6
+S	6		C4	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	11601
+E	6
+E	5
+S	5		row	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+S	6		C0	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	FY2019
+E	6
+S	6		C1	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	Clothing
+E	6
+S	6		C2	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	757224.1886999793
+E	6
+S	6		C3	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	25059
+E	6
+S	6		C4	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	5364
+E	6
+E	5
+S	5		row	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+S	6		C0	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	FY2019
+E	6
+S	6		C1	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	Components
+E	6
+S	6		C2	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	4629101.144200068
+E	6
+S	6		C3	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	19157
+E	6
+S	6		C4	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	6812
+E	6
+E	5
+S	5		row	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+S	6		C0	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	FY2020
+E	6
+S	6		C1	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	Accessories
+E	6
+S	6		C2	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	1096341.4899999988
+E	6
+S	6		C3	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	52305
+E	6
+S	6		C4	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	38304
+E	6
+E	5
+S	5		row	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+S	6		C0	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	FY2020
+E	6
+S	6		C1	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	Bikes
+E	6
+S	6		C2	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	43484661.12190398
+E	6
+S	6		C3	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	43363
+E	6
+S	6		C4	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	20847
+E	6
+E	5
+S	5		row	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+S	6		C0	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	FY2020
+E	6
+S	6		C1	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	Clothing
+E	6
+S	6		C2	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	1294061.725799958
+E	6
+S	6		C3	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	44455
+E	6
+S	6		C4	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	14816
+E	6
+E	5
+S	5		row	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+S	6		C0	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	FY2020
+E	6
+S	6		C1	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	Components
+E	6
+S	6		C2	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	6003210.198900237
+E	6
+S	6		C3	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	26965
+E	6
+S	6		C4	urn:schemas-microsoft-com:xml-analysis:rowset	0
+N		urn:schemas-microsoft-com:xml-analysis:rowset
+T	7	10318
+E	6
+E	5
+E	4
+E	3
+E	2
+E	1
+E	0

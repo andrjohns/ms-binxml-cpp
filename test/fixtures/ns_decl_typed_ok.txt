@@ -1,0 +1,18 @@
+S	0		root		1
+A	xmlns	a	http://www.w3.org/2000/xmlns/	true
+A	xmlns	b	http://www.w3.org/2000/xmlns/	1.5
+A	xmlns	c	http://www.w3.org/2000/xmlns/	0.1
+A	xmlns	d	http://www.w3.org/2000/xmlns/	123.45
+A	xmlns	e	http://www.w3.org/2000/xmlns/	1.00
+A	xmlns	f	http://www.w3.org/2000/xmlns/	bnM=
+A	xmlns	g	http://www.w3.org/2000/xmlns/	00000000-0000-0000-0000-000000000000
+A	xmlns	h	http://www.w3.org/2000/xmlns/	urn:h
+N		
+N	a	true
+N	b	1.5
+N	c	0.1
+N	d	123.45
+N	e	1.00
+N	f	bnM=
+N	g	00000000-0000-0000-0000-000000000000
+N	h	urn:h

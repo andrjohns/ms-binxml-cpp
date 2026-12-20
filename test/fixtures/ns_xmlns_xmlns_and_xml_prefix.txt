@@ -1,0 +1,10 @@
+S	0		root	urn:x	0
+A	xmlns	xmlns	http://www.w3.org/2000/xmlns/	urn:x
+A	xml	lang	http://www.w3.org/XML/1998/namespace	en
+N		urn:x
+N	xml	http://www.w3.org/XML/1998/namespace
+S	1	xml	el	http://www.w3.org/XML/1998/namespace	1
+N	xml	http://www.w3.org/XML/1998/namespace
+S	1	xml	odd	urn:y	1
+N	xml	http://www.w3.org/XML/1998/namespace
+E	0

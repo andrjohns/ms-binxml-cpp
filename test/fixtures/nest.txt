@@ -1,0 +1,15 @@
+S	0		root		0
+N		
+S	1	i	nested	urn:in	0
+A	xmlns	i	http://www.w3.org/2000/xmlns/	urn:in
+N	i	urn:in
+S	2		v		0
+N		
+T	3	in
+E	2
+E	1
+S	1		v		0
+N		
+T	2	out
+E	1
+E	0

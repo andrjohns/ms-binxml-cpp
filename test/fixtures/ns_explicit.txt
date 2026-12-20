@@ -1,0 +1,14 @@
+S	0	a	root	urn:a	0
+A	xmlns	a	http://www.w3.org/2000/xmlns/	urn:a
+A		xmlns	http://www.w3.org/2000/xmlns/	urn:default
+A	xmlns	z	http://www.w3.org/2000/xmlns/	urn:z
+N		urn:default
+N	a	urn:a
+N	z	urn:z
+S	1	z	inner	urn:z	1
+A	xmlns	a	http://www.w3.org/2000/xmlns/	urn:a2
+N	a	urn:a2
+N	z	urn:z
+S	1		dflt	urn:default	1
+N		urn:default
+E	0

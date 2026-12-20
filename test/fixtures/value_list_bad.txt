@@ -1,0 +1,3 @@
+S	0		root		0
+N		
+#error

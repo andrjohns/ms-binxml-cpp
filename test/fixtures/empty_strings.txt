@@ -1,0 +1,21 @@
+S	0		r		0
+N		
+S	1		a		0
+N		
+E	1
+S	1		b		0
+N		
+W	2	
+S	2		c		0
+N		
+T	3	x
+E	2
+E	1
+S	1		e		1
+N		
+S	1		f		0
+A		k		
+N		
+W	2	 
+E	1
+E	0

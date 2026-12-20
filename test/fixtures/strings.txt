@@ -1,0 +1,55 @@
+S	0		r		0
+N		
+S	1		v		0
+N		
+T	2	plain
+E	1
+S	1		v		0
+N		
+T	2	tab\there\r\nnew
+E	1
+S	1		v		0
+N		
+T	2	😀 é ü
+E	1
+S	1		v		0
+N		
+T	2	x
+E	1
+S	1		v		0
+N		
+T	2	y
+E	1
+S	1		v		0
+N		
+W	2	 \t\r\n
+E	1
+S	1		v		0
+N		
+T	2	  a  
+E	1
+S	1		v		0
+N		
+T	2	😀
+E	1
+S	1		v		0
+N		
+T	2	héllo
+E	1
+S	1		v		0
+N		
+T	2	Aéÿ
+E	1
+S	1		v		0
+N		
+T	2	A?
+E	1
+S	1		v		0
+N		
+T	2	wide
+E	1
+S	1		v		0
+N		
+T	2	
+E	1
+E	0

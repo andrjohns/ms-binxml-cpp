@@ -1,0 +1,20 @@
+S	0		root	urn:root	0
+A		xmlns	http://www.w3.org/2000/xmlns/	urn:root
+N		urn:root
+S	1	p	child	urn:p	0
+A	q	at	urn:q	1
+A		plain		2
+A	xmlns	q	http://www.w3.org/2000/xmlns/	urn:q
+A	xmlns	p	http://www.w3.org/2000/xmlns/	urn:p
+N	p	urn:p
+N	q	urn:q
+S	2	p	grand	urn:p	1
+N	p	urn:p
+E	1
+S	1	p	rebound	urn:other	1
+A	xmlns	p	http://www.w3.org/2000/xmlns/	urn:other
+N	p	urn:other
+S	1		unqualified		1
+A		xmlns	http://www.w3.org/2000/xmlns/	
+N		
+E	0
