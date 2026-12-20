@@ -8,12 +8,12 @@ namespace detail {
 
 const std::string xml_uri = "http://www.w3.org/XML/1998/namespace";
 
-[[noreturn]] static void fail_token(const int token, const std::size_t offset) {
+[[noreturn]] static void fail_token(const std::uint8_t token, const std::size_t offset) {
   detail::fail("Unexpected binary XML token 0x{:02X} at offset {}", token, offset);
 }
 
-static bool is_value_token(const int token) {
-  return token >= 0 && token_table[static_cast<std::size_t>(token)].kind != value_kind::none;
+static bool is_value_token(const std::uint8_t token) {
+  return token_table[token].kind != value_kind::none;
 }
 
 }  // namespace detail
@@ -82,7 +82,7 @@ const qname* reader::xmlns_name(const std::string& prefix) {
   arena_.push_back(qname{.ns = detail::xmlns_uri,
                          .prefix = prefix.empty() ? "" : "xmlns",
                          .local = prefix.empty() ? "xmlns" : prefix,
-                         .serial = static_cast<std::uint32_t>(arena_.size())});
+                         .serial = arena_.size()});
   xmlns_names_.push_back(&arena_.back());
   return &arena_.back();
 }
@@ -121,7 +121,7 @@ void reader::push_namespace(const std::string& prefix, const std::string& uri, c
 
 // Repeated element names stay no-ops until a declaration is pushed or popped.
 void reader::push_element_namespace() {
-  const std::uint32_t serial = element_->serial;
+  const std::size_t serial = element_->serial;
   if (serial < ns_checked_.size() && ns_checked_[serial] == ns_generation_) {
     return;
   }
@@ -159,13 +159,14 @@ event reader::next() {
   }
   for (;;) {
     const std::size_t at = pos_;
-    const int t = next_token();
-    switch (t) {
-      case -1:
-        if (depth_ > 0) {
-          detail::fail("Unexpected end of binary XML data inside an element");
-        }
-        return event::end_document;
+    const std::optional<std::uint8_t> t = next_token();
+    if (!t) {
+      if (depth_ > 0) {
+        detail::fail("Unexpected end of binary XML data inside an element");
+      }
+      return event::end_document;
+    }
+    switch (*t) {
       case tok::element:
         read_element();
         return event::start_element;
@@ -196,7 +197,7 @@ event reader::next() {
         break;
       case tok::end_nest:
         if (nested_.empty()) {
-          detail::fail_token(t, at);
+          detail::fail_token(*t, at);
         }
         tables_ = std::move(nested_.back());
         nested_.pop_back();
@@ -204,10 +205,10 @@ event reader::next() {
       case tok::xml_text:
         detail::fail("Embedded text XML (token 0xED) is not supported");
       default:
-        if (!detail::is_value_token(t)) {
-          detail::fail_token(t, at);
+        if (!detail::is_value_token(*t)) {
+          detail::fail_token(*t, at);
         }
-        text_ = scan_value(static_cast<std::uint8_t>(t));
+        text_ = scan_value(*t);
         check_no_value_list();
         return event::text;
     }
@@ -220,7 +221,7 @@ void reader::read_element() {
   attributes_.clear();
   empty_ = false;
   push_element_namespace();
-  int t = peek_token();
+  std::optional<std::uint8_t> t = peek_token();
   if (t == tok::attr) {
     scan_attributes();
     t = peek_token();
@@ -254,11 +255,14 @@ void reader::scan_attributes() {
   std::string decl_prefix;
   for (;;) {
     const std::size_t at = pos_;
-    const int t = next_token();
-    if (t == tok::end_attrs) {
+    const std::optional<std::uint8_t> t = next_token();
+    if (!t) {
+      detail::fail("Unexpected end of binary XML data at offset {}", at);
+    }
+    if (*t == tok::end_attrs) {
       break;
     }
-    if (t == tok::attr) {
+    if (*t == tok::attr) {
       if (pending_decl) {
         push_namespace(decl_prefix, std::string(), false);
         pending_decl = false;
@@ -281,15 +285,15 @@ void reader::scan_attributes() {
       last_was_value = false;
       continue;
     }
-    if (!detail::is_value_token(t)) {
-      detail::fail_token(t, at);
+    if (!detail::is_value_token(*t)) {
+      detail::fail_token(*t, at);
     }
-    const value v = scan_value(static_cast<std::uint8_t>(t));
+    const value v = scan_value(*t);
     if (last_was_value) {
       detail::fail("Lists of BinaryXml value tokens not supported.");
     }
     if (attributes_.empty()) {
-      detail::fail_token(t, at);
+      detail::fail_token(*t, at);
     }
     attributes_.back().has_value = true;
     attributes_.back().val = v;
@@ -340,7 +344,8 @@ value reader::scan_value(const std::uint8_t token) {
       n = read_mb32();
       break;
     case detail::value_kind::utf16:
-      n = 2 * static_cast<std::size_t>(read_mb32());
+      n = read_mb32();
+      n *= 2;
       break;
     case detail::value_kind::katmai:
       if (version_ < 2) {
@@ -375,7 +380,8 @@ value reader::scan_value(const std::uint8_t token) {
 }
 
 void reader::check_no_value_list() {
-  if (detail::is_value_token(peek_token())) {
+  const std::optional<std::uint8_t> t = peek_token();
+  if (t && detail::is_value_token(*t)) {
     detail::fail("Lists of BinaryXml value tokens not supported.");
   }
 }

@@ -90,7 +90,7 @@ struct qname {
   std::string prefix;
   std::string local;
   // Unique per definition for the reader's lifetime; ids in the token stream are not (NmFlush, Nest).
-  std::uint32_t serial;
+  std::size_t serial;
 };
 
 // Token payload; for decimals it starts at the length byte, as in .NET.
@@ -176,8 +176,8 @@ private:
   void pop_namespaces();
   void flush_names();
   tables empty_tables() const;
-  int next_token();
-  int peek_token();
+  std::optional<std::uint8_t> next_token();
+  std::optional<std::uint8_t> peek_token();
   void read_header();
   void read_element();
   void scan_attributes();

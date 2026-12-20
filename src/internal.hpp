@@ -88,17 +88,27 @@ inline std::uint64_t le_n(const bytes p) {
   return v;
 }
 
-inline std::uint16_t le16(const bytes p) {
-  return static_cast<std::uint16_t>(p[0] | (p[1] << 8));
+inline std::uint64_t be_n(const bytes p) {
+  std::uint64_t v = 0;
+  for (std::size_t i = 0; i < p.size(); ++i) {
+    v = (v << 8) | p[i];
+  }
+  return v;
 }
 
-inline std::uint32_t le32(const bytes p) {
-  return static_cast<std::uint32_t>(p[0]) | (static_cast<std::uint32_t>(p[1]) << 8) |
-         (static_cast<std::uint32_t>(p[2]) << 16) | (static_cast<std::uint32_t>(p[3]) << 24);
+// The first sizeof(T) bytes as T; signed types take the two's complement value.
+template <typename T>
+T le(const bytes p) {
+  return static_cast<T>(le_n(p.first(sizeof(T))));
 }
 
-inline std::uint64_t le64(const bytes p) {
-  return static_cast<std::uint64_t>(le32(p)) | (static_cast<std::uint64_t>(le32(p.subspan(4))) << 32);
+template <typename T>
+T be(const bytes p) {
+  return static_cast<T>(be_n(p.first(sizeof(T))));
+}
+
+inline void append_byte(std::string& out, const std::uint32_t b) {
+  out.push_back(static_cast<char>(b));
 }
 
 void check_utf16(bytes data);

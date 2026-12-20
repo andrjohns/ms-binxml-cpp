@@ -21,19 +21,19 @@ std::uint32_t reader::read_mb32() {
     return u;
   }
   b = read_byte();
-  u += static_cast<std::uint32_t>(b & 0x7FU) << 7;
+  u += (b & 0x7FU) << 7;
   if (b > 0x7F) {
     b = read_byte();
-    u += static_cast<std::uint32_t>(b & 0x7FU) << 14;
+    u += (b & 0x7FU) << 14;
     if (b > 0x7F) {
       b = read_byte();
-      u += static_cast<std::uint32_t>(b & 0x7FU) << 21;
+      u += (b & 0x7FU) << 21;
       if (b > 0x7F) {
         b = read_byte();
         if (b > 7) {
           detail::fail("Binary XML length value too big at offset {}", pos_);
         }
-        u += static_cast<std::uint32_t>(b & 0x07U) << 28;
+        u += (b & 0x07U) << 28;
       }
     }
   }
@@ -84,7 +84,7 @@ void reader::add_qname() {
     tables_.qnames.push_back(nullptr);
     return;
   }
-  const std::uint32_t serial = static_cast<std::uint32_t>(arena_.size());
+  const std::size_t serial = arena_.size();
   if (local == 0) {
     const std::string& p = tables_.names[prefix];
     const bool prefixed = p.starts_with("xmlns:") && p.size() > 6;
@@ -106,10 +106,10 @@ void reader::flush_names() {
   tables_ = empty_tables();
 }
 
-int reader::next_token() {
+std::optional<std::uint8_t> reader::next_token() {
   for (;;) {
     if (pos_ >= data_.size()) {
-      return -1;
+      return std::nullopt;
     }
     const std::uint8_t t = data_[pos_++];
     switch (t) {
@@ -134,9 +134,9 @@ int reader::next_token() {
   }
 }
 
-int reader::peek_token() {
-  const int t = next_token();
-  if (t != -1) {
+std::optional<std::uint8_t> reader::peek_token() {
+  const std::optional<std::uint8_t> t = next_token();
+  if (t) {
     --pos_;
   }
   return t;
@@ -153,7 +153,7 @@ void reader::read_header() {
     detail::fail("Unsupported binary XML protocol version {}", version_);
   }
   need(2);
-  const std::uint16_t codepage = detail::le16(data_.subspan(pos_));
+  const std::uint16_t codepage = detail::le<std::uint16_t>(data_.subspan(pos_));
   pos_ += 2;
   if (codepage != 1200) {
     detail::fail("Unsupported binary XML code page {}", codepage);

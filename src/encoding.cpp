@@ -6,19 +6,19 @@ namespace detail {
 
 static void append_utf8(std::string& out, const std::uint32_t cp) {
   if (cp < 0x80) {
-    out.push_back(static_cast<char>(cp));
+    detail::append_byte(out, cp);
   } else if (cp < 0x800) {
-    out.push_back(static_cast<char>(0xC0 | (cp >> 6)));
-    out.push_back(static_cast<char>(0x80 | (cp & 0x3F)));
+    detail::append_byte(out, 0xC0 | (cp >> 6));
+    detail::append_byte(out, 0x80 | (cp & 0x3F));
   } else if (cp < 0x10000) {
-    out.push_back(static_cast<char>(0xE0 | (cp >> 12)));
-    out.push_back(static_cast<char>(0x80 | ((cp >> 6) & 0x3F)));
-    out.push_back(static_cast<char>(0x80 | (cp & 0x3F)));
+    detail::append_byte(out, 0xE0 | (cp >> 12));
+    detail::append_byte(out, 0x80 | ((cp >> 6) & 0x3F));
+    detail::append_byte(out, 0x80 | (cp & 0x3F));
   } else {
-    out.push_back(static_cast<char>(0xF0 | (cp >> 18)));
-    out.push_back(static_cast<char>(0x80 | ((cp >> 12) & 0x3F)));
-    out.push_back(static_cast<char>(0x80 | ((cp >> 6) & 0x3F)));
-    out.push_back(static_cast<char>(0x80 | (cp & 0x3F)));
+    detail::append_byte(out, 0xF0 | (cp >> 18));
+    detail::append_byte(out, 0x80 | ((cp >> 12) & 0x3F));
+    detail::append_byte(out, 0x80 | ((cp >> 6) & 0x3F));
+    detail::append_byte(out, 0x80 | (cp & 0x3F));
   }
 }
 
@@ -54,7 +54,7 @@ static void check_char_data(const std::string& utf8) {
 }
 
 static std::uint32_t unit16(const bytes p, const bool big_endian) {
-  return big_endian ? static_cast<std::uint32_t>((p[0] << 8) | p[1]) : detail::le16(p);
+  return big_endian ? detail::be<std::uint16_t>(p) : detail::le<std::uint16_t>(p);
 }
 
 // Unpaired surrogates become U+FFFD, as Encoding.Unicode.GetString does.
@@ -65,7 +65,7 @@ static std::string decode_utf16(const bytes data, const bool big_endian) {
   for (std::size_t i = 0; i < units; ++i) {
     std::uint32_t c = detail::unit16(data.subspan(2 * i), big_endian);
     if (c < 0x80) {
-      out.push_back(static_cast<char>(c));
+      detail::append_byte(out, c);
       continue;
     }
     if (c >= 0xD800 && c <= 0xDBFF && i + 1 < units) {
@@ -89,9 +89,7 @@ static std::string decode_utf32(const bytes p, const bool big_endian) {
   std::string out;
   std::size_t i = 0;
   for (; i + 4 <= n; i += 4) {
-    std::uint32_t c = big_endian ? (static_cast<std::uint32_t>(p[i]) << 24) | (static_cast<std::uint32_t>(p[i + 1]) << 16) |
-                                       (static_cast<std::uint32_t>(p[i + 2]) << 8) | p[i + 3]
-                                 : detail::le32(p.subspan(i));
+    std::uint32_t c = big_endian ? detail::be<std::uint32_t>(p.subspan(i)) : detail::le<std::uint32_t>(p.subspan(i));
     if (c > 0x10FFFF || (c >= 0xD800 && c <= 0xDFFF)) {
       c = 0xFFFD;
     }
@@ -112,7 +110,7 @@ static std::string decode_utf8(const bytes p) {
   while (i < n) {
     const std::uint8_t b = p[i];
     if (b < 0x80) {
-      out.push_back(static_cast<char>(b));
+      detail::append_byte(out, b);
       ++i;
       continue;
     }
@@ -150,12 +148,12 @@ static std::string decode_utf8(const bytes p) {
 void detail::check_utf16(const bytes data) {
   const std::size_t units = data.size() / 2;
   for (std::size_t i = 0; i < units; ++i) {
-    const std::uint32_t c = detail::le16(data.subspan(2 * i));
+    const std::uint32_t c = detail::le<std::uint16_t>(data.subspan(2 * i));
     if (c >= 0xD800 && c <= 0xDBFF) {
       if (i + 1 >= units) {
         detail::fail("Invalid surrogate: missing low surrogate character");
       }
-      const std::uint32_t low = detail::le16(data.subspan(2 * (i + 1)));
+      const std::uint32_t low = detail::le<std::uint16_t>(data.subspan(2 * (i + 1)));
       if (low < 0xDC00 || low > 0xDFFF) {
         detail::fail("Invalid surrogate pair 0x{:04X}, 0x{:04X}", c, low);
       }
@@ -171,7 +169,7 @@ std::string detail::decode_codepage(const value& v) {
   if (v.data.size() < 4) {
     detail::fail("Truncated code page text value");
   }
-  const std::int32_t codepage = static_cast<std::int32_t>(detail::le32(v.data));
+  const std::int32_t codepage = detail::le<std::int32_t>(v.data);
   const bytes p = v.data.subspan(4);
   const std::size_t n = p.size();
   std::string out;
@@ -183,7 +181,7 @@ std::string detail::decode_codepage(const value& v) {
     }
   } else if (codepage == 20127) {
     for (std::size_t i = 0; i < n; ++i) {
-      out.push_back(p[i] < 0x80 ? static_cast<char>(p[i]) : '?');
+      detail::append_byte(out, p[i] < 0x80 ? p[i] : '?');
     }
   } else if (codepage == 1200 || codepage == 1201) {
     out = detail::decode_utf16(p, codepage == 1201);

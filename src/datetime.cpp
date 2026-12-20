@@ -24,7 +24,7 @@ static void check_ticks(const std::int64_t ticks) {
 }
 
 static std::int64_t datetime_ticks(const int y, const int mo, const int d, const int h, const int mi, const int s, const int ms) {
-  const std::chrono::year_month_day date{std::chrono::year{y}, std::chrono::month{static_cast<unsigned>(mo)}, std::chrono::day{static_cast<unsigned>(d)}};
+  const std::chrono::year_month_day date = std::chrono::year{y} / mo / d;
   if (y < 1 || y > 9999 || !date.ok() || h < 0 || h > 23 || mi < 0 || mi > 59 || s < 0 || s > 59 || ms < 0 || ms > 999) {
     detail::fail("Un-representable DateTime");
   }
@@ -44,7 +44,7 @@ static std::int64_t wrap_add(const std::int64_t a, const std::int64_t b) {
 
 // SqlDateTimeToDateTime: new DateTime(1900, 1, 1).Add(new TimeSpan(days * TicksPerDay + ms * TicksPerMillisecond)).
 static std::int64_t sql_datetime_ticks(const std::int32_t days, const std::uint32_t time) {
-  const std::int64_t ms = static_cast<std::int64_t>(static_cast<double>(time) / 0.3 + 0.5);
+  const std::int64_t ms = static_cast<std::int64_t>(time / 0.3 + 0.5);
   const std::int64_t delta = detail::wrap_add(detail::wrap_mul(days, ticks_per_day), ms * 10000);
   if (delta > max_ticks - sql_epoch_ticks || delta < -sql_epoch_ticks) {
     detail::fail("DateTime value out of range");
@@ -64,61 +64,61 @@ struct xsd_parts {
   int zone_minutes;
 };
 
-static xsd_parts xsd_datetime_parts(const std::int64_t val) {
+// Takes the next mixed-radix digit off v.
+static int take(std::int64_t& v, const int radix) {
+  const int digit = static_cast<int>(v % radix);
+  v /= radix;
+  return digit;
+}
+
+static xsd_parts xsd_datetime_parts(const bytes data) {
+  std::int64_t val = detail::le<std::int64_t>(data);
   if (val < 0) {
     detail::fail("Arithmetic overflow in xsd:dateTime value");
   }
-  std::int64_t date = val / 4;
+  val /= 4;
   xsd_parts p{};
-  p.ms = static_cast<int>(date % 1000);
-  date /= 1000;
-  p.second = static_cast<int>(date % 60);
-  date /= 60;
-  p.minute = static_cast<int>(date % 60);
-  date /= 60;
-  p.hour = static_cast<int>(date % 24);
-  date /= 24;
-  p.day = static_cast<int>(date % 31) + 1;
-  date /= 31;
-  p.month = static_cast<int>(date % 12) + 1;
-  date /= 12;
-  p.year = static_cast<std::int32_t>(date - 9999);
+  p.ms = detail::take(val, 1000);
+  p.second = detail::take(val, 60);
+  p.minute = detail::take(val, 60);
+  p.hour = detail::take(val, 24);
+  p.day = detail::take(val, 31) + 1;
+  p.month = detail::take(val, 12) + 1;
+  p.year = static_cast<std::int32_t>(val - 9999);
   if (p.year < -9999 || p.year > 9999) {
     detail::fail("Arithmetic overflow in xsd:dateTime value");
   }
   return p;
 }
 
-static xsd_parts xsd_date_parts(const std::int64_t raw) {
-  if (raw < 0) {
+static xsd_parts xsd_date_parts(const bytes data) {
+  std::int64_t val = detail::le<std::int64_t>(data);
+  if (val < 0) {
     detail::fail("Arithmetic overflow in xsd:date value");
   }
-  const std::int64_t val = raw / 4;
+  val /= 4;
   xsd_parts p{};
-  p.zone_minutes = static_cast<int>(val % (29 * 60)) - 60 * 14;
-  std::int64_t total_days = val / (29 * 60);
-  p.day = static_cast<int>(total_days % 31) + 1;
-  total_days /= 31;
-  p.month = static_cast<int>(total_days % 12) + 1;
-  p.year = static_cast<std::int32_t>(total_days / 12 - 9999);
+  p.zone_minutes = detail::take(val, 29 * 60) - 60 * 14;
+  p.day = detail::take(val, 31) + 1;
+  p.month = detail::take(val, 12) + 1;
+  p.year = static_cast<std::int32_t>(val - 9999);
   if (p.year < -9999 || p.year > 9999) {
     detail::fail("Arithmetic overflow in xsd:date value");
   }
   return p;
 }
 
-static xsd_parts xsd_time_parts(const std::int64_t raw) {
-  if (raw < 0) {
+static xsd_parts xsd_time_parts(const bytes data) {
+  std::int64_t val = detail::le<std::int64_t>(data);
+  if (val < 0) {
     detail::fail("Arithmetic overflow in xsd:time value");
   }
-  std::int64_t val = raw / 4;
+  val /= 4;
   xsd_parts p{};
-  p.ms = static_cast<int>(val % 1000);
-  val /= 1000;
-  p.second = static_cast<int>(val % 60);
-  val /= 60;
-  p.minute = static_cast<int>(val % 60);
-  p.hour = static_cast<std::int32_t>(val / 60);
+  p.ms = detail::take(val, 1000);
+  p.second = detail::take(val, 60);
+  p.minute = detail::take(val, 60);
+  p.hour = static_cast<std::int32_t>(val);
   if (p.hour < 0 || p.hour > 23) {
     detail::fail("Arithmetic overflow in xsd:time value");
   }
@@ -174,7 +174,7 @@ static std::string katmai_offset_text(const value& v) {
   const bytes p = v.data;
   const std::size_t date_at = detail::katmai_date_offset(p);
   const std::int64_t utc = detail::wrap_add(detail::katmai_time_ticks(p), detail::katmai_date_ticks(p.subspan(date_at)));
-  const int zone = static_cast<std::int16_t>(detail::le16(p.subspan(date_at + 3)));
+  const int zone = detail::le<std::int16_t>(p.subspan(date_at + 3));
   if (zone < -14 * 60 || zone > 14 * 60) {
     detail::fail("DateTimeOffset offset out of range");
   }
@@ -221,17 +221,17 @@ static std::string sql_datetime_text(const std::int64_t t, const bool fraction) 
 std::optional<std::int64_t> value_datetime_ticks(const value& v) {
   switch (v.token) {
     case tok::sql_datetime:
-      return detail::sql_datetime_ticks(static_cast<std::int32_t>(detail::le32(v.data)), detail::le32(v.data.subspan(4)));
+      return detail::sql_datetime_ticks(detail::le<std::int32_t>(v.data), detail::le<std::uint32_t>(v.data.subspan(4)));
     case tok::sql_smalldatetime:
-      return detail::sql_datetime_ticks(static_cast<std::int16_t>(detail::le16(v.data)), static_cast<std::uint32_t>(detail::le16(v.data.subspan(2))) * 18000U);
+      return detail::sql_datetime_ticks(detail::le<std::int16_t>(v.data), detail::le<std::uint16_t>(v.data.subspan(2)) * 18000U);
     case tok::xsd_datetime: {
-      const detail::xsd_parts p = detail::xsd_datetime_parts(static_cast<std::int64_t>(detail::le64(v.data)));
+      const detail::xsd_parts p = detail::xsd_datetime_parts(v.data);
       return detail::datetime_ticks(p.year, p.month, p.day, p.hour, p.minute, p.second, p.ms);
     }
     case tok::xsd_date:
-      return detail::xsd_date_ticks(detail::xsd_date_parts(static_cast<std::int64_t>(detail::le64(v.data))));
+      return detail::xsd_date_ticks(detail::xsd_date_parts(v.data));
     case tok::xsd_time: {
-      const detail::xsd_parts p = detail::xsd_time_parts(static_cast<std::int64_t>(detail::le64(v.data)));
+      const detail::xsd_parts p = detail::xsd_time_parts(v.data);
       return detail::datetime_ticks(1, 1, 1, p.hour, p.minute, p.second, p.ms);
     }
     case tok::xsd_katmai_date: {
@@ -261,16 +261,16 @@ std::string detail::datetime_text(const value& v) {
     case tok::sql_smalldatetime:
       return detail::sql_datetime_text(*binxml::value_datetime_ticks(v), false);
     case tok::xsd_datetime: {
-      const xsd_parts p = detail::xsd_datetime_parts(static_cast<std::int64_t>(detail::le64(v.data)));
+      const xsd_parts p = detail::xsd_datetime_parts(v.data);
       return detail::xsd_date_text(p) + "T" + detail::xsd_time_text(p) + "Z";
     }
     case tok::xsd_date: {
-      const xsd_parts p = detail::xsd_date_parts(static_cast<std::int64_t>(detail::le64(v.data)));
+      const xsd_parts p = detail::xsd_date_parts(v.data);
       // .NET writes the zone with its sign reversed.
       return detail::xsd_date_text(p) + detail::zone_text(-p.zone_minutes);
     }
     case tok::xsd_time:
-      return detail::xsd_time_text(detail::xsd_time_parts(static_cast<std::int64_t>(detail::le64(v.data)))) + "Z";
+      return detail::xsd_time_text(detail::xsd_time_parts(v.data)) + "Z";
     case tok::xsd_katmai_date:
       return detail::date_text(*binxml::value_datetime_ticks(v));
     case tok::xsd_katmai_datetime: {
