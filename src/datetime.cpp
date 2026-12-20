@@ -17,14 +17,6 @@ constexpr std::int64_t max_ticks = 3155378975999999999;
 constexpr std::int64_t sql_epoch_ticks = ticks{std::chrono::sys_days{std::chrono::year{1900} / 1 / 1} - epoch}.count();
 constexpr std::array<std::int64_t, 8> katmai_scale_multiplier = {10000000, 1000000, 100000, 10000, 1000, 100, 10, 1};
 
-static std::uint64_t le_n(const bytes p) {
-  std::uint64_t v = 0;
-  for (std::size_t i = 0; i < p.size(); ++i) {
-    v |= static_cast<std::uint64_t>(p[i]) << (8 * i);
-  }
-  return v;
-}
-
 static void check_ticks(const std::int64_t ticks) {
   if (ticks < 0 || ticks > max_ticks) {
     detail::fail("DateTime value out of range");

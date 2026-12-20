@@ -12,84 +12,8 @@ const std::string xml_uri = "http://www.w3.org/XML/1998/namespace";
   detail::fail("Unexpected binary XML token 0x{:02X} at offset {}", token, offset);
 }
 
-// ScanAttributes formats a declaration's value while the current token is still Element; the integer and
-// date/time formatters dispatch on that token and throw.
-static bool decl_value_throws(const std::uint8_t token) {
-  switch (token) {
-    case tok::sql_bit:
-    case tok::sql_tinyint:
-    case tok::sql_smallint:
-    case tok::sql_int:
-    case tok::sql_bigint:
-    case tok::xsd_byte:
-    case tok::xsd_unsignedshort:
-    case tok::xsd_unsignedint:
-    case tok::xsd_unsignedlong:
-    case tok::sql_datetime:
-    case tok::sql_smalldatetime:
-    case tok::xsd_time:
-    case tok::xsd_date:
-    case tok::xsd_datetime:
-    case tok::xsd_katmai_date:
-    case tok::xsd_katmai_datetime:
-    case tok::xsd_katmai_time:
-    case tok::xsd_katmai_dateoffset:
-    case tok::xsd_katmai_datetimeoffset:
-    case tok::xsd_katmai_timeoffset:
-      return true;
-    default:
-      return false;
-  }
-}
-
 static bool is_value_token(const int token) {
-  switch (token) {
-    case tok::sql_bit:
-    case tok::sql_tinyint:
-    case tok::sql_smallint:
-    case tok::sql_int:
-    case tok::sql_bigint:
-    case tok::sql_real:
-    case tok::sql_float:
-    case tok::sql_money:
-    case tok::sql_smallmoney:
-    case tok::sql_datetime:
-    case tok::sql_smalldatetime:
-    case tok::sql_decimal:
-    case tok::sql_numeric:
-    case tok::xsd_decimal:
-    case tok::sql_uuid:
-    case tok::sql_varbinary:
-    case tok::sql_binary:
-    case tok::sql_image:
-    case tok::sql_udt:
-    case tok::xsd_katmai_date:
-    case tok::xsd_katmai_datetime:
-    case tok::xsd_katmai_time:
-    case tok::xsd_katmai_dateoffset:
-    case tok::xsd_katmai_datetimeoffset:
-    case tok::xsd_katmai_timeoffset:
-    case tok::xsd_binhex:
-    case tok::xsd_base64:
-    case tok::sql_char:
-    case tok::sql_varchar:
-    case tok::sql_text:
-    case tok::sql_nchar:
-    case tok::sql_nvarchar:
-    case tok::sql_ntext:
-    case tok::xsd_boolean:
-    case tok::xsd_time:
-    case tok::xsd_datetime:
-    case tok::xsd_date:
-    case tok::xsd_byte:
-    case tok::xsd_unsignedshort:
-    case tok::xsd_unsignedint:
-    case tok::xsd_unsignedlong:
-    case tok::xsd_qname:
-      return true;
-    default:
-      return false;
-  }
+  return token >= 0 && token_table[static_cast<std::size_t>(token)].kind != value_kind::none;
 }
 
 }  // namespace detail
@@ -370,7 +294,10 @@ void reader::scan_attributes() {
     attributes_.back().has_value = true;
     attributes_.back().val = v;
     if (pending_decl) {
-      if (detail::decl_value_throws(v.token)) {
+      // ScanAttributes formats the value while the current token is still Element; the integer and date/time
+      // formatters dispatch on that token and throw.
+      const detail::value_kind k = detail::token_table[v.token].kind;
+      if (k == detail::value_kind::integer || k == detail::value_kind::datetime || k == detail::value_kind::katmai) {
         detail::fail("Unexpected binary XML token 0x{:02X} as a namespace declaration value", v.token);
       }
       push_namespace(decl_prefix, binxml::value_text(*this, v), false);
@@ -390,114 +317,60 @@ void reader::scan_attributes() {
 }
 
 value reader::scan_value(const std::uint8_t token) {
-  std::size_t fixed = 0;
-  switch (token) {
-    case tok::sql_bit:
-    case tok::sql_tinyint:
-    case tok::xsd_boolean:
-    case tok::xsd_byte:
-      fixed = 1;
-      break;
-    case tok::sql_smallint:
-    case tok::xsd_unsignedshort:
-      fixed = 2;
-      break;
-    case tok::sql_int:
-    case tok::xsd_unsignedint:
-    case tok::sql_real:
-    case tok::sql_smallmoney:
-    case tok::sql_smalldatetime:
-      fixed = 4;
-      break;
-    case tok::sql_bigint:
-    case tok::xsd_unsignedlong:
-    case tok::sql_float:
-    case tok::sql_money:
-    case tok::sql_datetime:
-    case tok::xsd_time:
-    case tok::xsd_datetime:
-    case tok::xsd_date:
-      fixed = 8;
-      break;
-    case tok::sql_uuid:
-      fixed = 16;
-      break;
-    case tok::sql_decimal:
-    case tok::sql_numeric:
-    case tok::xsd_decimal: {
-      const std::size_t start = pos_;
-      const std::size_t n = read_mb32();
+  const detail::token_info& info = detail::token_table[token];
+  const std::size_t start = pos_;
+  std::size_t n = info.size;
+  switch (info.kind) {
+    case detail::value_kind::none:
+      detail::fail_token(token, pos_ - 1);
+    case detail::value_kind::decimal:
+      n = read_mb32();
       need(n);
       pos_ += n;
       if (pos_ - start < 4) {
         detail::fail("Truncated SqlDecimal value in binary XML");
       }
       return value{token, data_.subspan(start, pos_ - start)};
-    }
-    case tok::sql_varbinary:
-    case tok::sql_binary:
-    case tok::sql_image:
-    case tok::sql_udt:
-    case tok::xsd_binhex:
-    case tok::xsd_base64:
-    case tok::sql_char:
-    case tok::sql_varchar:
-    case tok::sql_text: {
-      const std::size_t n = read_mb32();
-      need(n);
-      const value v{token, data_.subspan(pos_, n)};
-      pos_ += n;
-      if (token == tok::sql_char || token == tok::sql_varchar || token == tok::sql_text) {
-        detail::decode_codepage(v);
-      }
-      return v;
-    }
-    case tok::sql_nvarchar:
-    case tok::sql_nchar:
-    case tok::sql_ntext: {
-      const std::size_t units = read_mb32();
-      need(2 * units);
-      const value v{token, data_.subspan(pos_, 2 * units)};
-      detail::check_utf16(v.data);
-      pos_ += 2 * units;
-      return v;
-    }
-    case tok::xsd_qname: {
-      const std::size_t start = pos_;
+    case detail::value_kind::qname:
       read_mb32();
       return value{token, data_.subspan(start, pos_ - start)};
-    }
-    case tok::xsd_katmai_date:
-    case tok::xsd_katmai_datetime:
-    case tok::xsd_katmai_time:
-    case tok::xsd_katmai_dateoffset:
-    case tok::xsd_katmai_datetimeoffset:
-    case tok::xsd_katmai_timeoffset: {
+    case detail::value_kind::binary:
+    case detail::value_kind::binhex:
+    case detail::value_kind::codepage:
+      n = read_mb32();
+      break;
+    case detail::value_kind::utf16:
+      n = 2 * static_cast<std::size_t>(read_mb32());
+      break;
+    case detail::value_kind::katmai:
       if (version_ < 2) {
         detail::fail_token(token, pos_ - 1);
       }
-      std::size_t n = 3;
       if (token != tok::xsd_katmai_date) {
         need(1);
         const std::uint8_t scale = data_[pos_];
         if (scale > 7) {
           detail::fail("Arithmetic overflow: invalid date/time scale in binary XML");
         }
-        const bool offset = token == tok::xsd_katmai_dateoffset || token == tok::xsd_katmai_datetimeoffset ||
-                            token == tok::xsd_katmai_timeoffset;
-        n = (offset ? 6 : 4) + detail::katmai_time_length[scale];
+        n += detail::katmai_time_length[scale];
       }
-      need(n);
-      const value v{token, data_.subspan(pos_, n)};
-      pos_ += n;
-      return v;
-    }
-    default:
-      detail::fail_token(token, pos_ - 1);
+      break;
+    case detail::value_kind::integer:
+    case detail::value_kind::boolean:
+    case detail::value_kind::floating:
+    case detail::value_kind::money:
+    case detail::value_kind::uuid:
+    case detail::value_kind::datetime:
+      break;
   }
-  need(fixed);
-  const value v{token, data_.subspan(pos_, fixed)};
-  pos_ += fixed;
+  need(n);
+  const value v{token, data_.subspan(pos_, n)};
+  if (info.kind == detail::value_kind::codepage) {
+    detail::decode_codepage(v);
+  } else if (info.kind == detail::value_kind::utf16) {
+    detail::check_utf16(v.data);
+  }
+  pos_ += n;
   return v;
 }
 

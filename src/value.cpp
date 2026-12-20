@@ -47,6 +47,12 @@ static std::string hex_upper(const bytes p) {
   return out;
 }
 
+// Two's complement integer in the first `size` bytes.
+static std::int64_t signed_le(const bytes p, const std::size_t size) {
+  const std::size_t shift = 64 - 8 * size;
+  return static_cast<std::int64_t>(detail::le_n(p.first(size)) << shift) >> shift;
+}
+
 static std::string guid_text(const bytes p) {
   return std::format("{:08x}-{:04x}-{:04x}-{:02x}{:02x}-{:02x}{:02x}{:02x}{:02x}{:02x}{:02x}", detail::le32(p), detail::le16(p.subspan(4)),
                      detail::le16(p.subspan(6)), p[8], p[9], p[10], p[11], p[12], p[13], p[14], p[15]);
@@ -55,32 +61,18 @@ static std::string guid_text(const bytes p) {
 }  // namespace detail
 
 std::optional<std::int64_t> value_int64(const value& v) {
-  switch (v.token) {
-    case tok::sql_bit:
-    case tok::sql_tinyint:
-      return v.data[0];
-    case tok::xsd_byte:
-      return static_cast<std::int8_t>(v.data[0]);
-    case tok::sql_smallint:
-      return static_cast<std::int16_t>(detail::le16(v.data));
-    case tok::xsd_unsignedshort:
-      return detail::le16(v.data);
-    case tok::sql_int:
-      return static_cast<std::int32_t>(detail::le32(v.data));
-    case tok::xsd_unsignedint:
-      return detail::le32(v.data);
-    case tok::sql_bigint:
-      return static_cast<std::int64_t>(detail::le64(v.data));
-    case tok::xsd_unsignedlong: {
-      const std::uint64_t u = detail::le64(v.data);
-      if (u > static_cast<std::uint64_t>(std::numeric_limits<std::int64_t>::max())) {
-        return std::nullopt;
-      }
-      return static_cast<std::int64_t>(u);
-    }
-    default:
-      return std::nullopt;
+  const detail::token_info& info = detail::token_table[v.token];
+  if (info.kind != detail::value_kind::integer) {
+    return std::nullopt;
   }
+  if (info.is_signed) {
+    return detail::signed_le(v.data, info.size);
+  }
+  const std::uint64_t u = detail::le_n(v.data.first(info.size));
+  if (u > static_cast<std::uint64_t>(std::numeric_limits<std::int64_t>::max())) {
+    return std::nullopt;
+  }
+  return static_cast<std::int64_t>(u);
 }
 
 std::optional<std::uint64_t> value_uint64(const value& v) {
@@ -105,20 +97,12 @@ std::optional<float> value_float(const value& v) {
 }
 
 bool value_is_binary(const value& v) {
-  switch (v.token) {
-    case tok::sql_varbinary:
-    case tok::sql_binary:
-    case tok::sql_image:
-    case tok::sql_udt:
-    case tok::xsd_base64:
-      return true;
-    default:
-      return false;
-  }
+  const detail::value_kind k = detail::token_table[v.token].kind;
+  return k == detail::value_kind::binary || k == detail::value_kind::binhex;
 }
 
 bool value_is_whitespace(const value& v) {
-  if (v.token != tok::sql_nvarchar && v.token != tok::sql_nchar && v.token != tok::sql_ntext) {
+  if (detail::token_table[v.token].kind != detail::value_kind::utf16) {
     return false;
   }
   for (std::size_t i = 0; i < v.data.size(); i += 2) {
@@ -138,51 +122,29 @@ std::string attribute_text(const reader& r, const attribute& a) {
 }
 
 std::string value_text(const reader& r, const value& v) {
-  switch (v.token) {
-    case tok::sql_nchar:
-    case tok::sql_nvarchar:
-    case tok::sql_ntext:
+  const detail::token_info& info = detail::token_table[v.token];
+  switch (info.kind) {
+    case detail::value_kind::utf16:
       return detail::utf16_to_utf8(v.data);
-    case tok::xsd_boolean:
+    case detail::value_kind::boolean:
       return v.data[0] == 0 ? "false" : "true";
-    case tok::sql_bit:
-    case tok::sql_tinyint:
-    case tok::sql_smallint:
-    case tok::sql_int:
-    case tok::sql_bigint:
-    case tok::xsd_byte:
-    case tok::xsd_unsignedshort:
-    case tok::xsd_unsignedint:
-      return std::to_string(*binxml::value_int64(v));
-    case tok::xsd_unsignedlong:
-      return std::to_string(*binxml::value_uint64(v));
-    case tok::sql_real:
-      return detail::float_text(*binxml::value_float(v), true);
-    case tok::sql_float:
-      return detail::float_text(*binxml::value_double(v), false);
-    case tok::sql_uuid:
+    case detail::value_kind::integer:
+      return info.is_signed ? std::to_string(detail::signed_le(v.data, info.size)) : std::to_string(detail::le_n(v.data.first(info.size)));
+    case detail::value_kind::floating:
+      return info.size == 4 ? detail::float_text(*binxml::value_float(v), true) : detail::float_text(*binxml::value_double(v), false);
+    case detail::value_kind::uuid:
       return detail::guid_text(v.data);
-    case tok::sql_smallmoney:
-      return detail::money_text(static_cast<std::int32_t>(detail::le32(v.data)));
-    case tok::sql_money:
-      return detail::money_text(static_cast<std::int64_t>(detail::le64(v.data)));
-    case tok::xsd_decimal:
-    case tok::sql_decimal:
-    case tok::sql_numeric:
+    case detail::value_kind::money:
+      return detail::money_text(detail::signed_le(v.data, info.size));
+    case detail::value_kind::decimal:
       return detail::sql_decimal_text(v);
-    case tok::sql_char:
-    case tok::sql_varchar:
-    case tok::sql_text:
+    case detail::value_kind::codepage:
       return detail::decode_codepage(v);
-    case tok::sql_varbinary:
-    case tok::sql_binary:
-    case tok::sql_image:
-    case tok::sql_udt:
-    case tok::xsd_base64:
+    case detail::value_kind::binary:
       return detail::base64(v.data);
-    case tok::xsd_binhex:
+    case detail::value_kind::binhex:
       return detail::hex_upper(v.data);
-    case tok::xsd_qname: {
+    case detail::value_kind::qname: {
       std::uint32_t id = 0;
       std::size_t shift = 0;
       for (std::size_t i = 0; i < v.data.size(); ++i) {
@@ -195,21 +157,13 @@ std::string value_text(const reader& r, const value& v) {
       }
       return q->prefix.empty() ? q->local : q->prefix + ":" + q->local;
     }
-    case tok::sql_datetime:
-    case tok::sql_smalldatetime:
-    case tok::xsd_datetime:
-    case tok::xsd_date:
-    case tok::xsd_time:
-    case tok::xsd_katmai_date:
-    case tok::xsd_katmai_datetime:
-    case tok::xsd_katmai_time:
-    case tok::xsd_katmai_dateoffset:
-    case tok::xsd_katmai_datetimeoffset:
-    case tok::xsd_katmai_timeoffset:
+    case detail::value_kind::datetime:
+    case detail::value_kind::katmai:
       return detail::datetime_text(v);
-    default:
-      detail::fail("Token 0x{:02X} has no text value", v.token);
+    case detail::value_kind::none:
+      break;
   }
+  detail::fail("Token 0x{:02X} has no text value", v.token);
 }
 
 }  // namespace binxml
