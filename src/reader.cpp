@@ -9,7 +9,7 @@ namespace detail {
 const std::string xml_uri = "http://www.w3.org/XML/1998/namespace";
 
 [[noreturn]] static void fail_token(const int token, const std::size_t offset) {
-  detail::fail("Unexpected binary XML token " + detail::hex2(static_cast<unsigned int>(token)) + " at offset " + std::to_string(offset));
+  detail::fail("Unexpected binary XML token 0x{:02X} at offset {}", token, offset);
 }
 
 // ScanAttributes formats a declaration's value while the current token is still Element; the integer and
@@ -42,11 +42,7 @@ static bool decl_value_throws(const std::uint8_t token) {
   }
 }
 
-}  // namespace detail
-
-error::error(const std::string& message) : std::runtime_error(message) {}
-
-bool is_value_token(const int token) {
+static bool is_value_token(const int token) {
   switch (token) {
     case tok::sql_bit:
     case tok::sql_tinyint:
@@ -96,12 +92,15 @@ bool is_value_token(const int token) {
   }
 }
 
-reader::reader(const std::uint8_t* const data, const std::size_t size)
+}  // namespace detail
+
+error::error(const std::string& message) : std::runtime_error(message) {}
+
+reader::reader(const std::span<const std::uint8_t> data)
   : data_(data),
-    size_(size),
     pos_(0),
     version_(0),
-    arena_(1, qname{std::string(), std::string(), std::string(), 0}),
+    arena_(1, qname{}),
     tables_(empty_tables()),
     depth_(0),
     pending_end_(false),
@@ -109,9 +108,10 @@ reader::reader(const std::uint8_t* const data, const std::size_t size)
     cdata_pending_(false),
     element_(&arena_.front()),
     empty_(false),
-    text_{0, nullptr, 0},
-    namespaces_{ns_decl{std::string(), std::string(), 0, true}, ns_decl{"xml", detail::xml_uri, 0, true},
-                ns_decl{"xmlns", detail::xmlns_uri, 0, true}},
+    text_{},
+    namespaces_{ns_decl{.prefix = "", .uri = "", .depth = 0, .implied = true},
+                ns_decl{.prefix = "xml", .uri = detail::xml_uri, .depth = 0, .implied = true},
+                ns_decl{.prefix = "xmlns", .uri = detail::xmlns_uri, .depth = 0, .implied = true}},
     ns_generation_(1) {
   read_header();
 }
@@ -155,16 +155,10 @@ const qname* reader::xmlns_name(const std::string& prefix) {
       return q;
     }
   }
-  qname q;
-  q.ns = detail::xmlns_uri;
-  if (prefix.empty()) {
-    q.local = "xmlns";
-  } else {
-    q.prefix = "xmlns";
-    q.local = prefix;
-  }
-  q.serial = static_cast<std::uint32_t>(arena_.size());
-  arena_.push_back(std::move(q));
+  arena_.push_back(qname{.ns = detail::xmlns_uri,
+                         .prefix = prefix.empty() ? "" : "xmlns",
+                         .local = prefix.empty() ? "xmlns" : prefix,
+                         .serial = static_cast<std::uint32_t>(arena_.size())});
   xmlns_names_.push_back(&arena_.back());
   return &arena_.back();
 }
@@ -186,18 +180,18 @@ void reader::push_namespace(const std::string& prefix, const std::string& uri, c
       return;
     }
     if (element_->prefix == prefix && element_->ns != uri) {
-      detail::fail("Prefix '" + prefix + "' cannot be remapped to '" + uri + "'");
+      detail::fail("Prefix '{}' cannot be remapped to '{}'", prefix, uri);
     }
     if (!prefix.empty()) {
       for (const attribute& a : attributes_) {
         if (a.name->prefix == prefix && a.name->ns != uri) {
-          detail::fail("Prefix '" + prefix + "' cannot be remapped to '" + uri + "'");
+          detail::fail("Prefix '{}' cannot be remapped to '{}'", prefix, uri);
         }
       }
     }
     break;
   }
-  namespaces_.push_back(ns_decl{prefix, uri, depth_, implied});
+  namespaces_.push_back(ns_decl{.prefix = prefix, .uri = uri, .depth = depth_, .implied = implied});
   ++ns_generation_;
 }
 
@@ -253,7 +247,7 @@ event reader::next() {
         return event::start_element;
       case tok::end_elem:
         if (depth_ == 0) {
-          detail::fail("Unexpected end tag at offset " + std::to_string(at));
+          detail::fail("Unexpected end tag at offset {}", at);
         }
         --depth_;
         pop_pending_ = true;
@@ -286,7 +280,7 @@ event reader::next() {
       case tok::xml_text:
         detail::fail("Embedded text XML (token 0xED) is not supported");
       default:
-        if (!binxml::is_value_token(t)) {
+        if (!detail::is_value_token(t)) {
           detail::fail_token(t, at);
         }
         text_ = scan_value(static_cast<std::uint8_t>(t));
@@ -310,7 +304,7 @@ void reader::read_element() {
   for (std::size_t i = namespaces_.size(); i > 0 && namespaces_[i - 1].depth == depth_; --i) {
     const ns_decl& d = namespaces_[i - 1];
     if (d.implied) {
-      attributes_.push_back(attribute{xmlns_name(d.prefix), false, value{0, nullptr, 0}, &d.uri});
+      attributes_.push_back(attribute{.name = xmlns_name(d.prefix), .has_value = false, .val = {}, .implied = &d.uri});
     }
   }
   if (t == tok::end_elem) {
@@ -352,18 +346,18 @@ void reader::scan_attributes() {
           pending_decl = true;
         } else if (!n->prefix.empty()) {
           if (n->ns.empty()) {
-            detail::fail("Attribute prefix '" + n->prefix + "' is bound to an empty namespace");
+            detail::fail("Attribute prefix '{}' is bound to an empty namespace", n->prefix);
           }
           push_namespace(n->prefix, n->ns, true);
         } else if (!n->ns.empty()) {
-          detail::fail("Attribute '" + n->local + "' has a namespace but no prefix");
+          detail::fail("Attribute '{}' has a namespace but no prefix", n->local);
         }
       }
-      attributes_.push_back(attribute{n, false, value{0, nullptr, 0}, nullptr});
+      attributes_.push_back(attribute{.name = n, .has_value = false, .val = {}, .implied = nullptr});
       last_was_value = false;
       continue;
     }
-    if (!binxml::is_value_token(t)) {
+    if (!detail::is_value_token(t)) {
       detail::fail_token(t, at);
     }
     const value v = scan_value(static_cast<std::uint8_t>(t));
@@ -377,7 +371,7 @@ void reader::scan_attributes() {
     attributes_.back().val = v;
     if (pending_decl) {
       if (detail::decl_value_throws(v.token)) {
-        detail::fail("Unexpected binary XML token " + detail::hex2(v.token) + " as a namespace declaration value");
+        detail::fail("Unexpected binary XML token 0x{:02X} as a namespace declaration value", v.token);
       }
       push_namespace(decl_prefix, binxml::value_text(*this, v), false);
       pending_decl = false;
@@ -389,7 +383,7 @@ void reader::scan_attributes() {
     for (std::size_t j = i + 1; j < attributes_.size(); ++j) {
       const qname& b = *attributes_[j].name;
       if (a.local == b.local && a.ns == b.ns) {
-        detail::fail("Duplicate attribute '" + a.local + "'");
+        detail::fail("Duplicate attribute '{}'", a.local);
       }
     }
   }
@@ -438,7 +432,7 @@ value reader::scan_value(const std::uint8_t token) {
       if (pos_ - start < 4) {
         detail::fail("Truncated SqlDecimal value in binary XML");
       }
-      return value{token, data_ + start, pos_ - start};
+      return value{token, data_.subspan(start, pos_ - start)};
     }
     case tok::sql_varbinary:
     case tok::sql_binary:
@@ -451,7 +445,7 @@ value reader::scan_value(const std::uint8_t token) {
     case tok::sql_text: {
       const std::size_t n = read_mb32();
       need(n);
-      const value v{token, data_ + pos_, n};
+      const value v{token, data_.subspan(pos_, n)};
       pos_ += n;
       if (token == tok::sql_char || token == tok::sql_varchar || token == tok::sql_text) {
         detail::decode_codepage(v);
@@ -463,15 +457,15 @@ value reader::scan_value(const std::uint8_t token) {
     case tok::sql_ntext: {
       const std::size_t units = read_mb32();
       need(2 * units);
-      detail::check_utf16(data_ + pos_, units);
-      const value v{token, data_ + pos_, 2 * units};
+      const value v{token, data_.subspan(pos_, 2 * units)};
+      detail::check_utf16(v.data);
       pos_ += 2 * units;
       return v;
     }
     case tok::xsd_qname: {
       const std::size_t start = pos_;
       read_mb32();
-      return value{token, data_ + start, pos_ - start};
+      return value{token, data_.subspan(start, pos_ - start)};
     }
     case tok::xsd_katmai_date:
     case tok::xsd_katmai_datetime:
@@ -494,7 +488,7 @@ value reader::scan_value(const std::uint8_t token) {
         n = (offset ? 6 : 4) + detail::katmai_time_length[scale];
       }
       need(n);
-      const value v{token, data_ + pos_, n};
+      const value v{token, data_.subspan(pos_, n)};
       pos_ += n;
       return v;
     }
@@ -502,20 +496,20 @@ value reader::scan_value(const std::uint8_t token) {
       detail::fail_token(token, pos_ - 1);
   }
   need(fixed);
-  const value v{token, data_ + pos_, fixed};
+  const value v{token, data_.subspan(pos_, fixed)};
   pos_ += fixed;
   return v;
 }
 
 void reader::check_no_value_list() {
-  if (binxml::is_value_token(peek_token())) {
+  if (detail::is_value_token(peek_token())) {
     detail::fail("Lists of BinaryXml value tokens not supported.");
   }
 }
 
 void reader::finish_cdata() {
   for (;;) {
-    if (pos_ >= size_) {
+    if (pos_ >= data_.size()) {
       detail::fail("Missing EndCDATA token in binary XML");
     }
     const std::uint8_t t = data_[pos_];

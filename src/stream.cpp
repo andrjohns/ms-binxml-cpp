@@ -1,12 +1,10 @@
 #include "internal.hpp"
 
-#include <utility>
-
 namespace binxml {
 
 void reader::need(const std::size_t n) const {
-  if (size_ - pos_ < n) {
-    detail::fail("Unexpected end of binary XML data at offset " + std::to_string(pos_));
+  if (data_.size() - pos_ < n) {
+    detail::fail("Unexpected end of binary XML data at offset {}", pos_);
   }
 }
 
@@ -33,7 +31,7 @@ std::uint32_t reader::read_mb32() {
       if (b > 0x7F) {
         b = read_byte();
         if (b > 7) {
-          detail::fail("Binary XML length value too big at offset " + std::to_string(pos_));
+          detail::fail("Binary XML length value too big at offset {}", pos_);
         }
         u += static_cast<std::uint32_t>(b & 0x07U) << 28;
       }
@@ -45,7 +43,7 @@ std::uint32_t reader::read_mb32() {
 std::string reader::read_name_text() {
   const std::size_t units = read_mb32();
   need(2 * units);
-  const std::string s = binxml::utf16_to_utf8(data_ + pos_, units);
+  const std::string s = detail::utf16_to_utf8(data_.subspan(pos_, 2 * units));
   pos_ += 2 * units;
   return s;
 }
@@ -59,7 +57,7 @@ void reader::skip_text() {
 std::uint32_t reader::read_name_ref() {
   const std::uint32_t id = read_mb32();
   if (id >= tables_.names.size()) {
-    detail::fail("Invalid binary XML name id at offset " + std::to_string(pos_));
+    detail::fail("Invalid binary XML name id at offset {}", pos_);
   }
   return id;
 }
@@ -68,7 +66,7 @@ std::uint32_t reader::read_name_ref() {
 std::uint32_t reader::read_qname_ref() {
   const std::uint32_t id = read_mb32();
   if (name(id) == nullptr) {
-    detail::fail("Invalid binary XML qname id at offset " + std::to_string(pos_));
+    detail::fail("Invalid binary XML qname id at offset {}", pos_);
   }
   return id;
 }
@@ -86,31 +84,22 @@ void reader::add_qname() {
     tables_.qnames.push_back(nullptr);
     return;
   }
-  qname q;
+  const std::uint32_t serial = static_cast<std::uint32_t>(arena_.size());
   if (local == 0) {
     const std::string& p = tables_.names[prefix];
-    if (p.compare(0, 5, "xmlns") != 0 || (p.size() > 5 && (p.size() == 6 || p[5] != ':'))) {
+    const bool prefixed = p.starts_with("xmlns:") && p.size() > 6;
+    if (p != "xmlns" && !prefixed) {
       detail::fail("Invalid namespace declaration in binary XML");
     }
-    if (p.size() > 5) {
-      q.local = p.substr(6);
-      q.prefix = "xmlns";
-    } else {
-      q.local = p;
-    }
-    q.ns = detail::xmlns_uri;
+    arena_.push_back(qname{.ns = detail::xmlns_uri, .prefix = prefixed ? "xmlns" : "", .local = prefixed ? p.substr(6) : p, .serial = serial});
   } else {
-    q.ns = tables_.names[ns];
-    q.prefix = tables_.names[prefix];
-    q.local = tables_.names[local];
+    arena_.push_back(qname{.ns = tables_.names[ns], .prefix = tables_.names[prefix], .local = tables_.names[local], .serial = serial});
   }
-  q.serial = static_cast<std::uint32_t>(arena_.size());
-  arena_.push_back(std::move(q));
   tables_.qnames.push_back(&arena_.back());
 }
 
 reader::tables reader::empty_tables() const {
-  return tables{std::vector<std::string>(1), std::vector<const qname*>(1, nullptr)};
+  return tables{.names = std::vector<std::string>(1), .qnames = std::vector<const qname*>(1, nullptr)};
 }
 
 void reader::flush_names() {
@@ -119,7 +108,7 @@ void reader::flush_names() {
 
 int reader::next_token() {
   for (;;) {
-    if (pos_ >= size_) {
+    if (pos_ >= data_.size()) {
       return -1;
     }
     const std::uint8_t t = data_[pos_++];
@@ -156,23 +145,23 @@ int reader::peek_token() {
 void reader::read_header() {
   need(2);
   if (data_[pos_] != 0xDF || data_[pos_ + 1] != 0xFF) {
-    detail::fail("Invalid binary XML signature at offset " + std::to_string(pos_));
+    detail::fail("Invalid binary XML signature at offset {}", pos_);
   }
   pos_ += 2;
   version_ = read_byte();
   if (version_ != 1 && version_ != 2) {
-    detail::fail("Unsupported binary XML protocol version " + std::to_string(version_));
+    detail::fail("Unsupported binary XML protocol version {}", version_);
   }
   need(2);
-  const std::uint16_t codepage = detail::le16(data_ + pos_);
+  const std::uint16_t codepage = detail::le16(data_.subspan(pos_));
   pos_ += 2;
   if (codepage != 1200) {
-    detail::fail("Unsupported binary XML code page " + std::to_string(codepage));
+    detail::fail("Unsupported binary XML code page {}", codepage);
   }
-  if (pos_ < size_ && data_[pos_] == tok::xml_decl) {
+  if (pos_ < data_.size() && data_[pos_] == tok::xml_decl) {
     ++pos_;
     skip_text();
-    if (pos_ < size_ && data_[pos_] == tok::encoding) {
+    if (pos_ < data_.size() && data_[pos_] == tok::encoding) {
       ++pos_;
       skip_text();
     }

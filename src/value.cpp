@@ -1,14 +1,14 @@
 #include "internal.hpp"
 
-#include <cstdio>
-#include <cstring>
+#include <bit>
 #include <limits>
 
 namespace binxml {
 
 namespace detail {
 
-static std::string base64(const std::uint8_t* const p, const std::size_t n) {
+static std::string base64(const bytes p) {
+  const std::size_t n = p.size();
   static constexpr char alphabet[] = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
   std::string out;
   out.reserve((n + 2) / 3 * 4);
@@ -36,83 +36,72 @@ static std::string base64(const std::uint8_t* const p, const std::size_t n) {
   return out;
 }
 
-static std::string hex_upper(const std::uint8_t* const p, const std::size_t n) {
+static std::string hex_upper(const bytes p) {
   static constexpr char digits[] = "0123456789ABCDEF";
   std::string out;
-  out.reserve(2 * n);
-  for (std::size_t i = 0; i < n; ++i) {
+  out.reserve(2 * p.size());
+  for (std::size_t i = 0; i < p.size(); ++i) {
     out.push_back(digits[p[i] >> 4]);
     out.push_back(digits[p[i] & 15]);
   }
   return out;
 }
 
-static std::string guid_text(const std::uint8_t* const p) {
-  char buf[40];
-  std::snprintf(buf, sizeof buf, "%08x-%04x-%04x-%02x%02x-%02x%02x%02x%02x%02x%02x", detail::le32(p), detail::le16(p + 4), detail::le16(p + 6),
-                p[8], p[9], p[10], p[11], p[12], p[13], p[14], p[15]);
-  return std::string(buf);
+static std::string guid_text(const bytes p) {
+  return std::format("{:08x}-{:04x}-{:04x}-{:02x}{:02x}-{:02x}{:02x}{:02x}{:02x}{:02x}{:02x}", detail::le32(p), detail::le16(p.subspan(4)),
+                     detail::le16(p.subspan(6)), p[8], p[9], p[10], p[11], p[12], p[13], p[14], p[15]);
 }
 
 }  // namespace detail
 
-bool value_int64(const value& v, std::int64_t& out) {
+std::optional<std::int64_t> value_int64(const value& v) {
   switch (v.token) {
     case tok::sql_bit:
     case tok::sql_tinyint:
-      out = v.data[0];
-      return true;
+      return v.data[0];
     case tok::xsd_byte:
-      out = static_cast<std::int8_t>(v.data[0]);
-      return true;
+      return static_cast<std::int8_t>(v.data[0]);
     case tok::sql_smallint:
-      out = static_cast<std::int16_t>(detail::le16(v.data));
-      return true;
+      return static_cast<std::int16_t>(detail::le16(v.data));
     case tok::xsd_unsignedshort:
-      out = detail::le16(v.data);
-      return true;
+      return detail::le16(v.data);
     case tok::sql_int:
-      out = static_cast<std::int32_t>(detail::le32(v.data));
-      return true;
+      return static_cast<std::int32_t>(detail::le32(v.data));
     case tok::xsd_unsignedint:
-      out = detail::le32(v.data);
-      return true;
+      return detail::le32(v.data);
     case tok::sql_bigint:
-      out = static_cast<std::int64_t>(detail::le64(v.data));
-      return true;
+      return static_cast<std::int64_t>(detail::le64(v.data));
     case tok::xsd_unsignedlong: {
       const std::uint64_t u = detail::le64(v.data);
       if (u > static_cast<std::uint64_t>(std::numeric_limits<std::int64_t>::max())) {
-        return false;
+        return std::nullopt;
       }
-      out = static_cast<std::int64_t>(u);
-      return true;
+      return static_cast<std::int64_t>(u);
     }
     default:
-      return false;
+      return std::nullopt;
   }
 }
 
-bool value_is_unsigned_long(const value& v) {
-  return v.token == tok::xsd_unsignedlong;
-}
-
-std::uint64_t value_uint64(const value& v) {
+std::optional<std::uint64_t> value_uint64(const value& v) {
+  if (v.token != tok::xsd_unsignedlong) {
+    return std::nullopt;
+  }
   return detail::le64(v.data);
 }
 
-double value_double(const value& v) {
-  const std::uint64_t bits = detail::le64(v.data);
-  double d = 0;
-  std::memcpy(&d, &bits, sizeof d);
-  return d;
+std::optional<double> value_double(const value& v) {
+  if (v.token != tok::sql_float) {
+    return std::nullopt;
+  }
+  return std::bit_cast<double>(detail::le64(v.data));
 }
 
-float value_float(const value& v) {
-  const std::uint32_t bits = detail::le32(v.data);
-  float f = 0;
-  std::memcpy(&f, &bits, sizeof f);
-  return f;
+std::optional<float> value_float(const value& v) {
+  if (v.token != tok::sql_real) {
+    return std::nullopt;
+  }
+  return std::bit_cast<float>(detail::le32(v.data));
 }
 
 bool value_is_binary(const value& v) {
@@ -132,8 +121,8 @@ bool value_is_whitespace(const value& v) {
   if (v.token != tok::sql_nvarchar && v.token != tok::sql_nchar && v.token != tok::sql_ntext) {
     return false;
   }
-  for (std::size_t i = 0; i < v.size; i += 2) {
-    const std::uint16_t c = detail::le16(v.data + i);
+  for (std::size_t i = 0; i < v.data.size(); i += 2) {
+    const std::uint16_t c = detail::le16(v.data.subspan(i));
     if (c != 0x20 && c != 0x09 && c != 0x0A && c != 0x0D) {
       return false;
     }
@@ -153,7 +142,7 @@ std::string value_text(const reader& r, const value& v) {
     case tok::sql_nchar:
     case tok::sql_nvarchar:
     case tok::sql_ntext:
-      return binxml::utf16_to_utf8(v.data, v.size / 2);
+      return detail::utf16_to_utf8(v.data);
     case tok::xsd_boolean:
       return v.data[0] == 0 ? "false" : "true";
     case tok::sql_bit:
@@ -163,17 +152,14 @@ std::string value_text(const reader& r, const value& v) {
     case tok::sql_bigint:
     case tok::xsd_byte:
     case tok::xsd_unsignedshort:
-    case tok::xsd_unsignedint: {
-      std::int64_t x = 0;
-      binxml::value_int64(v, x);
-      return std::to_string(x);
-    }
+    case tok::xsd_unsignedint:
+      return std::to_string(*binxml::value_int64(v));
     case tok::xsd_unsignedlong:
-      return std::to_string(detail::le64(v.data));
+      return std::to_string(*binxml::value_uint64(v));
     case tok::sql_real:
-      return binxml::format_float(binxml::value_float(v));
+      return detail::float_text(*binxml::value_float(v), true);
     case tok::sql_float:
-      return binxml::format_double(binxml::value_double(v));
+      return detail::float_text(*binxml::value_double(v), false);
     case tok::sql_uuid:
       return detail::guid_text(v.data);
     case tok::sql_smallmoney:
@@ -193,13 +179,13 @@ std::string value_text(const reader& r, const value& v) {
     case tok::sql_image:
     case tok::sql_udt:
     case tok::xsd_base64:
-      return detail::base64(v.data, v.size);
+      return detail::base64(v.data);
     case tok::xsd_binhex:
-      return detail::hex_upper(v.data, v.size);
+      return detail::hex_upper(v.data);
     case tok::xsd_qname: {
       std::uint32_t id = 0;
       std::size_t shift = 0;
-      for (std::size_t i = 0; i < v.size; ++i) {
+      for (std::size_t i = 0; i < v.data.size(); ++i) {
         id |= static_cast<std::uint32_t>(v.data[i] & 0x7FU) << shift;
         shift += 7;
       }
@@ -222,7 +208,7 @@ std::string value_text(const reader& r, const value& v) {
     case tok::xsd_katmai_timeoffset:
       return detail::datetime_text(v);
     default:
-      detail::fail("Token " + detail::hex2(v.token) + " has no text value");
+      detail::fail("Token 0x{:02X} has no text value", v.token);
   }
 }
 

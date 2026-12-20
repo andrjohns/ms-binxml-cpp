@@ -6,6 +6,8 @@
 #include <cstddef>
 #include <cstdint>
 #include <deque>
+#include <optional>
+#include <span>
 #include <stdexcept>
 #include <string>
 #include <vector>
@@ -94,8 +96,7 @@ struct qname {
 // Token payload; for decimals it starts at the length byte, as in .NET.
 struct value {
   std::uint8_t token;
-  const std::uint8_t* data;
-  std::size_t size;
+  std::span<const std::uint8_t> data;
 };
 
 struct attribute {
@@ -110,7 +111,7 @@ enum class event { start_element, end_element, text, cdata, other, end_document 
 
 class reader {
 public:
-  reader(const std::uint8_t* data, std::size_t size);
+  explicit reader(std::span<const std::uint8_t> data);
 
   event next();
   const qname& element() const;
@@ -137,8 +138,7 @@ private:
     bool implied;
   };
 
-  const std::uint8_t* data_;
-  std::size_t size_;
+  std::span<const std::uint8_t> data_;
   std::size_t pos_;
   int version_;
   // Resolved names stay valid after the tables that defined them are flushed.
@@ -186,40 +186,21 @@ private:
   void finish_cdata();
 };
 
-bool is_value_token(int token);
-
-std::string utf16_to_utf8(const std::uint8_t* data, std::size_t units);
-
 // XmlSqlBinaryReader.Value.
 std::string value_text(const reader& r, const value& v);
 std::string attribute_text(const reader& r, const attribute& a);
 
+// Typed values are empty when the token is not of that type.
 // Integer tokens that fit int64 (everything but xsd:unsignedLong above INT64_MAX).
-bool value_int64(const value& v, std::int64_t& out);
-bool value_is_unsigned_long(const value& v);
-std::uint64_t value_uint64(const value& v);
-double value_double(const value& v);
-float value_float(const value& v);
-// Tokens whose ValueType is DateTime; the ticks are ValueAsDateTime with the local zone taken as UTC.
-bool value_is_datetime(const value& v);
-std::int64_t value_datetime_ticks(const value& v);
+std::optional<std::int64_t> value_int64(const value& v);
+std::optional<std::uint64_t> value_uint64(const value& v);  // xsd:unsignedLong
+std::optional<double> value_double(const value& v);         // SQL_FLOAT
+std::optional<float> value_float(const value& v);           // SQL_REAL
+// Tokens whose ValueType is DateTime: ValueAsDateTime ticks with the local zone taken as UTC; throws if unrepresentable.
+std::optional<std::int64_t> value_datetime_ticks(const value& v);
 bool value_is_binary(const value& v);
 // XmlNodeType.Whitespace: Unicode string tokens holding only space, tab, CR or LF (or nothing).
 bool value_is_whitespace(const value& v);
-
-std::string format_double(double v);
-std::string format_float(float v);
-
-// Proleptic Gregorian dates as .NET DateTime ticks (100 ns since 0001-01-01).
-struct civil {
-  int year;
-  int month;
-  int day;
-};
-
-bool valid_date(int y, int m, int d);
-std::int64_t date_ticks(int y, int m, int d);
-civil civil_from_ticks(std::int64_t ticks);
 
 }  // namespace binxml
 

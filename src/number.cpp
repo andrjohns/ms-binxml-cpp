@@ -21,8 +21,10 @@ static std::uint32_t div10(std::array<std::uint32_t, 4>& words, int& len) {
   return static_cast<std::uint32_t>(carry);
 }
 
+}  // namespace detail
+
 // Shortest round-trip digits, as .NET Core's "R" format emits them.
-static std::string format_r(const double v, const bool single) {
+std::string detail::float_text(const double v, const bool single) {
   if (std::isinf(v)) {
     return v < 0 ? "-INF" : "INF";
   }
@@ -69,8 +71,6 @@ static std::string format_r(const double v, const bool single) {
   return out;
 }
 
-}  // namespace detail
-
 std::string detail::money_text(const std::int64_t v) {
   const bool negative = v < 0;
   const std::uint64_t u = negative ? 0 - static_cast<std::uint64_t>(v) : static_cast<std::uint64_t>(v);
@@ -84,7 +84,7 @@ std::string detail::money_text(const std::int64_t v) {
 
 // BinXmlSqlDecimal(data, offset, trim).ToString()
 std::string detail::sql_decimal_text(const value& v) {
-  const std::uint8_t* const p = v.data;
+  const bytes p = v.data;
   int len = 0;
   switch (p[0]) {
     case 7:
@@ -102,14 +102,14 @@ std::string detail::sql_decimal_text(const value& v) {
     default:
       detail::fail("Invalid SqlDecimal value in binary XML");
   }
-  if (v.size < static_cast<std::size_t>(4 + 4 * len)) {
+  if (p.size() < static_cast<std::size_t>(4 + 4 * len)) {
     detail::fail("Truncated SqlDecimal value in binary XML");
   }
   int scale = p[2];
   const bool positive = p[3] != 0;
   std::array<std::uint32_t, 4> words = {0, 0, 0, 0};
   for (int i = 0; i < len; ++i) {
-    words[static_cast<std::size_t>(i)] = detail::le32(p + 4 + 4 * i);
+    words[static_cast<std::size_t>(i)] = detail::le32(p.subspan(static_cast<std::size_t>(4 + 4 * i)));
   }
   while (len > 1 && words[static_cast<std::size_t>(len - 1)] == 0) {
     --len;
@@ -149,14 +149,6 @@ std::string detail::sql_decimal_text(const value& v) {
     out.push_back(digits[static_cast<std::size_t>(i - 1)]);
   }
   return out;
-}
-
-std::string format_double(const double v) {
-  return detail::format_r(v, false);
-}
-
-std::string format_float(const float v) {
-  return detail::format_r(static_cast<double>(v), true);
 }
 
 }  // namespace binxml

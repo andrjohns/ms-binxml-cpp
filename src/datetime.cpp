@@ -1,38 +1,28 @@
 #include "internal.hpp"
 
 #include <array>
-#include <cstdio>
+#include <chrono>
 
 namespace binxml {
 
 namespace detail {
 
+using ticks = std::chrono::duration<std::int64_t, std::ratio<1, 10000000>>;
+
+constexpr std::chrono::sys_days epoch = std::chrono::year{1} / 1 / 1;
 constexpr std::int64_t ticks_per_second = 10000000;
 constexpr std::int64_t ticks_per_minute = 600000000;
 constexpr std::int64_t ticks_per_day = 864000000000;
 constexpr std::int64_t max_ticks = 3155378975999999999;
+constexpr std::int64_t sql_epoch_ticks = ticks{std::chrono::sys_days{std::chrono::year{1900} / 1 / 1} - epoch}.count();
 constexpr std::array<std::int64_t, 8> katmai_scale_multiplier = {10000000, 1000000, 100000, 10000, 1000, 100, 10, 1};
 
-static std::uint64_t le_n(const std::uint8_t* const p, const std::size_t n) {
+static std::uint64_t le_n(const bytes p) {
   std::uint64_t v = 0;
-  for (std::size_t i = 0; i < n; ++i) {
+  for (std::size_t i = 0; i < p.size(); ++i) {
     v |= static_cast<std::uint64_t>(p[i]) << (8 * i);
   }
   return v;
-}
-
-static void write2(std::string& out, const int v) {
-  out.push_back(static_cast<char>('0' + v / 10));
-  out.push_back(static_cast<char>('0' + v % 10));
-}
-
-static void write4(std::string& out, int v) {
-  if (v < 0) {
-    out.push_back('-');
-    v = -v;
-  }
-  detail::write2(out, v / 100);
-  detail::write2(out, v % 100);
 }
 
 static void check_ticks(const std::int64_t ticks) {
@@ -42,11 +32,13 @@ static void check_ticks(const std::int64_t ticks) {
 }
 
 static std::int64_t datetime_ticks(const int y, const int mo, const int d, const int h, const int mi, const int s, const int ms) {
-  if (!binxml::valid_date(y, mo, d) || h < 0 || h > 23 || mi < 0 || mi > 59 || s < 0 || s > 59 || ms < 0 || ms > 999) {
+  const std::chrono::year_month_day date{std::chrono::year{y}, std::chrono::month{static_cast<unsigned>(mo)}, std::chrono::day{static_cast<unsigned>(d)}};
+  if (y < 1 || y > 9999 || !date.ok() || h < 0 || h > 23 || mi < 0 || mi > 59 || s < 0 || s > 59 || ms < 0 || ms > 999) {
     detail::fail("Un-representable DateTime");
   }
-  return binxml::date_ticks(y, mo, d) + ((static_cast<std::int64_t>(h) * 60 + mi) * 60 + s) * ticks_per_second +
-         static_cast<std::int64_t>(ms) * 10000;
+  return ticks{std::chrono::sys_days{date} + std::chrono::hours{h} + std::chrono::minutes{mi} + std::chrono::seconds{s} +
+               std::chrono::milliseconds{ms} - epoch}
+      .count();
 }
 
 // C# unchecked long arithmetic.
@@ -61,17 +53,11 @@ static std::int64_t wrap_add(const std::int64_t a, const std::int64_t b) {
 // SqlDateTimeToDateTime: new DateTime(1900, 1, 1).Add(new TimeSpan(days * TicksPerDay + ms * TicksPerMillisecond)).
 static std::int64_t sql_datetime_ticks(const std::int32_t days, const std::uint32_t time) {
   const std::int64_t ms = static_cast<std::int64_t>(static_cast<double>(time) / 0.3 + 0.5);
-  const std::int64_t base = binxml::date_ticks(1900, 1, 1);
   const std::int64_t delta = detail::wrap_add(detail::wrap_mul(days, ticks_per_day), ms * 10000);
-  if (delta > max_ticks - base || delta < -base) {
+  if (delta > max_ticks - sql_epoch_ticks || delta < -sql_epoch_ticks) {
     detail::fail("DateTime value out of range");
   }
-  return base + delta;
-}
-
-// C# (int) cast of a long.
-static std::int32_t wrap32(const std::int64_t v) {
-  return static_cast<std::int32_t>(static_cast<std::uint32_t>(static_cast<std::uint64_t>(v)));
+  return sql_epoch_ticks + delta;
 }
 
 struct xsd_parts {
@@ -104,7 +90,7 @@ static xsd_parts xsd_datetime_parts(const std::int64_t val) {
   date /= 31;
   p.month = static_cast<int>(date % 12) + 1;
   date /= 12;
-  p.year = static_cast<int>(detail::wrap32(date - 9999));
+  p.year = static_cast<std::int32_t>(date - 9999);
   if (p.year < -9999 || p.year > 9999) {
     detail::fail("Arithmetic overflow in xsd:dateTime value");
   }
@@ -122,7 +108,7 @@ static xsd_parts xsd_date_parts(const std::int64_t raw) {
   p.day = static_cast<int>(total_days % 31) + 1;
   total_days /= 31;
   p.month = static_cast<int>(total_days % 12) + 1;
-  p.year = static_cast<int>(detail::wrap32(static_cast<std::int64_t>(detail::wrap32(total_days / 12)) - 9999));
+  p.year = static_cast<std::int32_t>(total_days / 12 - 9999);
   if (p.year < -9999 || p.year > 9999) {
     detail::fail("Arithmetic overflow in xsd:date value");
   }
@@ -140,7 +126,7 @@ static xsd_parts xsd_time_parts(const std::int64_t raw) {
   p.second = static_cast<int>(val % 60);
   val /= 60;
   p.minute = static_cast<int>(val % 60);
-  p.hour = static_cast<int>(detail::wrap32(val / 60));
+  p.hour = static_cast<std::int32_t>(val / 60);
   if (p.hour < 0 || p.hour > 23) {
     detail::fail("Arithmetic overflow in xsd:time value");
   }
@@ -154,70 +140,49 @@ static std::int64_t xsd_date_ticks(const xsd_parts& p) {
   return ticks;
 }
 
-static std::int64_t katmai_time_ticks(const std::uint8_t* const p) {
+static std::int64_t katmai_time_ticks(const bytes p) {
   const std::uint8_t scale = p[0];
-  return static_cast<std::int64_t>(detail::le_n(p + 1, detail::katmai_time_length[scale])) * katmai_scale_multiplier[scale];
+  return static_cast<std::int64_t>(detail::le_n(p.subspan(1, detail::katmai_time_length[scale]))) * katmai_scale_multiplier[scale];
 }
 
-static std::int64_t katmai_date_ticks(const std::uint8_t* const p) {
-  return detail::wrap_mul(static_cast<std::int64_t>(detail::le_n(p, 3)), ticks_per_day);
+static std::int64_t katmai_date_ticks(const bytes p) {
+  return detail::wrap_mul(static_cast<std::int64_t>(detail::le_n(p.first(3))), ticks_per_day);
 }
 
-static std::size_t katmai_date_offset(const std::uint8_t* const p) {
+static std::size_t katmai_date_offset(const bytes p) {
   return 1 + detail::katmai_time_length[p[0]];
 }
 
-static void write_date(std::string& out, const std::int64_t ticks) {
-  const civil c = binxml::civil_from_ticks(ticks);
-  detail::write4(out, c.year);
-  out.push_back('-');
-  detail::write2(out, c.month);
-  out.push_back('-');
-  detail::write2(out, c.day);
+// yyyy-MM-dd
+static std::string date_text(const std::int64_t t) {
+  return std::format("{:%F}", std::chrono::floor<std::chrono::days>(epoch + ticks{t}));
 }
 
-static void write_time_full(std::string& out, const std::int64_t ticks) {
-  const std::int64_t in_day = ticks % ticks_per_day;
-  const std::int64_t secs = in_day / ticks_per_second;
-  detail::write2(out, static_cast<int>(secs / 3600));
-  out.push_back(':');
-  detail::write2(out, static_cast<int>(secs / 60 % 60));
-  out.push_back(':');
-  detail::write2(out, static_cast<int>(secs % 60));
-  std::int64_t fraction = in_day % ticks_per_second;
-  if (fraction != 0) {
-    int digits = 7;
-    while (fraction % 10 == 0) {
-      --digits;
-      fraction /= 10;
-    }
-    std::string buf(static_cast<std::size_t>(digits), '0');
-    for (int k = digits - 1; k >= 0; --k) {
-      buf[static_cast<std::size_t>(k)] = static_cast<char>('0' + fraction % 10);
-      fraction /= 10;
-    }
-    out.push_back('.');
-    out += buf;
+// HH:mm:ss.FFFFFFF: %T gives all seven fraction digits, of which .NET drops the trailing zeros.
+static std::string time_text(const std::int64_t t) {
+  std::string out = std::format("{:%T}", epoch + ticks{t});
+  while (out.back() == '0') {
+    out.pop_back();
   }
+  if (out.back() == '.') {
+    out.pop_back();
+  }
+  return out;
 }
 
-static void write_zone(std::string& out, const int zone_minutes) {
+static std::string zone_text(const int zone_minutes) {
   if (zone_minutes == 0) {
-    out.push_back('Z');
-    return;
+    return "Z";
   }
   const int z = zone_minutes < 0 ? -zone_minutes : zone_minutes;
-  out.push_back(zone_minutes > 0 ? '+' : '-');
-  detail::write2(out, z / 60 % 24);
-  out.push_back(':');
-  detail::write2(out, z % 60);
+  return std::format("{}{:02}:{:02}", zone_minutes > 0 ? '+' : '-', z / 60 % 24, z % 60);
 }
 
 static std::string katmai_offset_text(const value& v) {
-  const std::uint8_t* const p = v.data;
+  const bytes p = v.data;
   const std::size_t date_at = detail::katmai_date_offset(p);
-  const std::int64_t utc = detail::wrap_add(detail::katmai_time_ticks(p), detail::katmai_date_ticks(p + date_at));
-  const int zone = static_cast<std::int16_t>(detail::le16(p + date_at + 3));
+  const std::int64_t utc = detail::wrap_add(detail::katmai_time_ticks(p), detail::katmai_date_ticks(p.subspan(date_at)));
+  const int zone = static_cast<std::int16_t>(detail::le16(p.subspan(date_at + 3)));
   if (zone < -14 * 60 || zone > 14 * 60) {
     detail::fail("DateTimeOffset offset out of range");
   }
@@ -226,112 +191,47 @@ static std::string katmai_offset_text(const value& v) {
   detail::check_ticks(local);
   std::string out;
   if (v.token != tok::xsd_katmai_timeoffset) {
-    detail::write_date(out, local);
+    out += detail::date_text(local);
   }
   if (v.token == tok::xsd_katmai_datetimeoffset) {
     out.push_back('T');
   }
   if (v.token != tok::xsd_katmai_dateoffset) {
-    detail::write_time_full(out, local);
+    out += detail::time_text(local);
   }
-  detail::write_zone(out, zone);
+  return out + detail::zone_text(zone);
+}
+
+static std::string xsd_date_text(const xsd_parts& p) {
+  return std::format("{}{:04}-{:02}-{:02}", p.year < 0 ? "-" : "", p.year < 0 ? -p.year : p.year, p.month, p.day);
+}
+
+static std::string xsd_time_text(const xsd_parts& p) {
+  std::string out = std::format("{:02}:{:02}:{:02}", p.hour, p.minute, p.second);
+  if (p.ms != 0) {
+    out += std::format(".{:03}", p.ms);
+  }
   return out;
 }
 
-static void write_xsd_date(std::string& out, const xsd_parts& p) {
-  detail::write4(out, p.year);
-  out.push_back('-');
-  detail::write2(out, p.month);
-  out.push_back('-');
-  detail::write2(out, p.day);
-}
-
-static void write_xsd_time(std::string& out, const xsd_parts& p) {
-  detail::write2(out, p.hour);
-  out.push_back(':');
-  detail::write2(out, p.minute);
-  out.push_back(':');
-  detail::write2(out, p.second);
-  if (p.ms != 0) {
-    out.push_back('.');
-    out.push_back(static_cast<char>('0' + p.ms / 100));
-    out.push_back(static_cast<char>('0' + p.ms / 10 % 10));
-    out.push_back(static_cast<char>('0' + p.ms % 10));
-  }
-}
-
 // SqlDateTimeToString: DateTime.ToString("yyyy/MM/dd'T'HH:mm:ss[.ffff]"), fraction only when Millisecond != 0.
-static std::string sql_datetime_text(const std::int64_t ticks, const bool fraction) {
-  const civil c = binxml::civil_from_ticks(ticks);
-  const std::int64_t in_day = ticks % ticks_per_day;
-  const std::int64_t secs = in_day / ticks_per_second;
-  char buf[40];
-  std::snprintf(buf, sizeof buf, "%04d/%02d/%02dT%02d:%02d:%02d", c.year, c.month, c.day, static_cast<int>(secs / 3600),
-                static_cast<int>(secs / 60 % 60), static_cast<int>(secs % 60));
-  std::string out(buf);
-  const std::int64_t frac = in_day % ticks_per_second;
+static std::string sql_datetime_text(const std::int64_t t, const bool fraction) {
+  std::string out = std::format("{:%Y/%m/%dT%H:%M:%S}", std::chrono::floor<std::chrono::seconds>(epoch + ticks{t}));
+  const std::int64_t frac = t % ticks_per_second;
   if (fraction && frac / 10000 != 0) {
-    std::snprintf(buf, sizeof buf, ".%04d", static_cast<int>(frac / 1000));
-    out += buf;
+    out += std::format(".{:04}", frac / 1000);
   }
   return out;
 }
 
 }  // namespace detail
 
-civil civil_from_ticks(const std::int64_t ticks) {
-  const std::int64_t z = ticks / detail::ticks_per_day - 719162 + 719468;
-  const std::int64_t era = (z >= 0 ? z : z - 146096) / 146097;
-  const std::int64_t doe = z - era * 146097;
-  const std::int64_t yoe = (doe - doe / 1460 + doe / 36524 - doe / 146096) / 365;
-  const std::int64_t doy = doe - (365 * yoe + yoe / 4 - yoe / 100);
-  const std::int64_t mp = (5 * doy + 2) / 153;
-  const int day = static_cast<int>(doy - (153 * mp + 2) / 5 + 1);
-  const int month = static_cast<int>(mp < 10 ? mp + 3 : mp - 9);
-  const int year = static_cast<int>(yoe + era * 400 + (month <= 2 ? 1 : 0));
-  return civil{year, month, day};
-}
-
-bool valid_date(const int y, const int m, const int d) {
-  static constexpr std::array<int, 12> days = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
-  if (y < 1 || y > 9999 || m < 1 || m > 12 || d < 1) {
-    return false;
-  }
-  const bool leap = (y % 4 == 0 && y % 100 != 0) || y % 400 == 0;
-  return d <= days[static_cast<std::size_t>(m - 1)] + (m == 2 && leap ? 1 : 0);
-}
-
-std::int64_t date_ticks(const int y, const int m, const int d) {
-  const int yy = y - (m <= 2 ? 1 : 0);
-  const int era = (yy >= 0 ? yy : yy - 399) / 400;
-  const int yoe = yy - era * 400;
-  const int doy = (153 * (m + (m > 2 ? -3 : 9)) + 2) / 5 + d - 1;
-  const int doe = yoe * 365 + yoe / 4 - yoe / 100 + doy;
-  return (static_cast<std::int64_t>(era) * 146097 + doe - 719468 + 719162) * detail::ticks_per_day;
-}
-
-bool value_is_datetime(const value& v) {
+std::optional<std::int64_t> value_datetime_ticks(const value& v) {
   switch (v.token) {
     case tok::sql_datetime:
+      return detail::sql_datetime_ticks(static_cast<std::int32_t>(detail::le32(v.data)), detail::le32(v.data.subspan(4)));
     case tok::sql_smalldatetime:
-    case tok::xsd_time:
-    case tok::xsd_datetime:
-    case tok::xsd_date:
-    case tok::xsd_katmai_date:
-    case tok::xsd_katmai_datetime:
-    case tok::xsd_katmai_time:
-      return true;
-    default:
-      return false;
-  }
-}
-
-std::int64_t value_datetime_ticks(const value& v) {
-  switch (v.token) {
-    case tok::sql_datetime:
-      return detail::sql_datetime_ticks(static_cast<std::int32_t>(detail::le32(v.data)), detail::le32(v.data + 4));
-    case tok::sql_smalldatetime:
-      return detail::sql_datetime_ticks(static_cast<std::int16_t>(detail::le16(v.data)), static_cast<std::uint32_t>(detail::le16(v.data + 2)) * 18000U);
+      return detail::sql_datetime_ticks(static_cast<std::int16_t>(detail::le16(v.data)), static_cast<std::uint32_t>(detail::le16(v.data.subspan(2))) * 18000U);
     case tok::xsd_datetime: {
       const detail::xsd_parts p = detail::xsd_datetime_parts(static_cast<std::int64_t>(detail::le64(v.data)));
       return detail::datetime_ticks(p.year, p.month, p.day, p.hour, p.minute, p.second, p.ms);
@@ -349,12 +249,12 @@ std::int64_t value_datetime_ticks(const value& v) {
     }
     case tok::xsd_katmai_datetime:
     case tok::xsd_katmai_time: {
-      const std::int64_t ticks = detail::wrap_add(detail::katmai_time_ticks(v.data), detail::katmai_date_ticks(v.data + detail::katmai_date_offset(v.data)));
+      const std::int64_t ticks = detail::wrap_add(detail::katmai_time_ticks(v.data), detail::katmai_date_ticks(v.data.subspan(detail::katmai_date_offset(v.data))));
       detail::check_ticks(ticks);
       return ticks;
     }
     default:
-      detail::fail("Token " + detail::hex2(v.token) + " is not a DateTime value");
+      return std::nullopt;
   }
 }
 
@@ -365,59 +265,30 @@ std::string detail::datetime_text(const value& v) {
     case tok::xsd_katmai_timeoffset:
       return detail::katmai_offset_text(v);
     case tok::sql_datetime:
-      return detail::sql_datetime_text(binxml::value_datetime_ticks(v), true);
+      return detail::sql_datetime_text(*binxml::value_datetime_ticks(v), true);
     case tok::sql_smalldatetime:
-      return detail::sql_datetime_text(binxml::value_datetime_ticks(v), false);
+      return detail::sql_datetime_text(*binxml::value_datetime_ticks(v), false);
     case tok::xsd_datetime: {
       const xsd_parts p = detail::xsd_datetime_parts(static_cast<std::int64_t>(detail::le64(v.data)));
-      std::string out;
-      detail::write_xsd_date(out, p);
-      out.push_back('T');
-      detail::write_xsd_time(out, p);
-      out.push_back('Z');
-      return out;
+      return detail::xsd_date_text(p) + "T" + detail::xsd_time_text(p) + "Z";
     }
     case tok::xsd_date: {
       const xsd_parts p = detail::xsd_date_parts(static_cast<std::int64_t>(detail::le64(v.data)));
-      std::string out;
-      detail::write_xsd_date(out, p);
-      if (p.zone_minutes == 0) {
-        out.push_back('Z');
-      } else {
-        const int z = p.zone_minutes < 0 ? -p.zone_minutes : p.zone_minutes;
-        out.push_back(p.zone_minutes < 0 ? '+' : '-');
-        detail::write2(out, z / 60);
-        out.push_back(':');
-        detail::write2(out, z % 60);
-      }
-      return out;
+      // .NET writes the zone with its sign reversed.
+      return detail::xsd_date_text(p) + detail::zone_text(-p.zone_minutes);
     }
-    case tok::xsd_time: {
-      std::string out;
-      detail::write_xsd_time(out, detail::xsd_time_parts(static_cast<std::int64_t>(detail::le64(v.data))));
-      out.push_back('Z');
-      return out;
-    }
-    case tok::xsd_katmai_date: {
-      std::string out;
-      detail::write_date(out, binxml::value_datetime_ticks(v));
-      return out;
-    }
+    case tok::xsd_time:
+      return detail::xsd_time_text(detail::xsd_time_parts(static_cast<std::int64_t>(detail::le64(v.data)))) + "Z";
+    case tok::xsd_katmai_date:
+      return detail::date_text(*binxml::value_datetime_ticks(v));
     case tok::xsd_katmai_datetime: {
-      const std::int64_t ticks = binxml::value_datetime_ticks(v);
-      std::string out;
-      detail::write_date(out, ticks);
-      out.push_back('T');
-      detail::write_time_full(out, ticks);
-      return out;
+      const std::int64_t t = *binxml::value_datetime_ticks(v);
+      return detail::date_text(t) + "T" + detail::time_text(t);
     }
-    case tok::xsd_katmai_time: {
-      std::string out;
-      detail::write_time_full(out, binxml::value_datetime_ticks(v));
-      return out;
-    }
+    case tok::xsd_katmai_time:
+      return detail::time_text(*binxml::value_datetime_ticks(v));
     default:
-      detail::fail("Token " + detail::hex2(v.token) + " has no text value");
+      detail::fail("Token 0x{:02X} has no text value", v.token);
   }
 }
 
