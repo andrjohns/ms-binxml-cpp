@@ -8,21 +8,6 @@ namespace detail {
 
 constexpr std::string_view xml_uri = "http://www.w3.org/XML/1998/namespace";
 
-static std::string_view view(const std::variant<std::string_view, std::string>& s) {
-  return std::visit([](const auto& x) { return std::string_view(x); }, s);
-}
-
-// Unprefixed xsd:QName values view the name, so repeated declarations do not copy it.
-static std::variant<std::string_view, std::string> declared_uri(const reader& r, const value& v) {
-  if (v.token() == tok::xsd_qname) {
-    const qname& q = detail::qname_value(r, v);
-    if (q.prefix.empty()) {
-      return q.local;
-    }
-  }
-  return binxml::value_text(r, v);
-}
-
 [[noreturn]] static void fail_token(const std::uint8_t token, const std::size_t offset) {
   detail::fail("Unexpected binary XML token 0x{:02X} at offset {}", token, offset);
 }
@@ -39,24 +24,22 @@ reader::reader(const std::span<const std::uint8_t> data)
   : data_(data),
     pos_(0),
     version_(0),
-    arena_(1, qname{}),
     tables_(empty_tables()),
     depth_(0),
     pending_end_(false),
     pop_pending_(false),
     cdata_pending_(false),
-    element_(&arena_.front()),
+    element_{},
     empty_(false),
     text_{},
-    namespaces_{ns_decl{.prefix = "", .uri = std::string_view(), .depth = 0, .implied = true},
-                ns_decl{.prefix = "xml", .uri = detail::xml_uri, .depth = 0, .implied = true},
-                ns_decl{.prefix = "xmlns", .uri = detail::xmlns_uri, .depth = 0, .implied = true}},
-    ns_generation_(1) {
+    namespaces_{ns_decl{.prefix = "", .uri = intern(""), .depth = 0, .implied = true},
+                ns_decl{.prefix = "xml", .uri = intern(detail::xml_uri), .depth = 0, .implied = true},
+                ns_decl{.prefix = "xmlns", .uri = intern(detail::xmlns_uri), .depth = 0, .implied = true}} {
   read_header();
 }
 
 const qname& reader::element() const {
-  return *element_;
+  return element_;
 }
 
 bool reader::element_is_empty() const {
@@ -72,7 +55,7 @@ const value& reader::text() const {
 }
 
 const qname* reader::name(const std::uint32_t id) const {
-  return id < tables_.qnames.size() ? tables_.qnames[id] : nullptr;
+  return id < tables_.qnames.size() && tables_.qnames[id] ? &*tables_.qnames[id] : nullptr;
 }
 
 std::size_t reader::offset() const {
@@ -82,79 +65,47 @@ std::size_t reader::offset() const {
 std::optional<std::string_view> reader::lookup_namespace(const std::string_view prefix) const {
   for (std::size_t i = namespaces_.size(); i > 0; --i) {
     if (namespaces_[i - 1].prefix == prefix) {
-      return detail::view(namespaces_[i - 1].uri);
+      return namespaces_[i - 1].uri;
     }
   }
   return std::nullopt;
 }
 
-const qname* reader::xmlns_name(const std::string_view prefix) {
-  for (const qname* const q : xmlns_names_) {
-    if (q->prefix.empty() ? prefix.empty() : q->local == prefix) {
-      return q;
-    }
-  }
-  arena_.push_back(qname{.ns = detail::xmlns_uri,
-                         .prefix = prefix.empty() ? "" : "xmlns",
-                         .local = prefix.empty() ? "xmlns" : prefix,
-                         .serial = arena_.size()});
-  xmlns_names_.push_back(&arena_.back());
-  return &arena_.back();
-}
-
 // PushNamespace: a rebinding must not contradict the element or attributes read so far.
-void reader::push_namespace(const std::string_view prefix, std::variant<std::string_view, std::string> uri, const bool implied) {
+void reader::push_namespace(const std::string_view prefix, const std::string_view u, const bool implied) {
   if (prefix == "xml") {
     return;
   }
-  const std::string_view u = detail::view(uri);
   for (std::size_t i = namespaces_.size(); i > 0; --i) {
     ns_decl& cur = namespaces_[i - 1];
     if (cur.prefix != prefix) {
       continue;
     }
-    if (detail::view(cur.uri) == u) {
+    // Interned URIs usually match by address; the xmlns declaration URI is a literal.
+    if (cur.uri.data() == u.data() || cur.uri == u) {
       if (!implied && cur.implied && cur.depth == depth_) {
         cur.implied = false;
       }
       return;
     }
-    if (element_->prefix == prefix && element_->ns != u) {
+    if (element_.prefix == prefix && element_.ns != u) {
       detail::fail("Prefix '{}' cannot be remapped to '{}'", prefix, u);
     }
     if (!prefix.empty()) {
       for (const attribute& a : attributes_) {
-        if (a.name->prefix == prefix && a.name->ns != u) {
+        if (a.name.prefix == prefix && a.name.ns != u) {
           detail::fail("Prefix '{}' cannot be remapped to '{}'", prefix, u);
         }
       }
     }
     break;
   }
-  namespaces_.push_back(ns_decl{.prefix = prefix, .uri = std::move(uri), .depth = depth_, .implied = implied});
-  ++ns_generation_;
-}
-
-// Repeated element names stay no-ops until a declaration is pushed or popped.
-void reader::push_element_namespace() {
-  const std::size_t serial = element_->serial;
-  if (serial < ns_checked_.size() && ns_checked_[serial] == ns_generation_) {
-    return;
-  }
-  const std::uint64_t before = ns_generation_;
-  push_namespace(element_->prefix, element_->ns, true);
-  if (ns_generation_ == before) {
-    if (serial >= ns_checked_.size()) {
-      ns_checked_.resize(arena_.size(), 0);
-    }
-    ns_checked_[serial] = ns_generation_;
-  }
+  namespaces_.push_back(ns_decl{.prefix = prefix, .uri = u, .depth = depth_, .implied = implied});
 }
 
 void reader::pop_namespaces() {
   while (namespaces_.back().depth > depth_) {
     namespaces_.pop_back();
-    ++ns_generation_;
   }
 }
 
@@ -233,10 +184,10 @@ event reader::next() {
 
 void reader::read_element() {
   ++depth_;
-  element_ = tables_.qnames[read_qname_ref()];
+  element_ = *tables_.qnames[read_qname_ref()];
   attributes_.clear();
   empty_ = false;
-  push_element_namespace();
+  push_namespace(element_.prefix, element_.ns, true);
   std::optional<std::uint8_t> t = peek_token();
   if (t == tok::attr) {
     scan_attributes();
@@ -245,7 +196,8 @@ void reader::read_element() {
   for (std::size_t i = namespaces_.size(); i > 0 && namespaces_[i - 1].depth == depth_; --i) {
     const ns_decl& d = namespaces_[i - 1];
     if (d.implied) {
-      attributes_.push_back(attribute{.name = xmlns_name(d.prefix), .has_value = false, .val = {}, .implied = std::get<std::string_view>(d.uri)});
+      const qname n{.ns = detail::xmlns_uri, .prefix = d.prefix.empty() ? "" : "xmlns", .local = d.prefix.empty() ? "xmlns" : d.prefix};
+      attributes_.push_back(attribute{.name = n, .has_value = false, .val = {}, .implied = d.uri});
     }
   }
   if (t == tok::end_elem) {
@@ -280,21 +232,21 @@ void reader::scan_attributes() {
     }
     if (*t == tok::attr) {
       if (pending_decl) {
-        push_namespace(decl_prefix, {}, false);
+        push_namespace(decl_prefix, intern(""), false);
         pending_decl = false;
       }
-      const qname* const n = tables_.qnames[read_qname_ref()];
-      if (n->prefix != "xml") {
-        if (n->ns == detail::xmlns_uri) {
-          decl_prefix = n->local == "xmlns" ? std::string_view() : n->local;
+      const qname n = *tables_.qnames[read_qname_ref()];
+      if (n.prefix != "xml") {
+        if (n.ns == detail::xmlns_uri) {
+          decl_prefix = n.local == "xmlns" ? std::string_view() : n.local;
           pending_decl = true;
-        } else if (!n->prefix.empty()) {
-          if (n->ns.empty()) {
-            detail::fail("Attribute prefix '{}' is bound to an empty namespace", n->prefix);
+        } else if (!n.prefix.empty()) {
+          if (n.ns.empty()) {
+            detail::fail("Attribute prefix '{}' is bound to an empty namespace", n.prefix);
           }
-          push_namespace(n->prefix, n->ns, true);
-        } else if (!n->ns.empty()) {
-          detail::fail("Attribute '{}' has a namespace but no prefix", n->local);
+          push_namespace(n.prefix, n.ns, true);
+        } else if (!n.ns.empty()) {
+          detail::fail("Attribute '{}' has a namespace but no prefix", n.local);
         }
       }
       attributes_.push_back(attribute{.name = n, .has_value = false, .val = {}, .implied = std::nullopt});
@@ -320,15 +272,15 @@ void reader::scan_attributes() {
       if (k == detail::value_kind::integer || k == detail::value_kind::datetime || k == detail::value_kind::katmai) {
         detail::fail("Unexpected binary XML token 0x{:02X} as a namespace declaration value", v.token());
       }
-      push_namespace(decl_prefix, detail::declared_uri(*this, v), false);
+      push_namespace(decl_prefix, intern(binxml::value_text(*this, v)), false);
       pending_decl = false;
     }
     last_was_value = true;
   }
   for (std::size_t i = 0; i < attributes_.size(); ++i) {
-    const qname& a = *attributes_[i].name;
+    const qname& a = attributes_[i].name;
     for (std::size_t j = i + 1; j < attributes_.size(); ++j) {
-      const qname& b = *attributes_[j].name;
+      const qname& b = attributes_[j].name;
       if (a.local == b.local && a.ns == b.ns) {
         detail::fail("Duplicate attribute '{}'", a.local);
       }
@@ -347,9 +299,6 @@ value reader::scan_value(const std::uint8_t token) {
       n = read_mb32();
       need(n);
       pos_ += n;
-      if (pos_ - start < 4) {
-        detail::fail("Truncated SqlDecimal value in binary XML");
-      }
       return value{token, data_.subspan(start, pos_ - start)};
     case detail::value_kind::qname:
       read_mb32();

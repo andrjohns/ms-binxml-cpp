@@ -59,8 +59,8 @@ struct xsd_parts {
   int minute;
   int second;
   int ms;
-  // xsd:date only: minutes the stored date is shifted by, as BreakDownXsdDate decodes them.
-  int zone_minutes;
+  // xsd:date only: TimeZoneAdj (MS-BINXML 2.3.11), the UTC offset in minutes negated.
+  int zone_adj;
 };
 
 // Takes the next mixed-radix digit off v.
@@ -97,7 +97,7 @@ static xsd_parts xsd_date_parts(const bytes data) {
   }
   val /= 4;
   xsd_parts p{};
-  p.zone_minutes = detail::take(val, 29 * 60) - 60 * 14;
+  p.zone_adj = detail::take(val, 29 * 60) - 60 * 14;
   p.day = detail::take(val, 31) + 1;
   p.month = detail::take(val, 12) + 1;
   p.year = static_cast<std::int32_t>(val - 9999);
@@ -125,8 +125,8 @@ static xsd_parts xsd_time_parts(const bytes data) {
 }
 
 static std::int64_t xsd_date_ticks(const xsd_parts& p) {
-  // .NET applies the encoded zone with its sign reversed; kept for parity.
-  const std::int64_t ticks = detail::datetime_ticks(p.year, p.month, p.day, 0, 0, 0, 0) + p.zone_minutes * ticks_per_minute;
+  // Local midnight plus TimeZoneAdj is UTC.
+  const std::int64_t ticks = detail::datetime_ticks(p.year, p.month, p.day, 0, 0, 0, 0) + p.zone_adj * ticks_per_minute;
   detail::check_ticks(ticks);
   return ticks;
 }
@@ -246,11 +246,12 @@ static void append_xsd_time(std::string& out, const xsd_parts& p) {
 }
 
 // SqlDateTimeToString: DateTime.ToString("yyyy/MM/dd'T'HH:mm:ss[.ffff]"), fraction only when Millisecond != 0.
-static void append_sql_datetime(std::string& out, const std::int64_t t, const bool fraction) {
+// SqlSmallDateTimeToString never writes one, but whole minutes never have milliseconds.
+static void append_sql_datetime(std::string& out, const std::int64_t t) {
   detail::append_tick_date(out, t, '/');
   out.push_back('T');
   const std::int64_t frac = detail::append_tick_time(out, t);
-  if (fraction && frac / 10000 != 0) {
+  if (frac / 10000 != 0) {
     out.push_back('.');
     detail::append_digits(out, frac / 1000, 4);
   }
@@ -300,7 +301,7 @@ std::string detail::datetime_text(const value& v) {
       break;
     case tok::sql_datetime:
     case tok::sql_smalldatetime:
-      detail::append_sql_datetime(out, *binxml::value_datetime_ticks(v), v.token() == tok::sql_datetime);
+      detail::append_sql_datetime(out, *binxml::value_datetime_ticks(v));
       break;
     case tok::xsd_datetime: {
       const xsd_parts p = detail::xsd_datetime_parts(v.data());
@@ -313,8 +314,7 @@ std::string detail::datetime_text(const value& v) {
     case tok::xsd_date: {
       const xsd_parts p = detail::xsd_date_parts(v.data());
       detail::append_date(out, p.year, p.month, p.day, '-');
-      // .NET writes the zone with its sign reversed.
-      detail::append_zone(out, -p.zone_minutes);
+      detail::append_zone(out, -p.zone_adj);
       break;
     }
     case tok::xsd_time:

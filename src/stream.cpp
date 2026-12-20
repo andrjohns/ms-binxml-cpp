@@ -1,7 +1,5 @@
 #include "internal.hpp"
 
-#include <algorithm>
-
 namespace binxml {
 
 void reader::need(const std::size_t n) const {
@@ -50,18 +48,9 @@ std::string reader::read_name_text() {
   return s;
 }
 
-std::string_view reader::store_name(const std::string_view s) {
-  if (s.empty()) {
-    return {};
-  }
-  constexpr std::size_t block_size = 4096;
-  if (name_blocks_.empty() || name_blocks_.back().capacity() - name_blocks_.back().size() < s.size()) {
-    name_blocks_.emplace_back().reserve(std::max(s.size(), block_size));
-  }
-  std::vector<char>& block = name_blocks_.back();
-  const std::size_t at = block.size();
-  block.insert(block.end(), s.begin(), s.end());
-  return std::string_view(block.data(), block.size()).substr(at);
+std::string_view reader::intern(const std::string_view s) {
+  const auto it = strings_.find(s);
+  return it != strings_.end() ? *it : *strings_.emplace(s).first;
 }
 
 void reader::skip_text() {
@@ -88,7 +77,7 @@ std::uint32_t reader::read_qname_ref() {
 }
 
 void reader::add_name() {
-  tables_.names.push_back(store_name(read_name_text()));
+  tables_.names.push_back(intern(read_name_text()));
 }
 
 void reader::add_qname() {
@@ -97,25 +86,23 @@ void reader::add_qname() {
   const std::uint32_t local = read_name_ref();
   if (local == 0 && prefix == 0 && ns == 0) {
     // .NET leaves the entry unset; any use of it throws.
-    tables_.qnames.push_back(nullptr);
+    tables_.qnames.emplace_back();
     return;
   }
-  const std::size_t serial = arena_.size();
   if (local == 0) {
     const std::string_view p = tables_.names[prefix];
     const bool prefixed = p.starts_with("xmlns:") && p.size() > 6;
     if (p != "xmlns" && !prefixed) {
       detail::fail("Invalid namespace declaration in binary XML");
     }
-    arena_.push_back(qname{.ns = detail::xmlns_uri, .prefix = prefixed ? "xmlns" : "", .local = prefixed ? p.substr(6) : p, .serial = serial});
+    tables_.qnames.push_back(qname{.ns = detail::xmlns_uri, .prefix = prefixed ? "xmlns" : "", .local = prefixed ? p.substr(6) : p});
   } else {
-    arena_.push_back(qname{.ns = tables_.names[ns], .prefix = tables_.names[prefix], .local = tables_.names[local], .serial = serial});
+    tables_.qnames.push_back(qname{.ns = tables_.names[ns], .prefix = tables_.names[prefix], .local = tables_.names[local]});
   }
-  tables_.qnames.push_back(&arena_.back());
 }
 
-reader::tables reader::empty_tables() const {
-  return tables{.names = std::vector<std::string_view>(1), .qnames = std::vector<const qname*>(1, nullptr)};
+reader::tables reader::empty_tables() {
+  return tables{.names = std::vector<std::string_view>(1, intern("")), .qnames = std::vector<std::optional<qname>>(1)};
 }
 
 void reader::flush_names() {

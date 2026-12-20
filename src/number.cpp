@@ -105,9 +105,6 @@ std::string detail::sql_decimal_text(const value& v) {
     default:
       detail::fail("Invalid SqlDecimal value in binary XML");
   }
-  if (p.size() < 4 + 4 * len) {
-    detail::fail("Truncated SqlDecimal value in binary XML");
-  }
   std::size_t scale = p[2];
   const bool positive = p[3] != 0;
   std::array<std::uint32_t, 4> words = {0, 0, 0, 0};
