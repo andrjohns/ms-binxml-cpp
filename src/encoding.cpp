@@ -4,22 +4,33 @@ namespace binxml {
 
 namespace detail {
 
+// Writes cp at o, returning the end.
+static char* put_utf8(char* o, const std::uint32_t cp) {
+  if (cp < 0x80) {
+    *o++ = static_cast<char>(cp);
+  } else if (cp < 0x800) {
+    *o++ = static_cast<char>(0xC0 | (cp >> 6));
+    *o++ = static_cast<char>(0x80 | (cp & 0x3F));
+  } else if (cp < 0x10000) {
+    *o++ = static_cast<char>(0xE0 | (cp >> 12));
+    *o++ = static_cast<char>(0x80 | ((cp >> 6) & 0x3F));
+    *o++ = static_cast<char>(0x80 | (cp & 0x3F));
+  } else {
+    *o++ = static_cast<char>(0xF0 | (cp >> 18));
+    *o++ = static_cast<char>(0x80 | ((cp >> 12) & 0x3F));
+    *o++ = static_cast<char>(0x80 | ((cp >> 6) & 0x3F));
+    *o++ = static_cast<char>(0x80 | (cp & 0x3F));
+  }
+  return o;
+}
+
 static void append_utf8(std::string& out, const std::uint32_t cp) {
   if (cp < 0x80) {
-    detail::append_byte(out, cp);
-  } else if (cp < 0x800) {
-    detail::append_byte(out, 0xC0 | (cp >> 6));
-    detail::append_byte(out, 0x80 | (cp & 0x3F));
-  } else if (cp < 0x10000) {
-    detail::append_byte(out, 0xE0 | (cp >> 12));
-    detail::append_byte(out, 0x80 | ((cp >> 6) & 0x3F));
-    detail::append_byte(out, 0x80 | (cp & 0x3F));
-  } else {
-    detail::append_byte(out, 0xF0 | (cp >> 18));
-    detail::append_byte(out, 0x80 | ((cp >> 12) & 0x3F));
-    detail::append_byte(out, 0x80 | ((cp >> 6) & 0x3F));
-    detail::append_byte(out, 0x80 | (cp & 0x3F));
+    out.push_back(static_cast<char>(cp));
+    return;
   }
+  std::array<char, 4> buf;
+  out.append(buf.data(), static_cast<std::size_t>(detail::put_utf8(buf.data(), cp) - buf.data()));
 }
 
 static bool is_char_data(const std::uint32_t c) {
@@ -60,13 +71,19 @@ static std::uint32_t unit16(const bytes p, const bool big_endian) {
 // Unpaired surrogates become U+FFFD, as Encoding.Unicode.GetString does.
 static std::string decode_utf16(const bytes data, const bool big_endian) {
   const std::size_t units = data.size() / 2;
-  std::string out;
-  out.reserve(units);
+  // Written in place: push_back per byte doubled the cost. Sized for ASCII, then once for three bytes a unit left.
+  std::string out(units, '\0');
+  char* o = out.data();
   for (std::size_t i = 0; i < units; ++i) {
     std::uint32_t c = detail::unit16(data.subspan(2 * i), big_endian);
     if (c < 0x80) {
-      detail::append_byte(out, c);
+      *o++ = static_cast<char>(c);
       continue;
+    }
+    const std::size_t at = static_cast<std::size_t>(o - out.data());
+    if (out.size() < at + 3 * (units - i)) {
+      out.resize(at + 3 * (units - i));
+      o = out.data() + at;
     }
     if (c >= 0xD800 && c <= 0xDBFF && i + 1 < units) {
       const std::uint32_t low = detail::unit16(data.subspan(2 * (i + 1)), big_endian);
@@ -78,8 +95,9 @@ static std::string decode_utf16(const bytes data, const bool big_endian) {
     if (c >= 0xD800 && c <= 0xDFFF) {
       c = 0xFFFD;
     }
-    detail::append_utf8(out, c);
+    o = detail::put_utf8(o, c);
   }
+  out.resize(static_cast<std::size_t>(o - out.data()));
   return out;
 }
 

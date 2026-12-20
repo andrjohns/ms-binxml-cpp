@@ -10,7 +10,6 @@ namespace detail {
 using ticks = std::chrono::duration<std::int64_t, std::ratio<1, 10000000>>;
 
 constexpr std::chrono::sys_days epoch = std::chrono::year{1} / 1 / 1;
-constexpr std::int64_t ticks_per_second = 10000000;
 constexpr std::int64_t ticks_per_minute = 600000000;
 constexpr std::int64_t ticks_per_day = 864000000000;
 constexpr std::int64_t max_ticks = 3155378975999999999;
@@ -145,32 +144,77 @@ static std::size_t katmai_date_offset(const bytes p) {
   return 1 + detail::katmai_time_length[p[0]];
 }
 
-// yyyy-MM-dd
-static std::string date_text(const std::int64_t t) {
-  return std::format("{:%F}", std::chrono::floor<std::chrono::days>(epoch + ticks{t}));
+// Exactly n digits, written directly: chrono's std::format costs ~1 µs a call.
+static void append_digits(std::string& out, std::int64_t v, const std::size_t n) {
+  const std::size_t end = out.size() + n;
+  out.resize(end);
+  for (std::size_t i = end; i > end - n; --i) {
+    out[i - 1] = static_cast<char>('0' + v % 10);
+    v /= 10;
+  }
 }
 
-// HH:mm:ss.FFFFFFF: %T gives all seven fraction digits, of which .NET drops the trailing zeros.
-static std::string time_text(const std::int64_t t) {
-  std::string out = std::format("{:%T}", epoch + ticks{t});
-  while (out.back() == '0') {
-    out.pop_back();
+// [-]yyyy-MM-dd, with sep between the fields.
+static void append_date(std::string& out, const std::int64_t year, const std::int64_t month, const std::int64_t day, const char sep) {
+  if (year < 0) {
+    out.push_back('-');
   }
-  if (out.back() == '.') {
-    out.pop_back();
-  }
-  return out;
+  detail::append_digits(out, year < 0 ? -year : year, 4);
+  out.push_back(sep);
+  detail::append_digits(out, month, 2);
+  out.push_back(sep);
+  detail::append_digits(out, day, 2);
 }
 
-static std::string zone_text(const int zone_minutes) {
+static void append_time(std::string& out, const std::int64_t hour, const std::int64_t minute, const std::int64_t second) {
+  detail::append_digits(out, hour, 2);
+  out.push_back(':');
+  detail::append_digits(out, minute, 2);
+  out.push_back(':');
+  detail::append_digits(out, second, 2);
+}
+
+static void append_tick_date(std::string& out, const std::int64_t t, const char sep) {
+  const std::chrono::year_month_day d{std::chrono::floor<std::chrono::days>(epoch + ticks{t})};
+  detail::append_date(out, static_cast<int>(d.year()), static_cast<unsigned>(d.month()), static_cast<unsigned>(d.day()), sep);
+}
+
+// HH:mm:ss, returning the sub-second ticks.
+static std::int64_t append_tick_time(std::string& out, const std::int64_t t) {
+  const std::chrono::sys_time<ticks> tp = epoch + ticks{t};
+  const std::chrono::hh_mm_ss<ticks> hms{tp - std::chrono::floor<std::chrono::days>(tp)};
+  detail::append_time(out, hms.hours().count(), hms.minutes().count(), hms.seconds().count());
+  return hms.subseconds().count();
+}
+
+// HH:mm:ss.FFFFFFF: .NET drops the fraction's trailing zeros, and its point when none remain.
+static void append_katmai_time(std::string& out, const std::int64_t t) {
+  std::int64_t frac = detail::append_tick_time(out, t);
+  if (frac == 0) {
+    return;
+  }
+  std::size_t n = 7;
+  while (frac % 10 == 0) {
+    frac /= 10;
+    --n;
+  }
+  out.push_back('.');
+  detail::append_digits(out, frac, n);
+}
+
+static void append_zone(std::string& out, const int zone_minutes) {
   if (zone_minutes == 0) {
-    return "Z";
+    out.push_back('Z');
+    return;
   }
   const int z = zone_minutes < 0 ? -zone_minutes : zone_minutes;
-  return std::format("{}{:02}:{:02}", zone_minutes > 0 ? '+' : '-', z / 60 % 24, z % 60);
+  out.push_back(zone_minutes > 0 ? '+' : '-');
+  detail::append_digits(out, z / 60 % 24, 2);
+  out.push_back(':');
+  detail::append_digits(out, z % 60, 2);
 }
 
-static std::string katmai_offset_text(const value& v) {
+static void append_katmai_offset(std::string& out, const value& v) {
   const bytes p = v.data();
   const std::size_t date_at = detail::katmai_date_offset(p);
   const std::int64_t utc = detail::wrap_add(detail::katmai_time_ticks(p), detail::katmai_date_ticks(p.subspan(date_at)));
@@ -181,39 +225,35 @@ static std::string katmai_offset_text(const value& v) {
   detail::check_ticks(utc);
   const std::int64_t local = utc + zone * ticks_per_minute;
   detail::check_ticks(local);
-  std::string out;
   if (v.token() != tok::xsd_katmai_timeoffset) {
-    out += detail::date_text(local);
+    detail::append_tick_date(out, local, '-');
   }
   if (v.token() == tok::xsd_katmai_datetimeoffset) {
     out.push_back('T');
   }
   if (v.token() != tok::xsd_katmai_dateoffset) {
-    out += detail::time_text(local);
+    detail::append_katmai_time(out, local);
   }
-  return out + detail::zone_text(zone);
+  detail::append_zone(out, zone);
 }
 
-static std::string xsd_date_text(const xsd_parts& p) {
-  return std::format("{}{:04}-{:02}-{:02}", p.year < 0 ? "-" : "", p.year < 0 ? -p.year : p.year, p.month, p.day);
-}
-
-static std::string xsd_time_text(const xsd_parts& p) {
-  std::string out = std::format("{:02}:{:02}:{:02}", p.hour, p.minute, p.second);
+static void append_xsd_time(std::string& out, const xsd_parts& p) {
+  detail::append_time(out, p.hour, p.minute, p.second);
   if (p.ms != 0) {
-    out += std::format(".{:03}", p.ms);
+    out.push_back('.');
+    detail::append_digits(out, p.ms, 3);
   }
-  return out;
 }
 
 // SqlDateTimeToString: DateTime.ToString("yyyy/MM/dd'T'HH:mm:ss[.ffff]"), fraction only when Millisecond != 0.
-static std::string sql_datetime_text(const std::int64_t t, const bool fraction) {
-  std::string out = std::format("{:%Y/%m/%dT%H:%M:%S}", std::chrono::floor<std::chrono::seconds>(epoch + ticks{t}));
-  const std::int64_t frac = t % ticks_per_second;
+static void append_sql_datetime(std::string& out, const std::int64_t t, const bool fraction) {
+  detail::append_tick_date(out, t, '/');
+  out.push_back('T');
+  const std::int64_t frac = detail::append_tick_time(out, t);
   if (fraction && frac / 10000 != 0) {
-    out += std::format(".{:04}", frac / 1000);
+    out.push_back('.');
+    detail::append_digits(out, frac / 1000, 4);
   }
-  return out;
 }
 
 }  // namespace detail
@@ -251,37 +291,53 @@ std::optional<std::int64_t> value_datetime_ticks(const value& v) {
 }
 
 std::string detail::datetime_text(const value& v) {
+  std::string out;
   switch (v.token()) {
     case tok::xsd_katmai_dateoffset:
     case tok::xsd_katmai_datetimeoffset:
     case tok::xsd_katmai_timeoffset:
-      return detail::katmai_offset_text(v);
+      detail::append_katmai_offset(out, v);
+      break;
     case tok::sql_datetime:
-      return detail::sql_datetime_text(*binxml::value_datetime_ticks(v), true);
     case tok::sql_smalldatetime:
-      return detail::sql_datetime_text(*binxml::value_datetime_ticks(v), false);
+      detail::append_sql_datetime(out, *binxml::value_datetime_ticks(v), v.token() == tok::sql_datetime);
+      break;
     case tok::xsd_datetime: {
       const xsd_parts p = detail::xsd_datetime_parts(v.data());
-      return detail::xsd_date_text(p) + "T" + detail::xsd_time_text(p) + "Z";
+      detail::append_date(out, p.year, p.month, p.day, '-');
+      out.push_back('T');
+      detail::append_xsd_time(out, p);
+      out.push_back('Z');
+      break;
     }
     case tok::xsd_date: {
       const xsd_parts p = detail::xsd_date_parts(v.data());
+      detail::append_date(out, p.year, p.month, p.day, '-');
       // .NET writes the zone with its sign reversed.
-      return detail::xsd_date_text(p) + detail::zone_text(-p.zone_minutes);
+      detail::append_zone(out, -p.zone_minutes);
+      break;
     }
     case tok::xsd_time:
-      return detail::xsd_time_text(detail::xsd_time_parts(v.data())) + "Z";
+      detail::append_xsd_time(out, detail::xsd_time_parts(v.data()));
+      out.push_back('Z');
+      break;
     case tok::xsd_katmai_date:
-      return detail::date_text(*binxml::value_datetime_ticks(v));
+      detail::append_tick_date(out, *binxml::value_datetime_ticks(v), '-');
+      break;
     case tok::xsd_katmai_datetime: {
       const std::int64_t t = *binxml::value_datetime_ticks(v);
-      return detail::date_text(t) + "T" + detail::time_text(t);
+      detail::append_tick_date(out, t, '-');
+      out.push_back('T');
+      detail::append_katmai_time(out, t);
+      break;
     }
     case tok::xsd_katmai_time:
-      return detail::time_text(*binxml::value_datetime_ticks(v));
+      detail::append_katmai_time(out, *binxml::value_datetime_ticks(v));
+      break;
     default:
       detail::fail("Token 0x{:02X} has no text value", v.token());
   }
+  return out;
 }
 
 }  // namespace binxml
